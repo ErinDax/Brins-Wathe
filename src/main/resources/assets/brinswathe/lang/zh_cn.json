@@ -670,5 +670,6 @@
   "message.brinswathe.skin.cancelled": "已取消皮肤上传",
   "message.brinswathe.skin.pick_texture": "请选择一张 PNG 贴图",
   "message.brinswathe.skin.pick_sound": "请选择一个 OGG 音效，或取消以不上传音效",
-  "message.brinswathe.skin.invalid_type": "无效物品类型（可用: knife / gun）"
+  "message.brinswathe.skin.invalid_type": "无效物品类型（可用: knife / gun）",
+  "disconnect.brinswathe.version_mismatch": "Brin's Wathe 版本与服务端不一致\n请换成服务端的版本: %s"
 }

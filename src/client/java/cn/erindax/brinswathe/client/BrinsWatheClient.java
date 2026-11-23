@@ -138,6 +138,7 @@ public class BrinsWatheClient implements ClientModInitializer {
         WelcomeClient.init();
         AdminClient.init();
         InstinctClient.init();
+        VersionCheckClient.init();
         ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> {
             if (overlay || !EventLogScreen.isEventLog(message)) return true;
             Minecraft.getInstance().execute(() ->

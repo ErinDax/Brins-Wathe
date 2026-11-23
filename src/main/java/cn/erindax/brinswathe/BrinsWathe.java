@@ -221,6 +221,7 @@ public class BrinsWathe implements ModInitializer {
 		PayloadTypeRegistry.playC2S().register(AdminActionC2SPacket.TYPE, AdminActionC2SPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playC2S().register(SpyGuessC2SPacket.TYPE, SpyGuessC2SPacket.STREAM_CODEC);
 		registerPackets();
+		VersionCheck.init();
 		MusicBox.init();
 		SkinPicks.init();
 		Draft.init();

@@ -670,5 +670,6 @@
   "message.brinswathe.skin.cancelled": "Skin upload cancelled",
   "message.brinswathe.skin.pick_texture": "Choose a PNG texture",
   "message.brinswathe.skin.pick_sound": "Choose an OGG sound, or cancel to skip sound",
-  "message.brinswathe.skin.invalid_type": "Invalid item type (use knife / gun)"
+  "message.brinswathe.skin.invalid_type": "Invalid item type (use knife / gun)",
+  "disconnect.brinswathe.version_mismatch": "Brin's Wathe version does not match the server\nPlease use the server version: %s"
 }
