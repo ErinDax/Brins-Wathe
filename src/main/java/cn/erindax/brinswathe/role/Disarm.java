@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.component.DisarmComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.fabricmc.fabric.api.event.Event;

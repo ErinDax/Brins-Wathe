@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.component;
 
-import cn.erindax.brinswathe.Funeral;
+import cn.erindax.brinswathe.modifier.Funeral;
 import cn.erindax.brinswathe.config.Tunable;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;

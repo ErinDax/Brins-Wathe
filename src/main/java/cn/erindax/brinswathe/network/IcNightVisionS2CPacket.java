@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.network;
 
-import cn.erindax.brinswathe.IcFlags;
+import cn.erindax.brinswathe.config.IcFlags;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;

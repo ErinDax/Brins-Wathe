@@ -1,8 +1,8 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.ModItems;
-import cn.erindax.brinswathe.ModRoles;
-import cn.erindax.brinswathe.Pushed;
+import cn.erindax.brinswathe.registry.ModItems;
+import cn.erindax.brinswathe.registry.ModRoles;
+import cn.erindax.brinswathe.combat.Pushed;
 import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.config.Tunable;
 import dev.doctor4t.wathe.cca.GameWorldComponent;

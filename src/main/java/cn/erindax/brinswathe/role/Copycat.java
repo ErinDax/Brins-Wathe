@@ -1,11 +1,11 @@
 package cn.erindax.brinswathe.role;
 
 import cn.erindax.brinswathe.BrinsWathe;
-import cn.erindax.brinswathe.BuySlots;
-import cn.erindax.brinswathe.ModItems;
-import cn.erindax.brinswathe.ModRoles;
-import cn.erindax.brinswathe.NoelleAccess;
-import cn.erindax.brinswathe.Punishment;
+import cn.erindax.brinswathe.feature.BuySlots;
+import cn.erindax.brinswathe.registry.ModItems;
+import cn.erindax.brinswathe.registry.ModRoles;
+import cn.erindax.brinswathe.compat.NoelleAccess;
+import cn.erindax.brinswathe.modifier.Punishment;
 import cn.erindax.brinswathe.component.ArchivistComponent;
 import cn.erindax.brinswathe.component.BombComponent;
 import cn.erindax.brinswathe.component.ConspiratorComponent;

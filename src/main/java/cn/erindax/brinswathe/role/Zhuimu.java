@@ -1,11 +1,11 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.AbilityCost;
+import cn.erindax.brinswathe.combat.AbilityCost;
 import cn.erindax.brinswathe.BrinsWathe;
-import cn.erindax.brinswathe.BuySlots;
-import cn.erindax.brinswathe.ModEntities;
-import cn.erindax.brinswathe.ModItems;
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.feature.BuySlots;
+import cn.erindax.brinswathe.registry.ModEntities;
+import cn.erindax.brinswathe.registry.ModItems;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.component.ZhuimuComponent;
 import cn.erindax.brinswathe.config.Tunable;
 import cn.erindax.brinswathe.entity.ZhuimuBoat;

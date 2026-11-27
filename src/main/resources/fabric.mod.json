@@ -15,7 +15,7 @@
       "cn.erindax.brinswathe.BrinsWathe"
     ],
     "cardinal-components": [
-      "cn.erindax.brinswathe.ModComponents"
+      "cn.erindax.brinswathe.registry.ModComponents"
     ],
     "client": [
       "cn.erindax.brinswathe.client.BrinsWatheClient"

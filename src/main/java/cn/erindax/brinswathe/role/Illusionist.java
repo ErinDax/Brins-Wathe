@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.AbilityCost;
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.combat.AbilityCost;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.component.IllusionistComponent;
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.network.AbilityC2SPacket;

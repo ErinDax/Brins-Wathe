@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.NoelleAccess;
-import cn.erindax.brinswathe.Welcome;
+import cn.erindax.brinswathe.compat.NoelleAccess;
+import cn.erindax.brinswathe.mode.Welcome;
 import cn.erindax.brinswathe.config.Tunable;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;

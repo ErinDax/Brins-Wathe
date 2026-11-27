@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.client.role;
 
-import cn.erindax.brinswathe.client.AimClient;
+import cn.erindax.brinswathe.client.ability.AimClient;
 import cn.erindax.brinswathe.component.IllusionistComponent;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
 import java.util.UUID;

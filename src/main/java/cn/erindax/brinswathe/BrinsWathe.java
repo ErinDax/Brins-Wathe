@@ -1,5 +1,32 @@
 package cn.erindax.brinswathe;
 
+
+import cn.erindax.brinswathe.feature.AfkKickManager;
+import cn.erindax.brinswathe.feature.BuySlots;
+import cn.erindax.brinswathe.mode.Draft;
+import cn.erindax.brinswathe.modifier.Funeral;
+import cn.erindax.brinswathe.modifier.GuesserSuspension;
+import cn.erindax.brinswathe.config.IcFlags;
+import cn.erindax.brinswathe.modifier.IcModifiers;
+import cn.erindax.brinswathe.mode.IcRoundStart;
+import cn.erindax.brinswathe.feature.InstinctSnapshots;
+import cn.erindax.brinswathe.skin.KnifeSkins;
+import cn.erindax.brinswathe.registry.ModEntities;
+import cn.erindax.brinswathe.combat.ModItemCooldowns;
+import cn.erindax.brinswathe.registry.ModItems;
+import cn.erindax.brinswathe.registry.ModRoles;
+import cn.erindax.brinswathe.registry.ModSounds;
+import cn.erindax.brinswathe.compat.NoelleAccess;
+import cn.erindax.brinswathe.combat.PsychoArmour;
+import cn.erindax.brinswathe.modifier.Punishment;
+import cn.erindax.brinswathe.combat.Pushed;
+import cn.erindax.brinswathe.mode.RoleRotation;
+import cn.erindax.brinswathe.mode.RoleWeights;
+import cn.erindax.brinswathe.feature.RpsManager;
+import cn.erindax.brinswathe.mode.SecretMurder;
+import cn.erindax.brinswathe.registry.ShopAccess;
+import cn.erindax.brinswathe.skin.SkinPicks;
+import cn.erindax.brinswathe.feature.VersionCheck;
 import cn.erindax.brinswathe.admin.AdminPanel;
 import cn.erindax.brinswathe.command.ConfigCommands;
 import cn.erindax.brinswathe.component.BerserkerComponent;
@@ -19,10 +46,12 @@ import cn.erindax.brinswathe.component.ValentinaComponent;
 import cn.erindax.brinswathe.component.ZhangshiComponent;
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.config.Tunable;
+import cn.erindax.brinswathe.mode.RoundWinners;
 import cn.erindax.brinswathe.musicbox.MusicBox;
 import cn.erindax.brinswathe.network.ArchivistWitnessS2CPacket;
 import cn.erindax.brinswathe.network.BlindFlashS2CPacket;
 import cn.erindax.brinswathe.network.AbilityC2SPacket;
+import cn.erindax.brinswathe.network.AbilityDispatcher;
 import cn.erindax.brinswathe.network.AdminActionC2SPacket;
 import cn.erindax.brinswathe.network.AdminSaveC2SPacket;
 import cn.erindax.brinswathe.network.AdminSnapshotS2CPacket;
@@ -99,13 +128,9 @@ import cn.erindax.brinswathe.role.Spy;
 import cn.erindax.brinswathe.role.Stalker;
 import cn.erindax.brinswathe.role.StuntDouble;
 import cn.erindax.brinswathe.role.StuntDoubleDeathTransfer;
-import cn.erindax.brinswathe.role.Subversion;
 import cn.erindax.brinswathe.role.TerroristExplosion;
-import cn.erindax.brinswathe.role.Trapper;
-import cn.erindax.brinswathe.role.Valentina;
-import cn.erindax.brinswathe.role.Vigilante;
+import cn.erindax.brinswathe.role.TrapperTraps;
 import cn.erindax.brinswathe.role.Watchman;
-import cn.erindax.brinswathe.role.Zhangshi;
 import cn.erindax.brinswathe.role.Zhuimu;
 import cn.erindax.brinswathe.voice.ModVoiceChatPlugin;
 
@@ -183,7 +208,7 @@ public class BrinsWathe implements ModInitializer {
 		SecretMurder.init();
 		IcModifiers.register();
 
-		applyMuzzlerConfig();
+		Muzzler.applyConfig();
 
 		PayloadTypeRegistry.playC2S().register(AbilityC2SPacket.TYPE, AbilityC2SPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playC2S().register(
@@ -231,7 +256,7 @@ public class BrinsWathe implements ModInitializer {
 		PayloadTypeRegistry.playC2S().register(SpyGuessC2SPacket.TYPE, SpyGuessC2SPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playC2S().register(StatsRequestC2SPacket.TYPE, StatsRequestC2SPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playS2C().register(StatsSnapshotS2CPacket.TYPE, StatsSnapshotS2CPacket.STREAM_CODEC);
-		registerPackets();
+		AbilityDispatcher.registerReceivers();
 		VersionCheck.init();
 		MatchStatsManager.init();
 		MusicBox.init();
@@ -451,7 +476,7 @@ public class BrinsWathe implements ModInitializer {
         AvengerWitness.tick(server);
         CowboyDuel.tick(server);
         RpsManager.tick(server);
-        processDelayedCorpses(server);
+        BoneharvesterCorpseManager.processDelayedCorpses(server);
         boolean duelActive = CowboyDuel.isActive();
         Set<GameWorldComponent> runningGames = Collections.newSetFromMap(new IdentityHashMap<>());
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -471,35 +496,22 @@ public class BrinsWathe implements ModInitializer {
             TrapperComponent trapperComp = TrapperComponent.KEY.get(player);
             if (trapperComp != null
                 && (gameWorld.isRole(player, ModRoles.TRAPPER) || !trapperComp.activeTrapEntityIds().isEmpty())) {
-                checkTrapperTrap(player, trapperComp);
+                TrapperTraps.checkTrap(player, trapperComp);
             }
 
             if (gameWorld.isRole(player, ModRoles.WATCHMAN) && server.getTickCount() % 20 == 0) {
-                stripSurvivalExpertLeftoverKits(player);
+                Watchman.stripLeftoverKits(player);
             }
         }
 
         if (duelActive) return;
 
         for (GameWorldComponent gameWorld : runningGames) {
-            beginNightmareHourIfDue(server, gameWorld);
-            checkNightmareWin(server, gameWorld);
-            if (gameWorld.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE) continue;
-            checkBerserkerWin(server, gameWorld);
-            if (gameWorld.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE) continue;
-            checkPenitentWin(server, gameWorld);
+            RoundWinners.tickRunningGame(server, gameWorld);
         }
 
     }
 
-	private static void stripSurvivalExpertLeftoverKits(ServerPlayer player) {
-		Inventory inventory = player.getInventory();
-		for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-			if (ShopAccess.isSurvivalExpertExcludedItem(inventory.getItem(slot))) {
-				inventory.setItem(slot, ItemStack.EMPTY);
-			}
-		}
-	}
 	private static void tickLowMoodDeathTimer(ServerPlayer player) {
 		UUID playerId = player.getUUID();
 		if (!GameFunctions.isPlayerAliveAndSurvival(player)) {
@@ -519,401 +531,6 @@ public class BrinsWathe implements ModInitializer {
 		}
 		LOW_MOOD_DEATH_TIMERS.put(playerId, remainingTicks - 1);
 	}
-
-    private static void processDelayedCorpses(MinecraftServer server) {
-        if (BoneharvesterCorpseManager.delayedCorpseAppearances.isEmpty()) return;
-        boolean gameActive = false;
-        for (var level : server.getAllLevels()) {
-            if (GameWorldComponent.KEY.get(level).getGameStatus() == GameWorldComponent.GameStatus.ACTIVE) {
-                gameActive = true;
-                break;
-            }
-        }
-        if (!gameActive) {
-            for (var level : server.getAllLevels()) {
-                for (var entity : level.getAllEntities()) {
-                    if (entity instanceof PlayerBodyEntity body) body.setInvisible(false);
-                }
-            }
-            BoneharvesterCorpseManager.delayedCorpseAppearances.clear();
-            return;
-        }
-        java.util.List<UUID> toRemove = new ArrayList<>();
-        for (var entry : BoneharvesterCorpseManager.delayedCorpseAppearances.entrySet()) {
-            UUID playerUuid = entry.getKey();
-            int remaining = entry.getValue() - 1;
-            boolean found = false;
-            for (var level : server.getAllLevels()) {
-                for (var e : level.getAllEntities()) {
-                    if (e instanceof PlayerBodyEntity body && playerUuid.equals(body.getPlayerUuid())) {
-                        if (remaining > 0) {
-                            body.setInvisible(true);
-                            entry.setValue(remaining);
-                        } else {
-                            body.setInvisible(false);
-                            toRemove.add(playerUuid);
-                        }
-                        found = true;
-                        break;
-                    }
-                }
-                if (found) break;
-            }
-            if (!found) {
-                if (remaining > 0) entry.setValue(remaining);
-                else toRemove.add(playerUuid);
-            }
-        }
-        for (UUID uuid : toRemove) {
-            BoneharvesterCorpseManager.delayedCorpseAppearances.remove(uuid);
-        }
-    }
-	private static void checkTrapperTrap(ServerPlayer player, TrapperComponent comp) {
-		for (UUID trapEntityId : comp.activeTrapEntityIds()) {
-			var entity = player.serverLevel().getEntity(trapEntityId);
-			if (entity == null || !entity.isAlive()) {
-				comp.removeTrap(trapEntityId);
-				continue;
-			}
-			for (ServerPlayer other : player.server.getPlayerList().getPlayers()) {
-				if (other == player || other.level() != entity.level()) continue;
-				if (!GameFunctions.isPlayerAliveAndSurvival(other)) continue;
-				if (comp.isTrapped(other.getUUID())) continue;
-				GameWorldComponent gameWorld = GameWorldComponent.KEY.get(other.level());
-				if (gameWorld.canUseKillerFeatures(other)) continue;
-				if (other.getBoundingBox().inflate(0.3).intersects(entity.getBoundingBox())) {
-					PlayerEffectComponent effect = PlayerEffectComponent.KEY.get(other);
-					if (effect == null) continue;
-					effect.setStunTicks(TrapperComponent.TRAP_STUN_TICKS);
-					comp.trapPlayer(trapEntityId, other.getUUID());
-					brinPayTrapperCatchReward(player);
-					other.level().playSound(null, other.blockPosition(), SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.PLAYERS, 1.0f, 1.0f);
-					entity.discard();
-					break;
-				}
-			}
-		}
-	}
-	@Nullable
-	private static ServerPlayer livingNightmare(MinecraftServer server, GameWorldComponent gameWorld) {
-		for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
-			if (GameWorldComponent.KEY.get(sp.level()) != gameWorld) continue;
-			if (gameWorld.isRole(sp, ModRoles.NIGHTMARE)
-				&& GameFunctions.isPlayerAliveAndSurvival(sp)
-				&& NightmareComponent.KEY.get(sp) != null) {
-				return sp;
-			}
-		}
-		return null;
-	}
-	public static boolean killerTeamWipedOut(MinecraftServer server, GameWorldComponent gameWorld) {
-		List<UUID> killers = gameWorld.getAllKillerTeamPlayers();
-		if (killers.isEmpty()) return false;
-		for (UUID killerId : killers) {
-			ServerPlayer killer = server.getPlayerList().getPlayer(killerId);
-			if (killer != null && !GameFunctions.isPlayerEliminated(killer)) return false;
-		}
-		return true;
-	}
-	public static boolean beginNightmareHourIfDue(MinecraftServer server, GameWorldComponent gameWorld) {
-		if (gameWorld.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE) return false;
-		ServerPlayer nightmare = livingNightmare(server, gameWorld);
-		if (nightmare == null) return false;
-		NightmareComponent component = NightmareComponent.KEY.get(nightmare);
-		if (component.isNightmareHour()) return true;
-		if (!killerTeamWipedOut(server, gameWorld)) return false;
-		component.beginNightmareHour();
-		ShopEntry.insertStackInFreeSlot(nightmare, WatheItems.KNIFE.getDefaultInstance());
-		nightmare.displayClientMessage(
-			Component.translatable("message.brinswathe.nightmare.hour").withColor(ModRoles.NIGHTMARE.color()),
-			false
-		);
-		nightmare.displayClientMessage(
-			Component.translatable("message.brinswathe.nightmare.hour.overlay").withColor(ModRoles.NIGHTMARE.color()),
-			true
-		);
-		nightmare.playNotifySound(SoundEvents.WITHER_SPAWN, SoundSource.PLAYERS, 0.6F, 0.7F);
-		return true;
-	}
-	public static boolean claimNightmareHourWin(MinecraftServer server, GameWorldComponent gameWorld) {
-		ServerPlayer nightmare = livingNightmare(server, gameWorld);
-		if (nightmare == null) return false;
-		NightmareComponent component = NightmareComponent.KEY.get(nightmare);
-		if (!component.isNightmareHour()) return false;
-		endWithCustomWinner(nightmare, "nightmare", ModRoles.NIGHTMARE.color());
-		return true;
-	}
-	private static void checkNightmareWin(MinecraftServer server, GameWorldComponent gameWorld) {
-		if (gameWorld.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE) return;
-		ServerPlayer nightmarePlayer = livingNightmare(server, gameWorld);
-		if (nightmarePlayer == null) return;
-		NightmareComponent nightmareComp = NightmareComponent.KEY.get(nightmarePlayer);
-		Set<UUID> alivePlayers = new HashSet<>();
-		for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
-			if (GameFunctions.isPlayerAliveAndSurvival(sp) && !sp.equals(nightmarePlayer)) {
-				alivePlayers.add(sp.getUUID());
-			}
-		}
-
-		if (alivePlayers.isEmpty()) {
-			if (nightmareComp.isNightmareHour()) {
-				endWithCustomWinner(nightmarePlayer, "nightmare", ModRoles.NIGHTMARE.color());
-			}
-			return;
-		}
-		if (nightmareComp.markedPlayers.containsAll(alivePlayers)) {
-			endWithCustomWinner(nightmarePlayer, "nightmare", ModRoles.NIGHTMARE.color());
-		}
-	}
-	public static boolean checkBerserkerWin(MinecraftServer server, GameWorldComponent gameWorld) {
-		ServerPlayer berserkerPlayer = null;
-		for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
-			if (GameWorldComponent.KEY.get(sp.level()) == gameWorld
-				&& gameWorld.isRole(sp, ModRoles.BERSERKER)
-				&& GameFunctions.isPlayerAliveAndSurvival(sp)) {
-				berserkerPlayer = sp;
-				break;
-			}
-		}
-		if (berserkerPlayer == null) return false;
-		int aliveCount = 0;
-		for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
-			if (GameWorldComponent.KEY.get(sp.level()) == gameWorld
-				&& GameFunctions.isPlayerAliveAndSurvival(sp)) {
-				aliveCount++;
-			}
-		}
-		if (aliveCount == 1) {
-			endWithCustomWinner(berserkerPlayer, "berserker", ModRoles.BERSERKER.color());
-		}
-		return true;
-	}
-	private static void endWithCustomWinner(ServerPlayer winner, String winningTextId, int color) {
-		ModCustomWinnerComponent winnerComponent = ModCustomWinnerComponent.KEY.get(winner.level());
-		winnerComponent.setWinningTextId(winningTextId);
-		winnerComponent.setWinners(List.of(winner.getUUID()));
-		winnerComponent.setColor(color);
-		winnerComponent.sync();
-		GameRoundEndComponent roundEndComponent = GameRoundEndComponent.KEY.get(winner.level());
-		roundEndComponent.setRoundEndData(
-			winner.serverLevel().players(),
-			GameFunctions.WinStatus.KILLERS
-		);
-		List<GameRoundEndComponent.RoundEndData> playerRows = roundEndComponent.getPlayers();
-		for (int index = 0; index < playerRows.size(); index++) {
-			GameRoundEndComponent.RoundEndData row = playerRows.get(index);
-			boolean wasDead = "nightmare".equals(winningTextId)
-				? !row.player().getId().equals(winner.getUUID())
-				: row.wasDead();
-			RoleAnnouncementTexts.RoleAnnouncementText category =
-				row.player().getId().equals(winner.getUUID())
-					? RoleAnnouncementTexts.VIGILANTE
-					: RoleAnnouncementTexts.CIVILIAN;
-			playerRows.set(index, new GameRoundEndComponent.RoundEndData(
-				row.player(),
-				category,
-				wasDead
-			));
-		}
-		roundEndComponent.sync();
-		GameFunctions.stopGame(winner.serverLevel());
-	}
-	private void applyMuzzlerConfig() {
-		try {
-			StarryExpress.CONFIG.muzzlerConfig.tapeCooldown(60);
-			LOGGER.info("Applied Muzzler skill config: tape cooldown = 60 seconds");
-			dev.doctor4t.wathe.util.ShopEntry entry = org.aussiebox.starexpress.StarryExpressConstants.MUZZLER_SHOP.get(1);
-			if (entry != null && entry.price() == 75) {
-				dev.doctor4t.wathe.util.ShopEntry newEntry = new dev.doctor4t.wathe.util.ShopEntry(
-					entry.stack(), 50, entry.type()
-				);
-				org.aussiebox.starexpress.StarryExpressConstants.MUZZLER_SHOP.set(1, newEntry);
-				LOGGER.info("Applied Muzzler skill config: TAPE price = 50");
-			}
-		} catch (Exception e) {
-			LOGGER.warn("Failed to apply Muzzler config: {}", e.getMessage());
-		}
-	}
-	private void registerPackets() {
-		ServerPlayNetworking.registerGlobalReceiver(
-			StatsRequestC2SPacket.TYPE,
-			(payload, context) -> MatchStatsManager.sendSnapshot(context.player())
-		);
-		ServerPlayNetworking.registerGlobalReceiver(
-			AbilityC2SPacket.TYPE,
-			(payload, context) -> {
-				ServerPlayer player = context.player();
-				if (payload.abilityType() == AbilityC2SPacket.ABILITY_GHOST_ATTENDANT_XRAY) {
-					if (!CowboyDuel.isActive()) GhostAttendantComponent.handleXray(player);
-					return;
-				}
-				if (payload.abilityType() == AbilityC2SPacket.ABILITY_GHOST_ATTENDANT_POSSESS) {
-					if (!CowboyDuel.isActive()) GhostAttendantComponent.handlePossessPacket(player, payload.targetId());
-					return;
-				}
-				if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
-				if (org.BsXinQin.kinswathe.component.GameSafeComponent.KEY
-					.get(player.level()).isGameSafe
-					&& payload.abilityType() != AbilityC2SPacket.ABILITY_SNIPER_CANCEL
-					&& payload.abilityType() != AbilityC2SPacket.ABILITY_SUBVERT_KILLER
-					&& payload.abilityType() != AbilityC2SPacket.ABILITY_SUBVERT_CIVILIAN
-					&& payload.abilityType() != AbilityC2SPacket.ABILITY_MUZZLER_SILENCE) return;
-				if (CowboyDuel.isActive()
-					&& payload.abilityType() != AbilityC2SPacket.ABILITY_SNIPER_CANCEL) return;
-				player.resetLastActionTime();
-				if (payload.abilityType() == AbilityC2SPacket.ABILITY_MUZZLER_SILENCE) {
-					Muzzler.handleSilence(player);
-					return;
-				}
-				GameWorldComponent gameWorld = GameWorldComponent.KEY.get(player.level());
-				AbilityPlayerComponent ability = AbilityPlayerComponent.KEY.get(player);
-                switch (payload.abilityType()) {
-                    case AbilityC2SPacket.ABILITY_PUPPETEER_CRAFT -> Puppeteer.handleCraft(player, gameWorld, payload);
-                    case AbilityC2SPacket.ABILITY_PUPPETEER_SUMMON -> Puppeteer.handleSummon(player, gameWorld, ability, payload);
-                    case AbilityC2SPacket.ABILITY_PUPPETEER_RETURN -> Puppeteer.handleReturn(player, gameWorld);
-                    case AbilityC2SPacket.ABILITY_STUNT_DOUBLE_MIMIC -> StuntDouble.handleMimic(player, gameWorld, ability, payload);
-                    case AbilityC2SPacket.ABILITY_MEDIUM_JOIN_VOICE -> Medium.handleJoinVoice(player, gameWorld, ability);
-                    case AbilityC2SPacket.ABILITY_TRAPPER_PLACE_TRAP -> Trapper.handlePlaceTrap(player, gameWorld, ability);
-                    case AbilityC2SPacket.ABILITY_NIGHTMARE_PLANT -> Nightmare.handlePlant(player, gameWorld, ability, payload);
-                    case AbilityC2SPacket.ABILITY_NIGHTMARE_FORCE_SLEEP -> Nightmare.handleForceSleep(player, gameWorld, payload);
-                    case AbilityC2SPacket.ABILITY_ILLUSIONIST_CLONES -> Illusionist.handleClones(player, gameWorld, ability);
-                    case AbilityC2SPacket.ABILITY_ILLUSIONIST_SWITCH_CONTROL -> Illusionist.handleSwitchControl(player, gameWorld, payload);
-                    case AbilityC2SPacket.ABILITY_ARCHIVIST_SEAL -> Archivist.handleSeal(player, gameWorld, ability, payload);
-                    case AbilityC2SPacket.ABILITY_CONSPIRATOR_CHANNEL -> Conspirator.handleChannel(player, gameWorld, ability, payload);
-                    case AbilityC2SPacket.ABILITY_SNIPER_TOGGLE_OR_FIRE -> Sniper.handleAbility(player, gameWorld);
-                    case AbilityC2SPacket.ABILITY_SNIPER_CANCEL -> Sniper.handleCancel(player, gameWorld);
-                    case AbilityC2SPacket.ABILITY_WATCHMAN_RESCUE -> Watchman.handleRescue(player, gameWorld, ability, payload);
-                    case AbilityC2SPacket.ABILITY_ZHANGSHI_SPEED -> Zhangshi.handleSpeed(player, gameWorld, ability);
-                    case AbilityC2SPacket.ABILITY_MORTICIAN_DISGUISE -> Mortician.handleDisguise(player, gameWorld, ability, payload);
-                    case AbilityC2SPacket.ABILITY_COWBOY_DUEL -> Cowboy.handleDuel(player, gameWorld, payload);
-                    case AbilityC2SPacket.ABILITY_STALKER_TRACK -> Stalker.handleTrack(player, gameWorld, payload);
-                    case AbilityC2SPacket.ABILITY_CONDUCTOR_ARMOR -> Conductor.handleArmor(player, gameWorld);
-                    case AbilityC2SPacket.ABILITY_NOISEMAKER_MARK -> Noisemaker.handleMark(player, gameWorld, payload);
-                    case AbilityC2SPacket.ABILITY_INSANE_REVIVE -> InsaneKiller.handleRevive(player, gameWorld, payload);
-                    case AbilityC2SPacket.ABILITY_MORPHLING_MORPH -> Morphling.handleMorph(player, gameWorld, payload);
-                    case AbilityC2SPacket.ABILITY_VIGILANTE_DETECT -> Vigilante.handleDetect(player, gameWorld, ability, payload);
-                    case AbilityC2SPacket.ABILITY_CORPSE_TOUCH -> ArchivistWitness.handleCorpseTouch(player, payload);
-                    case AbilityC2SPacket.ABILITY_VALENTINA_FORESIGHT -> Valentina.handleForesight(player, gameWorld);
-                    case AbilityC2SPacket.ABILITY_FUNERAL_PICK_UP -> Funeral.pickUp(player, payload.targetId());
-                    case AbilityC2SPacket.ABILITY_FUNERAL_PUT_DOWN -> Funeral.putDown(player);
-                    case AbilityC2SPacket.ABILITY_SUBVERT_KILLER ->
-                        Subversion.subvert(player, gameWorld, payload.targetId(), Faction.KILLER);
-                    case AbilityC2SPacket.ABILITY_SUBVERT_CIVILIAN ->
-                        Subversion.subvert(player, gameWorld, payload.targetId(), Faction.CIVILIAN);
-                    case AbilityC2SPacket.ABILITY_GAMBLER_BET -> Gambler.handleBet(player, gameWorld, payload);
-                    case AbilityC2SPacket.ABILITY_INSPECTOR_DISARM -> Inspector.handleDisarm(player, gameWorld);
-                    case AbilityC2SPacket.ABILITY_ZHUIMU_BOAT -> Zhuimu.handleBoat(player, gameWorld);
-                    case AbilityC2SPacket.ABILITY_ZHUIMU_STRUGGLE_LEFT -> Zhuimu.struggle(player, false);
-                    case AbilityC2SPacket.ABILITY_ZHUIMU_STRUGGLE_RIGHT -> Zhuimu.struggle(player, true);
-                    case AbilityC2SPacket.ABILITY_GRAPPLER_HOOK -> Grappler.handleHook(player, gameWorld, ability, payload);
-                    case AbilityC2SPacket.ABILITY_HALF_SPIRIT_PHASE -> HalfSpirit.handlePhase(player, gameWorld, ability);
-                    case AbilityC2SPacket.ABILITY_PRIEST_REVIVE -> Priest.handleRevive(player, gameWorld, ability, payload);
-                    case AbilityC2SPacket.ABILITY_COPYCAT_LEARN -> Copycat.handleLearn(player, gameWorld, payload);
-                    case AbilityC2SPacket.ABILITY_COPYCAT_USE -> Copycat.handleUse(player, gameWorld, payload);
-                    case AbilityC2SPacket.ABILITY_ICE_MAGE_CHILL -> IceMage.handleChill(player, gameWorld, ability);
-                    case AbilityC2SPacket.ABILITY_LAODA_ELBOW -> Laoda.handleElbow(player, gameWorld, ability, payload);
-                }
-			}
-		);
-		ServerPlayNetworking.registerGlobalReceiver(
-			SpyGuessC2SPacket.TYPE,
-			(payload, context) -> {
-				ServerPlayer player = context.player();
-				if (Spy.guess(player, payload.targetId(), payload.roleId())) {
-					endWithCustomWinner(player, "spy", ModRoles.SPY.color());
-				}
-			}
-		);
-		ServerPlayNetworking.registerGlobalReceiver(
-			RpsActionC2SPacket.TYPE,
-			(payload, context) -> {
-				ServerPlayer player = context.player();
-				player.resetLastActionTime();
-				RpsManager.handle(player, payload);
-			}
-		);
-		ServerPlayNetworking.registerGlobalReceiver(
-			IllusionistControlC2SPacket.TYPE,
-			(payload, context) -> {
-				ServerPlayer player = context.player();
-				if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
-				GameWorldComponent gameWorld = GameWorldComponent.KEY.get(player.level());
-				if (!gameWorld.isRole(player, ModRoles.ILLUSIONIST)
-					&& !gameWorld.isRole(player, ModRoles.COPYCAT)) return;
-				IllusionistComponent component = IllusionistComponent.KEY.get(player);
-				if (component != null) {
-					component.applyControlInput(
-						payload.cloneId(),
-						payload.forward(),
-						payload.strafe(),
-						payload.yaw(),
-						payload.pitch()
-					);
-				}
-			}
-		);
-		ServerPlayNetworking.registerGlobalReceiver(
-			InstinctC2SPacket.TYPE,
-			(payload, context) -> InstinctSnapshots.setEnabled(context.player().getUUID(), payload.enabled())
-		);
-		ServerPlayNetworking.registerGlobalReceiver(
-			SkinUploadC2SPacket.TYPE,
-			(payload, context) -> {
-				ServerPlayer player = context.player();
-				if (!SkinEditors.canEdit(player)) {
-					player.sendSystemMessage(Component.translatable("message.brinswathe.skin.denied"));
-					return;
-				}
-				byte[] sound = payload.sound() == null ? new byte[0] : payload.sound();
-				if (payload.texture() == null || payload.texture().length + sound.length > 900_000) {
-					player.sendSystemMessage(Component.translatable("message.brinswathe.skin.upload_failed"));
-					return;
-				}
-				String accepted = KnifeSkins.acceptUpload(
-					payload.kind(),
-					payload.name(),
-					payload.tooltipName(),
-					payload.texture(),
-					sound
-				);
-				if (accepted == null) {
-					player.sendSystemMessage(Component.translatable("message.brinswathe.skin.upload_failed"));
-					return;
-				}
-				KnifeSkins.syncToAll(player.server);
-				player.sendSystemMessage(Component.translatable(
-					"message.brinswathe.skin.uploaded",
-					SkinEditors.normalizeType(payload.kind()),
-					accepted
-				));
-			}
-		);
-	}
-    private static void brinPayTrapperCatchReward(ServerPlayer trapper) {
-        int reward = ModConfig.trapperCatchReward();
-        if (reward <= 0) return;
-        PlayerShopComponent shop = PlayerShopComponent.KEY.get(trapper);
-        if (shop == null) return;
-        shop.balance += reward;
-        shop.sync();
-        trapper.displayClientMessage(
-            Component.translatable("message.brinswathe.trapper.catch_reward", reward),
-            true
-        );
-    }
-
-    public static boolean checkPenitentWin(MinecraftServer server, GameWorldComponent gameWorld) {
-        for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
-            if (!gameWorld.isRole(sp, ModRoles.PENITENT)) continue;
-            PenitentComponent comp = PenitentComponent.KEY.get(sp);
-            if (comp == null) continue;
-            if (comp.hasCompletedTargets()) {
-                endWithCustomWinner(sp, "penitent", ModRoles.PENITENT.color());
-                return true;
-            }
-        }
-        return false;
-    }
 
     private void registerCommands() {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {

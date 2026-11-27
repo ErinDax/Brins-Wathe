@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.command;
 
-import cn.erindax.brinswathe.IcFlags;
-import cn.erindax.brinswathe.RoleWeights;
+import cn.erindax.brinswathe.config.IcFlags;
+import cn.erindax.brinswathe.mode.RoleWeights;
 import cn.erindax.brinswathe.network.IcNightVisionS2CPacket;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.FloatArgumentType;

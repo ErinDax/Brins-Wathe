@@ -2,7 +2,7 @@ package cn.erindax.brinswathe.client.gui;
 
 import cn.erindax.brinswathe.admin.AdminPanel;
 import cn.erindax.brinswathe.admin.AdminSnapshot;
-import cn.erindax.brinswathe.client.AdminClient;
+import cn.erindax.brinswathe.client.feature.AdminClient;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.config.ModConfig;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameConstants;

@@ -2,7 +2,7 @@ package cn.erindax.brinswathe.client.gui;
 
 import cn.erindax.brinswathe.admin.AdminPanel;
 import cn.erindax.brinswathe.admin.AdminSetting;
-import cn.erindax.brinswathe.client.AdminClient;
+import cn.erindax.brinswathe.client.feature.AdminClient;
 import com.google.gson.JsonArray;
 import java.util.ArrayList;
 import java.util.EnumMap;

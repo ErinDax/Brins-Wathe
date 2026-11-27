@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.client.role;
 
-import cn.erindax.brinswathe.client.AimClient;
+import cn.erindax.brinswathe.client.ability.AimClient;
 import cn.erindax.brinswathe.component.PuppeteerControlComponent;
 import cn.erindax.brinswathe.entity.PuppetEntity;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;

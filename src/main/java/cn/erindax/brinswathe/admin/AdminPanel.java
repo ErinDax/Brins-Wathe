@@ -1,9 +1,9 @@
 package cn.erindax.brinswathe.admin;
 
-import cn.erindax.brinswathe.HarpyRoles;
-import cn.erindax.brinswathe.NoelleAccess;
-import cn.erindax.brinswathe.Punishment;
-import cn.erindax.brinswathe.SecretMurder;
+import cn.erindax.brinswathe.mode.HarpyRoles;
+import cn.erindax.brinswathe.compat.NoelleAccess;
+import cn.erindax.brinswathe.modifier.Punishment;
+import cn.erindax.brinswathe.mode.SecretMurder;
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.musicbox.MusicBox;
 import cn.erindax.brinswathe.network.AdminActionC2SPacket;

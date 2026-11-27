@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.entity;
 
-import cn.erindax.brinswathe.Funeral;
-import cn.erindax.brinswathe.ModItems;
+import cn.erindax.brinswathe.modifier.Funeral;
+import cn.erindax.brinswathe.registry.ModItems;
 import cn.erindax.brinswathe.role.Zhuimu;
 import cn.erindax.brinswathe.role.CowboyDuel;
 import cn.erindax.brinswathe.config.ModConfig;

@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.client.gui;
 
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.component.SubverterComponent;
 import cn.erindax.brinswathe.network.AbilityC2SPacket;
 import java.util.UUID;

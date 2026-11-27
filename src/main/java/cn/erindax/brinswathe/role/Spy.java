@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.ModRoles;
-import cn.erindax.brinswathe.NoelleAccess;
+import cn.erindax.brinswathe.registry.ModRoles;
+import cn.erindax.brinswathe.compat.NoelleAccess;
 import cn.erindax.brinswathe.component.RoundRecapComponent;
 import cn.erindax.brinswathe.component.SpyComponent;
 import cn.erindax.brinswathe.config.Tunable;

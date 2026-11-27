@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.NoelleAccess;
+import cn.erindax.brinswathe.compat.NoelleAccess;
 import cn.erindax.brinswathe.network.AbilityC2SPacket;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;

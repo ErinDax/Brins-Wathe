@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.KnifeSkins;
+import cn.erindax.brinswathe.skin.KnifeSkins;
 import cn.erindax.brinswathe.component.BoneharvesterComponent;
 import cn.erindax.brinswathe.component.FuneralComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;

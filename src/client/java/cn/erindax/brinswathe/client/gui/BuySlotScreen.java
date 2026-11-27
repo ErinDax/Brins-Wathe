@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.client.gui;
 
-import cn.erindax.brinswathe.BuySlots;
-import cn.erindax.brinswathe.client.PersonalSettingsClient;
+import cn.erindax.brinswathe.feature.BuySlots;
+import cn.erindax.brinswathe.client.feature.PersonalSettingsClient;
 import java.util.ArrayList;
 import java.util.List;
 import net.fabricmc.api.EnvType;

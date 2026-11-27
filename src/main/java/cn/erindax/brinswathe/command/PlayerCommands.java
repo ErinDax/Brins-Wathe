@@ -1,8 +1,8 @@
 package cn.erindax.brinswathe.command;
 
-import cn.erindax.brinswathe.IcFlags;
-import cn.erindax.brinswathe.NoelleAccess;
-import cn.erindax.brinswathe.Welcome;
+import cn.erindax.brinswathe.config.IcFlags;
+import cn.erindax.brinswathe.compat.NoelleAccess;
+import cn.erindax.brinswathe.mode.Welcome;
 import cn.erindax.brinswathe.stats.MatchStatsManager;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;

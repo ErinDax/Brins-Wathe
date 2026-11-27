@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.client.musicbox;
 
-import cn.erindax.brinswathe.IcFlags;
-import cn.erindax.brinswathe.client.FilePicker;
+import cn.erindax.brinswathe.config.IcFlags;
+import cn.erindax.brinswathe.client.feature.FilePicker;
 import cn.erindax.brinswathe.client.gui.MusicBoxScreen;
 import cn.erindax.brinswathe.musicbox.MusicBox;
 import cn.erindax.brinswathe.musicbox.MusicFormats;

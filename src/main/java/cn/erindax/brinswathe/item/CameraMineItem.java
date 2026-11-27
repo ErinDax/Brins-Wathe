@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.item;
 
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.entity.StalkerCameraMine;
 import cn.erindax.brinswathe.entity.TrapperFangs;
 import dev.doctor4t.wathe.cca.GameWorldComponent;

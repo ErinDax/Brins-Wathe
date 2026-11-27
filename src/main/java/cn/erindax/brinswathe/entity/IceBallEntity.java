@@ -1,9 +1,9 @@
 package cn.erindax.brinswathe.entity;
 
-import cn.erindax.brinswathe.ModEntities;
-import cn.erindax.brinswathe.ModItems;
-import cn.erindax.brinswathe.ModRoles;
-import cn.erindax.brinswathe.ModSounds;
+import cn.erindax.brinswathe.registry.ModEntities;
+import cn.erindax.brinswathe.registry.ModItems;
+import cn.erindax.brinswathe.registry.ModRoles;
+import cn.erindax.brinswathe.registry.ModSounds;
 import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.config.Tunable;
 import dev.doctor4t.wathe.game.GameFunctions;

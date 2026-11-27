@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.component;
 
 import cn.erindax.brinswathe.BrinsWathe;
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.config.Tunable;
 import cn.erindax.brinswathe.role.CowboyDuel;
 import com.google.gson.Gson;

@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.admin;
 
-import cn.erindax.brinswathe.IcFlags;
+import cn.erindax.brinswathe.config.IcFlags;
 import cn.erindax.brinswathe.component.StaminaComponent;
 import cn.erindax.brinswathe.config.ModConfig;
 import java.util.ArrayList;

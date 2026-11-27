@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.command;
 
-import cn.erindax.brinswathe.IcFlags;
-import cn.erindax.brinswathe.NoelleAccess;
+import cn.erindax.brinswathe.config.IcFlags;
+import cn.erindax.brinswathe.compat.NoelleAccess;
 import cn.erindax.brinswathe.component.StaminaComponent;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;

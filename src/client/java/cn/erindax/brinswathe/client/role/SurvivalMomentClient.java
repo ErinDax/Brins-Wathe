@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.client.role;
 
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.component.SurvivalMomentComponent;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

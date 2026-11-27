@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.client.gui;
 
-import cn.erindax.brinswathe.client.RoleLabels;
+import cn.erindax.brinswathe.client.feature.RoleLabels;
 import cn.erindax.brinswathe.component.RoundRecapComponent;
 import cn.erindax.brinswathe.stats.MatchStatsManager;
 import cn.erindax.brinswathe.stats.MatchStatsManager.ClientPayload;

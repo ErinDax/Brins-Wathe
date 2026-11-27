@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.component;
 
-import cn.erindax.brinswathe.KnifeSkins;
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.skin.KnifeSkins;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.config.Tunable;
 import cn.erindax.brinswathe.role.CowboyDuel;
 import dev.doctor4t.wathe.cca.GameWorldComponent;

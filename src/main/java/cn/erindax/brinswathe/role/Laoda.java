@@ -1,9 +1,9 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.AbilityCost;
-import cn.erindax.brinswathe.ModRoles;
-import cn.erindax.brinswathe.ModSounds;
-import cn.erindax.brinswathe.Pushed;
+import cn.erindax.brinswathe.combat.AbilityCost;
+import cn.erindax.brinswathe.registry.ModRoles;
+import cn.erindax.brinswathe.registry.ModSounds;
+import cn.erindax.brinswathe.combat.Pushed;
 import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.config.Tunable;

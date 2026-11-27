@@ -1,10 +1,10 @@
 package cn.erindax.brinswathe.command;
 
-import cn.erindax.brinswathe.HarpyRoles;
-import cn.erindax.brinswathe.IcFlags;
-import cn.erindax.brinswathe.IcModifiers;
-import cn.erindax.brinswathe.Punishment;
-import cn.erindax.brinswathe.RoleRotation;
+import cn.erindax.brinswathe.mode.HarpyRoles;
+import cn.erindax.brinswathe.config.IcFlags;
+import cn.erindax.brinswathe.modifier.IcModifiers;
+import cn.erindax.brinswathe.modifier.Punishment;
+import cn.erindax.brinswathe.mode.RoleRotation;
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.config.Tunable;
 import com.mojang.authlib.GameProfile;

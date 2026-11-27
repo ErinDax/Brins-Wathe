@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.stats;
 
 import cn.erindax.brinswathe.BrinsWathe;
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.component.ModCustomWinnerComponent;
 import cn.erindax.brinswathe.component.RoundRecapComponent;
 import cn.erindax.brinswathe.network.StatsSnapshotS2CPacket;

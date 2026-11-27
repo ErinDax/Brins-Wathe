@@ -1,9 +1,9 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.Faction;
-import cn.erindax.brinswathe.HarpyRoles;
-import cn.erindax.brinswathe.ModRoles;
-import cn.erindax.brinswathe.Welcome;
+import cn.erindax.brinswathe.combat.Faction;
+import cn.erindax.brinswathe.mode.HarpyRoles;
+import cn.erindax.brinswathe.registry.ModRoles;
+import cn.erindax.brinswathe.mode.Welcome;
 import cn.erindax.brinswathe.component.SubverterComponent;
 import cn.erindax.brinswathe.config.Tunable;
 import dev.doctor4t.wathe.api.Role;

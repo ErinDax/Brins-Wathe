@@ -1,8 +1,8 @@
 package cn.erindax.brinswathe.client.gui;
 
-import cn.erindax.brinswathe.client.AdminClient;
-import cn.erindax.brinswathe.client.MatchStatsClient;
-import cn.erindax.brinswathe.client.PersonalSettingsClient;
+import cn.erindax.brinswathe.client.feature.AdminClient;
+import cn.erindax.brinswathe.client.feature.MatchStatsClient;
+import cn.erindax.brinswathe.client.feature.PersonalSettingsClient;
 import cn.erindax.brinswathe.client.musicbox.MusicBoxClient;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

@@ -13,7 +13,7 @@ import org.objectweb.asm.tree.MethodNode;
 public final class KnifeAttackIconPatch {
     private static final String TARGET_CLASS = "dev.doctor4t.wathe.client.gui.CrosshairRenderer";
     private static final String DRAW_MIXIN = "org.BsXinQin.kinswathe.client.mixin.gui.ItemCrosshairMixin";
-    private static final String GUARD_MIXIN = "cn.erindax.brinswathe.client.mixin.KinsCrosshairMixin";
+    private static final String GUARD_MIXIN = "cn.erindax.brinswathe.client.mixin.ui.KinsCrosshairMixin";
     private static final String GUARD_NAME = "brinDrawUnlessKnifeAttack";
 
     private KnifeAttackIconPatch() {

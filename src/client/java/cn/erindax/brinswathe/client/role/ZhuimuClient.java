@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.client.role;
 
-import cn.erindax.brinswathe.ModEntities;
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.registry.ModEntities;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.entity.ZhuimuBoat;
 import cn.erindax.brinswathe.network.AbilityC2SPacket;

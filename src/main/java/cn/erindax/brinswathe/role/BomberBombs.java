@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.ModRoles;
-import cn.erindax.brinswathe.Pushed;
+import cn.erindax.brinswathe.registry.ModRoles;
+import cn.erindax.brinswathe.combat.Pushed;
 import cn.erindax.brinswathe.component.BombComponent;
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.entity.BomberMine;

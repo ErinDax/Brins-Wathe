@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.client.gui;
 
-import cn.erindax.brinswathe.client.RoleLabels;
+import cn.erindax.brinswathe.client.feature.RoleLabels;
 import cn.erindax.brinswathe.network.DraftChoiceC2SPacket;
 import cn.erindax.brinswathe.network.DraftStateS2CPacket;
 import com.mojang.blaze3d.vertex.PoseStack;

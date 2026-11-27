@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.client.gui;
 
-import cn.erindax.brinswathe.KnifeSkins;
-import cn.erindax.brinswathe.SkinPicks;
+import cn.erindax.brinswathe.skin.KnifeSkins;
+import cn.erindax.brinswathe.skin.SkinPicks;
 import cn.erindax.brinswathe.network.SkinPickChoiceC2SPacket;
 import cn.erindax.brinswathe.network.SkinPickOpenS2CPacket;
 import com.mojang.blaze3d.vertex.PoseStack;

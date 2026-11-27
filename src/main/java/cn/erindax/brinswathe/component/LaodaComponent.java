@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.component;
 
-import cn.erindax.brinswathe.ModSounds;
+import cn.erindax.brinswathe.registry.ModSounds;
 import cn.erindax.brinswathe.role.CowboyDuel;
 import cn.erindax.brinswathe.role.Laoda;
 import dev.doctor4t.wathe.cca.GameWorldComponent;

@@ -1,8 +1,8 @@
 package cn.erindax.brinswathe.component;
 
-import cn.erindax.brinswathe.IcModifiers;
-import cn.erindax.brinswathe.ModModifiers;
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.modifier.IcModifiers;
+import cn.erindax.brinswathe.registry.ModModifiers;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.config.Tunable;
 import cn.erindax.brinswathe.role.CowboyDuel;
 import dev.doctor4t.wathe.cca.GameWorldComponent;

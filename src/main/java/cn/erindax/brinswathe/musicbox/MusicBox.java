@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.musicbox;
 
-import cn.erindax.brinswathe.IcFlags;
+import cn.erindax.brinswathe.config.IcFlags;
 import cn.erindax.brinswathe.BrinsWathe;
 import cn.erindax.brinswathe.component.RoundRecapComponent;
 import cn.erindax.brinswathe.network.MusicBoxRequestC2SPacket;

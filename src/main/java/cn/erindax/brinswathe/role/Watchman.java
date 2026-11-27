@@ -1,7 +1,8 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.AbilityCost;
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.combat.AbilityCost;
+import cn.erindax.brinswathe.registry.ModRoles;
+import cn.erindax.brinswathe.registry.ShopAccess;
 import cn.erindax.brinswathe.component.BombComponent;
 import cn.erindax.brinswathe.component.TrapperComponent;
 import cn.erindax.brinswathe.config.ModConfig;
@@ -9,10 +10,21 @@ import cn.erindax.brinswathe.network.AbilityC2SPacket;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 import org.BsXinQin.kinswathe.component.AbilityPlayerComponent;
 
 public final class Watchman {
     private Watchman() {
+    }
+
+    public static void stripLeftoverKits(ServerPlayer player) {
+        Inventory inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            if (ShopAccess.isSurvivalExpertExcludedItem(inventory.getItem(slot))) {
+                inventory.setItem(slot, ItemStack.EMPTY);
+            }
+        }
     }
 
     public static void handleRescue(ServerPlayer player, GameWorldComponent gameWorld,

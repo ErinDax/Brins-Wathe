@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.component;
 
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.config.Tunable;
 import cn.erindax.brinswathe.entity.StalkerCameraMine;
 import cn.erindax.brinswathe.role.CowboyDuel;

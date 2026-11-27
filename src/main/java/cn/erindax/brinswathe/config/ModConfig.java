@@ -1,6 +1,6 @@
 package cn.erindax.brinswathe.config;
 
-import cn.erindax.brinswathe.RoleTraits;
+import cn.erindax.brinswathe.registry.RoleTraits;
 import cn.erindax.brinswathe.BrinsWathe;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;

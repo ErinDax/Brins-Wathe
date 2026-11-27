@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.client.role;
 
 import cn.erindax.brinswathe.role.MorphlingAccess;
-import cn.erindax.brinswathe.NoelleAccess;
+import cn.erindax.brinswathe.compat.NoelleAccess;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;

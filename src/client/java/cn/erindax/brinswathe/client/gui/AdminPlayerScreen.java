@@ -4,7 +4,7 @@ import cn.erindax.brinswathe.admin.AdminPanel;
 import cn.erindax.brinswathe.admin.AdminSetting;
 import cn.erindax.brinswathe.admin.AdminSnapshot;
 import cn.erindax.brinswathe.admin.Remark;
-import cn.erindax.brinswathe.client.AdminClient;
+import cn.erindax.brinswathe.client.feature.AdminClient;
 import dev.doctor4t.wathe.api.WatheRoles;
 import java.util.ArrayList;
 import java.util.Arrays;

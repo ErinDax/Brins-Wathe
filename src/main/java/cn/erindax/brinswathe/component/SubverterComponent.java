@@ -1,7 +1,7 @@
 package cn.erindax.brinswathe.component;
 
-import cn.erindax.brinswathe.Faction;
-import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.combat.Faction;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.role.Subversion;
 import cn.erindax.brinswathe.role.CowboyDuel;
 import cn.erindax.brinswathe.config.Tunable;

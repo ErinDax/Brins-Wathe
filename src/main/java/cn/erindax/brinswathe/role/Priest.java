@@ -1,10 +1,10 @@
 package cn.erindax.brinswathe.role;
 
-import cn.erindax.brinswathe.AbilityCost;
+import cn.erindax.brinswathe.combat.AbilityCost;
 import cn.erindax.brinswathe.BrinsWathe;
-import cn.erindax.brinswathe.ModRoles;
-import cn.erindax.brinswathe.NoelleAccess;
-import cn.erindax.brinswathe.Punishment;
+import cn.erindax.brinswathe.registry.ModRoles;
+import cn.erindax.brinswathe.compat.NoelleAccess;
+import cn.erindax.brinswathe.modifier.Punishment;
 import cn.erindax.brinswathe.component.FuneralComponent;
 import cn.erindax.brinswathe.component.MediumComponent;
 import cn.erindax.brinswathe.component.MorticianComponent;

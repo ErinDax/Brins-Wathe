@@ -3,7 +3,7 @@ package cn.erindax.brinswathe.client.gui;
 import cn.erindax.brinswathe.admin.AdminPanel;
 import cn.erindax.brinswathe.admin.AdminSetting;
 import cn.erindax.brinswathe.admin.AdminSnapshot;
-import cn.erindax.brinswathe.client.AdminClient;
+import cn.erindax.brinswathe.client.feature.AdminClient;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;

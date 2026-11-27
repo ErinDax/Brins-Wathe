@@ -2,7 +2,7 @@ package cn.erindax.brinswathe.client.gui;
 
 import cn.erindax.brinswathe.admin.AdminPanel;
 import cn.erindax.brinswathe.admin.AdminSnapshot;
-import cn.erindax.brinswathe.client.AdminClient;
+import cn.erindax.brinswathe.client.feature.AdminClient;
 import com.google.gson.JsonArray;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.WatheRoles;

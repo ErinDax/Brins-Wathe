@@ -1,11 +1,11 @@
 package cn.erindax.brinswathe.command;
 
-import cn.erindax.brinswathe.AfkKickManager;
-import cn.erindax.brinswathe.IcFlags;
-import cn.erindax.brinswathe.KnifeSkins;
-import cn.erindax.brinswathe.RoleWeights;
-import cn.erindax.brinswathe.SkinEditors;
-import cn.erindax.brinswathe.SkinPicks;
+import cn.erindax.brinswathe.feature.AfkKickManager;
+import cn.erindax.brinswathe.config.IcFlags;
+import cn.erindax.brinswathe.skin.KnifeSkins;
+import cn.erindax.brinswathe.mode.RoleWeights;
+import cn.erindax.brinswathe.skin.SkinEditors;
+import cn.erindax.brinswathe.skin.SkinPicks;
 import cn.erindax.brinswathe.admin.AdminPanel;
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.config.Tunable;
