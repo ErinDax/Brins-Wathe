@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe.mixin;
 
 import cn.erindax.brinswathe.component.RoundRecapComponent;
+import cn.erindax.brinswathe.stats.MatchStatsManager;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
@@ -23,5 +24,6 @@ public abstract class RoundRecapKillMixin {
         CallbackInfo ci
     ) {
         RoundRecapComponent.onPlayerKilled(victim, killer, deathReason);
+        MatchStatsManager.onPlayerKilled(victim, killer, deathReason);
     }
 }

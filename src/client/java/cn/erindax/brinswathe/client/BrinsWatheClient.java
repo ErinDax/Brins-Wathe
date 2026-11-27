@@ -141,6 +141,7 @@ public class BrinsWatheClient implements ClientModInitializer {
         SecretMurderClient.init();
         WelcomeClient.init();
         AdminClient.init();
+        MatchStatsClient.init();
         InstinctClient.init();
         VersionCheckClient.init();
         ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> {

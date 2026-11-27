@@ -26,6 +26,9 @@ import cn.erindax.brinswathe.network.AbilityC2SPacket;
 import cn.erindax.brinswathe.network.AdminActionC2SPacket;
 import cn.erindax.brinswathe.network.AdminSaveC2SPacket;
 import cn.erindax.brinswathe.network.AdminSnapshotS2CPacket;
+import cn.erindax.brinswathe.network.StatsRequestC2SPacket;
+import cn.erindax.brinswathe.network.StatsSnapshotS2CPacket;
+import cn.erindax.brinswathe.stats.MatchStatsManager;
 import cn.erindax.brinswathe.network.BuySlotC2SPacket;
 import cn.erindax.brinswathe.network.ConfigS2CPacket;
 import cn.erindax.brinswathe.network.DraftChoiceC2SPacket;
@@ -223,8 +226,11 @@ public class BrinsWathe implements ModInitializer {
 		PayloadTypeRegistry.playC2S().register(AdminSaveC2SPacket.TYPE, AdminSaveC2SPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playC2S().register(AdminActionC2SPacket.TYPE, AdminActionC2SPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playC2S().register(SpyGuessC2SPacket.TYPE, SpyGuessC2SPacket.STREAM_CODEC);
+		PayloadTypeRegistry.playC2S().register(StatsRequestC2SPacket.TYPE, StatsRequestC2SPacket.STREAM_CODEC);
+		PayloadTypeRegistry.playS2C().register(StatsSnapshotS2CPacket.TYPE, StatsSnapshotS2CPacket.STREAM_CODEC);
 		registerPackets();
 		VersionCheck.init();
+		MatchStatsManager.init();
 		MusicBox.init();
 		SkinPicks.init();
 		Draft.init();
@@ -725,6 +731,10 @@ public class BrinsWathe implements ModInitializer {
 		}
 	}
 	private void registerPackets() {
+		ServerPlayNetworking.registerGlobalReceiver(
+			StatsRequestC2SPacket.TYPE,
+			(payload, context) -> MatchStatsManager.sendSnapshot(context.player())
+		);
 		ServerPlayNetworking.registerGlobalReceiver(
 			AbilityC2SPacket.TYPE,
 			(payload, context) -> {

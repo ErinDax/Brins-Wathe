@@ -2,6 +2,7 @@ package cn.erindax.brinswathe;
 
 import cn.erindax.brinswathe.component.LiangziComponent;
 import cn.erindax.brinswathe.component.ResurrectedComponent;
+import cn.erindax.brinswathe.stats.MatchStatsManager;
 import cn.erindax.brinswathe.config.Tunable;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.WatheRoles;
@@ -44,6 +45,7 @@ public final class IcRoundStart {
             }
             stampFakeKnives(serverPlayer);
         }
+        MatchStatsManager.onRoundStart(world, game);
     }
 
     public static void resetPlayer(Player player) {

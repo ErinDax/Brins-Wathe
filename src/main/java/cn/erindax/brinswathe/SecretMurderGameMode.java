@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe;
 
 import cn.erindax.brinswathe.network.SecretCohortS2CPacket;
+import cn.erindax.brinswathe.stats.MatchStatsManager;
 import dev.doctor4t.wathe.api.GameMode;
 import dev.doctor4t.wathe.api.WatheRoles;
 import dev.doctor4t.wathe.cca.GameRoundEndComponent;
@@ -53,6 +54,7 @@ public class SecretMurderGameMode extends GameMode {
                 ServerPlayNetworking.send(player, new SecretCohortS2CPacket(fakeCohorts(player, players, killers - 1, random)));
             }
         }
+        MatchStatsManager.onRoundStart(world, game);
     }
 
     @Override

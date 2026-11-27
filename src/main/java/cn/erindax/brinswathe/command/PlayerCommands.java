@@ -3,6 +3,7 @@ package cn.erindax.brinswathe.command;
 import cn.erindax.brinswathe.IcFlags;
 import cn.erindax.brinswathe.NoelleAccess;
 import cn.erindax.brinswathe.Welcome;
+import cn.erindax.brinswathe.stats.MatchStatsManager;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import dev.doctor4t.wathe.api.Role;
@@ -39,6 +40,11 @@ public final class PlayerCommands {
 
     static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(Commands.literal("killme").executes(context -> killme(context.getSource())));
+        dispatcher.register(
+            Commands.literal("bwstats")
+                .requires(source -> source.hasPermission(0))
+                .executes(context -> openStats(context.getSource()))
+        );
 
         dispatcher.register(
             Commands.literal("iWantBe")
@@ -58,6 +64,13 @@ public final class PlayerCommands {
                         StringArgumentType.getString(context, "value")
                     )))
         );
+    }
+
+    private static int openStats(CommandSourceStack source) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null) return 0;
+        MatchStatsManager.sendSnapshot(player);
+        return 1;
     }
 
     private static int wantBe(CommandSourceStack source, String rawValue) {

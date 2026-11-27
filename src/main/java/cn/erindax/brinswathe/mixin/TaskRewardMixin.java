@@ -8,6 +8,7 @@ import cn.erindax.brinswathe.component.SniperComponent;
 import cn.erindax.brinswathe.component.ValentinaComponent;
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.config.Tunable;
+import cn.erindax.brinswathe.stats.MatchStatsManager;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerMoodComponent;
@@ -130,6 +131,7 @@ public abstract class TaskRewardMixin {
         }
         if (this.brin$taskCompleted) {
             this.brin$taskCompleted = false;
+            MatchStatsManager.onTaskCompleted(this.player);
             GameWorldComponent game = GameWorldComponent.KEY.get(this.player.level());
             if (game.isRole(this.player, ModRoles.SNIPER)) {
                 SniperComponent sniper = SniperComponent.KEY.get(this.player);

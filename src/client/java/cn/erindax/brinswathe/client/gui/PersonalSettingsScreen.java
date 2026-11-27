@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe.client.gui;
 
 import cn.erindax.brinswathe.client.AdminClient;
+import cn.erindax.brinswathe.client.MatchStatsClient;
 import cn.erindax.brinswathe.client.PersonalSettingsClient;
 import cn.erindax.brinswathe.client.musicbox.MusicBoxClient;
 import net.fabricmc.api.EnvType;
@@ -25,7 +26,7 @@ public final class PersonalSettingsScreen extends Screen {
     protected void init() {
         int center = this.width / 2;
         boolean admin = AdminClient.canOpen(this.minecraft);
-        this.top = this.height / 2 - (admin ? 70 : 58);
+        this.top = this.height / 2 - (admin ? 82 : 70);
         this.addRenderableWidget(Button.builder(
                 Component.translatable("gui.brinswathe.settings.buy_slot"),
                 button -> this.minecraft.setScreen(new BuySlotScreen(this)))
@@ -41,10 +42,15 @@ public final class PersonalSettingsScreen extends Screen {
                 button -> MusicBoxClient.openScreen(this.minecraft, this))
             .bounds(center - 100, this.top + 48, 200, 20)
             .build());
+        this.addRenderableWidget(Button.builder(
+                Component.translatable("gui.brinswathe.settings.match_stats"),
+                button -> MatchStatsClient.requestOpen(this))
+            .bounds(center - 100, this.top + 72, 200, 20)
+            .build());
         CycleButton<Boolean> muteKnife = CycleButton.onOffBuilder(PersonalSettingsClient.muteKnifeSkinSound())
             .create(
                 center - 100,
-                this.top + 72,
+                this.top + 96,
                 200,
                 20,
                 Component.translatable("gui.brinswathe.settings.mute_knife_sound"),
@@ -52,12 +58,12 @@ public final class PersonalSettingsScreen extends Screen {
             );
         muteKnife.setTooltip(Tooltip.create(Component.translatable("gui.brinswathe.settings.mute_knife_sound.tip")));
         this.addRenderableWidget(muteKnife);
-        int doneTop = this.top + 104;
+        int doneTop = this.top + 128;
         if (admin) {
             this.addRenderableWidget(Button.builder(
                     Component.translatable("gui.brinswathe.settings.admin"),
                     button -> AdminClient.open())
-                .bounds(center - 100, this.top + 96, 200, 20)
+                .bounds(center - 100, this.top + 120, 200, 20)
                 .build());
             doneTop += 24;
         }
