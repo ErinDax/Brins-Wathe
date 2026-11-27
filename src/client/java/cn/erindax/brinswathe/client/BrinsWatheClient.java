@@ -31,6 +31,7 @@ import cn.erindax.brinswathe.network.CowboyDuelHideS2CPacket;
 import cn.erindax.brinswathe.network.CowboyDuelIdentityS2CPacket;
 import cn.erindax.brinswathe.network.CowboyDuelLookLockS2CPacket;
 import cn.erindax.brinswathe.network.RpsStateS2CPacket;
+import cn.erindax.brinswathe.role.Farmer;
 
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.client.WatheClient;
@@ -101,6 +102,15 @@ public class BrinsWatheClient implements ClientModInitializer {
                     seconds = Math.max(1, Mth.ceil(percent * ModConfig.xueziCooldownSeconds()));
                 }
                 lines.add(Component.translatable("item.brinswathe.xuezi.cooldown", seconds));
+                return;
+            }
+            if (stack.is(ModItems.WHIP)) {
+                lines.add(Component.translatable("item.brinswathe.whip.tooltip.right"));
+                lines.add(Component.translatable(
+                    "item.brinswathe.whip.tooltip.left",
+                    Farmer.remainingLeftUses(stack),
+                    Math.max(1, cn.erindax.brinswathe.config.Tunable.FARMER_WHIP_MAX_LEFT_USES.intValue())
+                ));
                 return;
             }
             if (stack.is(WatheItems.KNIFE)) {

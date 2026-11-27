@@ -60,6 +60,7 @@ public final class RoleTraits {
         brin("arms_dealer").shop(ShopAccess::armsDealerShop);
         brin("copycat").balanceHud().skilledCivilian().shop(ShopAccess::emptyShop);
         brin("ghost_attendant").skilledCivilian().shop(ShopAccess::emptyShop);
+        brin("farmer").economy().skilledCivilian().shop(ShopAccess::farmerShop);
 
         other(ShopAccess.STUPID_EXPRESS_THIEF_ID).economy().shopClosed();
         other(ShopAccess.STUPID_EXPRESS_ARSONIST_ID).shopClosed();

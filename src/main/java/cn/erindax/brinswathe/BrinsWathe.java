@@ -76,6 +76,7 @@ import cn.erindax.brinswathe.role.Cowboy;
 import cn.erindax.brinswathe.role.CowboyDuel;
 import cn.erindax.brinswathe.role.Disarm;
 import cn.erindax.brinswathe.role.Executioner;
+import cn.erindax.brinswathe.role.Farmer;
 import cn.erindax.brinswathe.role.Gambler;
 import cn.erindax.brinswathe.role.GamblerSettlement;
 import cn.erindax.brinswathe.role.Grappler;
@@ -240,6 +241,7 @@ public class BrinsWathe implements ModInitializer {
 		ArchivistWitness.init();
 		Funeral.init();
 		Disarm.init();
+		Farmer.init();
 		Zhuimu.init();
 		registerConfigSync();
 		registerCommands();

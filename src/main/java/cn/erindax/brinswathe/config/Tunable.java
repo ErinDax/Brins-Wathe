@@ -93,6 +93,12 @@ public enum Tunable {
     EXECUTIONER_CONVERSION_BALANCE("roles.executioner.conversion_balance", 200),
     EXECUTIONER_REVIVE_INVISIBILITY_SECONDS("roles.executioner.revive_invisibility_seconds", 30),
 
+    FARMER_WHIP_PRICE("roles.farmer.whip_price", Kind.COUNT, 200),
+    FARMER_WHIP_COOLDOWN_SECONDS("roles.farmer.whip_cooldown_seconds", Kind.COUNT, 60),
+    FARMER_WHIP_RANGE("roles.farmer.whip_range", 5.0D, 1.0D, 16.0D),
+    FARMER_WHIP_KNOCKBACK("roles.farmer.whip_knockback", 1.15D, 0.1D, 5.0D),
+    FARMER_WHIP_MAX_LEFT_USES("roles.farmer.whip_max_left_uses", 2, 1, 64),
+
     GAMBLER_SKILL_COST("roles.gambler.skill_cost", Kind.COUNT, 100),
     GAMBLER_WIN_BONUS("roles.gambler.win_bonus", 200),
     GAMBLER_LOSS_PENALTY("roles.gambler.loss_penalty", 75),

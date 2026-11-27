@@ -220,6 +220,13 @@ public final class ShopAccess {
             ShopEntry.Type.TOOL
         ));
     }
+    static List<ShopEntry> farmerShop(GameWorldComponent game, Player player, String roleId) {
+        return List.of(new ShopEntry(
+            ModItems.WHIP.getDefaultInstance(),
+            Tunable.FARMER_WHIP_PRICE.intValue(),
+            ShopEntry.Type.TOOL
+        ));
+    }
     public static boolean ignoresOwnedCheck(ShopEntry entry) {
         return entry instanceof NecromancerRefreshShopEntry
             || entry instanceof NoisemakerFirecrackerShopEntry

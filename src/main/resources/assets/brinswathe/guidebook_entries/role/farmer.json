@@ -1,0 +1,10 @@
+{
+  "title": "guidebook.role.brin:farmer",
+  "subtitle": "guidebook.role.title.brin:farmer",
+  "keywords": ["guidebook.role.brin:farmer"],
+  "description": [{
+    "id": "description",
+    "type": "text",
+    "text": "guidebook.role.description.brin:farmer"
+  }]
+}

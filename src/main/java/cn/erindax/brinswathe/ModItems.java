@@ -4,6 +4,7 @@ import cn.erindax.brinswathe.item.BombItem;
 import cn.erindax.brinswathe.item.BoneKnifeItem;
 import cn.erindax.brinswathe.item.CameraMineItem;
 import cn.erindax.brinswathe.item.MineItem;
+import cn.erindax.brinswathe.item.WhipItem;
 import cn.erindax.brinswathe.item.XueziItem;
 import cn.erindax.brinswathe.item.ZhuimuBoatItem;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -40,6 +41,12 @@ public final class ModItems {
         BuiltInRegistries.ITEM,
         ResourceLocation.fromNamespaceAndPath(BrinsWathe.MOD_ID, "camera_mine"),
         new CameraMineItem(new Item.Properties().stacksTo(1))
+    );
+
+    public static final Item WHIP = Registry.register(
+        BuiltInRegistries.ITEM,
+        ResourceLocation.fromNamespaceAndPath(BrinsWathe.MOD_ID, "whip"),
+        new WhipItem(new Item.Properties().stacksTo(1))
     );
 
     public static final Item EXTRA_TRAP = Registry.register(
