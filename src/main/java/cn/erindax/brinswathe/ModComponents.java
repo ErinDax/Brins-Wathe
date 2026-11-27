@@ -129,9 +129,6 @@ public class ModComponents implements EntityComponentInitializer, WorldComponent
         registry.beginRegistration(Player.class, SpyComponent.KEY)
             .respawnStrategy(RespawnCopyStrategy.NEVER_COPY)
             .end(SpyComponent::new);
-        registry.beginRegistration(Player.class, MuzzlerAbilityComponent.KEY)
-            .respawnStrategy(RespawnCopyStrategy.NEVER_COPY)
-            .end(MuzzlerAbilityComponent::new);
         registry.beginRegistration(Player.class, ResurrectedComponent.KEY)
             .respawnStrategy(RespawnCopyStrategy.NEVER_COPY)
             .end(ResurrectedComponent::new);
@@ -144,5 +141,6 @@ public class ModComponents implements EntityComponentInitializer, WorldComponent
         registry.register(CoWinnerComponent.KEY, CoWinnerComponent::new);
         registry.register(DisarmComponent.KEY, DisarmComponent::new);
         registry.register(SurvivalMomentComponent.KEY, SurvivalMomentComponent::new);
+        registry.register(MuzzlerAbilityComponent.KEY, MuzzlerAbilityComponent::new);
     }
 }

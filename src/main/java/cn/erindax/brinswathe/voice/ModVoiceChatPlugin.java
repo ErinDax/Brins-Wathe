@@ -3,12 +3,17 @@ package cn.erindax.brinswathe.voice;
 import cn.erindax.brinswathe.role.CowboyDuel;
 import cn.erindax.brinswathe.component.ConspiratorComponent;
 import cn.erindax.brinswathe.component.MediumComponent;
+import cn.erindax.brinswathe.component.MuzzlerAbilityComponent;
 import de.maxhenkel.voicechat.api.Group;
 import de.maxhenkel.voicechat.api.VoicechatApi;
 import de.maxhenkel.voicechat.api.VoicechatConnection;
 import de.maxhenkel.voicechat.api.VoicechatPlugin;
 import de.maxhenkel.voicechat.api.VoicechatServerApi;
+import de.maxhenkel.voicechat.api.events.EntitySoundPacketEvent;
 import de.maxhenkel.voicechat.api.events.EventRegistration;
+import de.maxhenkel.voicechat.api.events.LocationalSoundPacketEvent;
+import de.maxhenkel.voicechat.api.events.SoundPacketEvent;
+import de.maxhenkel.voicechat.api.events.StaticSoundPacketEvent;
 import de.maxhenkel.voicechat.api.events.VoicechatServerStartedEvent;
 import de.maxhenkel.voicechat.api.events.VoicechatServerStoppedEvent;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
@@ -43,6 +48,16 @@ public final class ModVoiceChatPlugin implements VoicechatPlugin {
             serverApi = null;
             TrainVoicePlugin.GROUP = null;
         });
+        registration.registerEvent(EntitySoundPacketEvent.class, ModVoiceChatPlugin::muteDeafenedReceiver);
+        registration.registerEvent(LocationalSoundPacketEvent.class, ModVoiceChatPlugin::muteDeafenedReceiver);
+        registration.registerEvent(StaticSoundPacketEvent.class, ModVoiceChatPlugin::muteDeafenedReceiver);
+    }
+
+    private static void muteDeafenedReceiver(SoundPacketEvent<?> event) {
+        ServerPlayer receiver = getPlayer(event.getReceiverConnection());
+        if (receiver != null && MuzzlerAbilityComponent.isDeafened(receiver)) {
+            event.cancel();
+        }
     }
 
     public static boolean addPlayer(UUID playerId) {

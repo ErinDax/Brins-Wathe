@@ -19,7 +19,7 @@ public abstract class MuzzlerNotifySoundMixin {
         float pitch,
         CallbackInfo ci
     ) {
-        if (MuzzlerAbilityComponent.isActive((Player) (Object) this)) {
+        if (MuzzlerAbilityComponent.isDeafened((Player) (Object) this)) {
             ci.cancel();
         }
     }

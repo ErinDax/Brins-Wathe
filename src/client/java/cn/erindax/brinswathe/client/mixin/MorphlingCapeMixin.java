@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe.client.mixin;
 
 import cn.erindax.brinswathe.client.role.MorphlingClient;
+import cn.erindax.brinswathe.client.role.MuzzlerSilenceClient;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.fabricmc.api.EnvType;
@@ -22,6 +23,7 @@ public abstract class MorphlingCapeMixin {
         )
     )
     private PlayerSkin brinDisguiseCape(AbstractClientPlayer player, Operation<PlayerSkin> original) {
+        if (MuzzlerSilenceClient.isBlackoutActive(player.level())) return MuzzlerSilenceClient.BLACK_SKIN;
         PlayerSkin disguise = MorphlingClient.disguiseSkin(player);
         return disguise != null ? disguise : original.call(player);
     }

@@ -17,14 +17,14 @@ public final class Muzzler {
         if (!gameWorld.isRole(player, StarryExpressRoles.MUZZLER)) return;
         AbilityComponent ability = AbilityComponent.KEY.get(player);
         if (ability == null || ability.cooldown > 0) return;
-        MuzzlerAbilityComponent muzzler = MuzzlerAbilityComponent.KEY.get(player);
-        if (muzzler == null || muzzler.getTicks() > 0) return;
+        MuzzlerAbilityComponent muzzler = MuzzlerAbilityComponent.KEY.get(player.level());
+        if (muzzler == null || muzzler.ticksOf(player) > 0) return;
         PlayerShopComponent shop = PlayerShopComponent.KEY.get(player);
         int cost = Tunable.MUZZLER_SILENCE_COST.intValue();
         if (shop == null || shop.balance < cost) return;
         shop.balance -= cost;
         shop.sync();
         ability.setCooldown(Tunable.MUZZLER_SILENCE_COOLDOWN_SECONDS.ticks());
-        muzzler.setTicks(Tunable.MUZZLER_SILENCE_DURATION_SECONDS.ticks());
+        muzzler.activate(player.getUUID(), Tunable.MUZZLER_SILENCE_DURATION_SECONDS.ticks());
     }
 }

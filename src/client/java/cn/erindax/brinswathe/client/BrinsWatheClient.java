@@ -6,6 +6,7 @@ import cn.erindax.brinswathe.ModSounds;
 import cn.erindax.brinswathe.KnifeSkins;
 import cn.erindax.brinswathe.client.role.DisarmClient;
 import cn.erindax.brinswathe.client.role.IllusionistClient;
+import cn.erindax.brinswathe.client.role.MuzzlerSilenceClient;
 import cn.erindax.brinswathe.client.role.PuppetClient;
 import cn.erindax.brinswathe.client.role.SniperClient;
 import cn.erindax.brinswathe.client.role.StalkerTrackerHud;
@@ -178,6 +179,7 @@ public class BrinsWatheClient implements ClientModInitializer {
         RpsHud.init();
         FuneralClient.init();
         DisarmClient.init();
+        MuzzlerSilenceClient.init();
         SurvivalMomentClient.init();
         ZhuimuClient.init();
         VagrantClient.init();

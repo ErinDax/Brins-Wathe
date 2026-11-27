@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe.client.mixin;
 
 import cn.erindax.brinswathe.client.role.MorphlingClient;
+import cn.erindax.brinswathe.client.role.MuzzlerSilenceClient;
 import cn.erindax.brinswathe.client.role.PuppetClient;
 import cn.erindax.brinswathe.component.StuntDoubleComponent;
 
@@ -24,6 +25,10 @@ public abstract class PlayerSkinMixin {
     @Inject(method = "getSkin", at = @At("HEAD"), cancellable = true)
     private void brinOverrideSkin(CallbackInfoReturnable<PlayerSkin> cir) {
         AbstractClientPlayer self = (AbstractClientPlayer)(Object)this;
+        if (MuzzlerSilenceClient.isBlackoutActive(self.level())) {
+            cir.setReturnValue(MuzzlerSilenceClient.BLACK_SKIN);
+            return;
+        }
         PlayerSkin puppetSkin = PuppetClient.puppetSkinOverride(self);
         if (puppetSkin != null) {
             cir.setReturnValue(puppetSkin);

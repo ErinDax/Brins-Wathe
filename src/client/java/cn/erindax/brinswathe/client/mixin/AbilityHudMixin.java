@@ -587,11 +587,12 @@ public abstract class AbilityHudMixin {
     }
 
     private void renderMuzzlerAbilityHud(GuiGraphics context, Font font, LocalPlayer player) {
-        MuzzlerAbilityComponent muzzler = MuzzlerAbilityComponent.KEY.get(player);
+        MuzzlerAbilityComponent muzzler = MuzzlerAbilityComponent.KEY.get(player.level());
         AbilityComponent starryAbility = AbilityComponent.KEY.get(player);
         PlayerShopComponent shop = PlayerShopComponent.KEY.get(player);
-        if (muzzler != null && muzzler.getTicks() > 0) {
-            Component line = Component.translatable("tip.brinswathe.muzzler.duration", muzzler.getTicks() / 20);
+        int activeTicks = muzzler == null ? 0 : muzzler.ticksOf(player);
+        if (activeTicks > 0) {
+            Component line = Component.translatable("tip.brinswathe.muzzler.duration", (activeTicks + 19) / 20);
             int y = context.guiHeight() - font.lineHeight - 2;
             context.drawString(
                 font,

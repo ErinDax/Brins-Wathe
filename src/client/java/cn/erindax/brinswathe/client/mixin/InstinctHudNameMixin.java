@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe.client.mixin;
 
 import cn.erindax.brinswathe.IcFlags;
+import cn.erindax.brinswathe.client.role.MuzzlerSilenceClient;
 import dev.doctor4t.wathe.client.WatheClient;
 import java.util.Optional;
 import net.minecraft.client.Minecraft;
@@ -33,6 +34,7 @@ public abstract class InstinctHudNameMixin {
         Minecraft client = Minecraft.getInstance();
         LocalPlayer viewer = client.player;
         if (viewer == null || client.level == null) return;
+        if (MuzzlerSilenceClient.isBlackoutActive(client.level)) return;
         if (!WatheClient.isInstinctEnabled()) return;
 
         float tickDelta = delta.getGameTimeDeltaPartialTick(true);

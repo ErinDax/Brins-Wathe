@@ -289,8 +289,8 @@ public class BrinsWathe implements ModInitializer {
 		GameEvents.ON_GAME_START.register(gameMode -> ModItemCooldowns.schedule());
 		GameEvents.ON_GAME_START.register(gameMode -> GuesserSuspension.reset());
 		ResetPlayerEvent.EVENT.register(player -> {
-			MuzzlerAbilityComponent component = MuzzlerAbilityComponent.KEY.get(player);
-			if (component != null) component.reset();
+			MuzzlerAbilityComponent component = MuzzlerAbilityComponent.KEY.get(player.level());
+			if (component != null) component.clearPlayer(player.getUUID());
 			IcRoundStart.resetPlayer(player);
 			ModVoiceChatPlugin.resetPlayer(player.getUUID());
 		});

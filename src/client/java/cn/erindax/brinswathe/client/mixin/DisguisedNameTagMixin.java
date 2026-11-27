@@ -1,11 +1,13 @@
 package cn.erindax.brinswathe.client.mixin;
 
 import cn.erindax.brinswathe.client.DisguiseClient;
+import cn.erindax.brinswathe.client.role.MuzzlerSilenceClient;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.doctor4t.wathe.client.gui.RoleNameRenderer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,6 +24,9 @@ public abstract class DisguisedNameTagMixin {
         )
     )
     private static Component brinDisguisedName(Player player, Operation<Component> original) {
+        if (MuzzlerSilenceClient.isBlackoutActive(player.level())) {
+            return Component.literal("??????").withStyle(ChatFormatting.OBFUSCATED, ChatFormatting.DARK_GRAY);
+        }
         Component disguised = DisguiseClient.disguisedName(player);
         return disguised == null ? original.call(player) : disguised;
     }
