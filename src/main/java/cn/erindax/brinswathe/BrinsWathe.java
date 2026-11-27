@@ -85,6 +85,7 @@ import cn.erindax.brinswathe.role.IceMage;
 import cn.erindax.brinswathe.role.Illusionist;
 import cn.erindax.brinswathe.role.InsaneKiller;
 import cn.erindax.brinswathe.role.Inspector;
+import cn.erindax.brinswathe.role.Laoda;
 import cn.erindax.brinswathe.role.Medium;
 import cn.erindax.brinswathe.role.Morphling;
 import cn.erindax.brinswathe.role.Mortician;
@@ -810,6 +811,7 @@ public class BrinsWathe implements ModInitializer {
                     case AbilityC2SPacket.ABILITY_COPYCAT_LEARN -> Copycat.handleLearn(player, gameWorld, payload);
                     case AbilityC2SPacket.ABILITY_COPYCAT_USE -> Copycat.handleUse(player, gameWorld, payload);
                     case AbilityC2SPacket.ABILITY_ICE_MAGE_CHILL -> IceMage.handleChill(player, gameWorld, ability);
+                    case AbilityC2SPacket.ABILITY_LAODA_ELBOW -> Laoda.handleElbow(player, gameWorld, ability, payload);
                 }
 			}
 		);

@@ -281,6 +281,8 @@ public abstract class AbilityHudMixin {
             renderConfiguredRoleAbilityHud(context, font, ability, player, "half_spirit", ModRoles.HALF_SPIRIT.color());
         } else if (gameWorld.isRole(player, ModRoles.ICE_MAGE)) {
             renderConfiguredRoleAbilityHud(context, font, ability, player, "ice_mage", ModRoles.ICE_MAGE.color());
+        } else if (gameWorld.isRole(player, ModRoles.LAODA)) {
+            renderConfiguredRoleAbilityHud(context, font, ability, player, "laoda", ModRoles.LAODA.color());
         } else if (gameWorld.isRole(player, ModRoles.PRIEST)) {
             renderConfiguredRoleAbilityHud(context, font, ability, player, "priest", ModRoles.PRIEST.color());
         } else if (gameWorld.isRole(player, ModRoles.LIANGZI)) {

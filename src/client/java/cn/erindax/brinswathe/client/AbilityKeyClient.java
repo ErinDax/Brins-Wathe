@@ -288,6 +288,21 @@ public final class AbilityKeyClient {
                 ClientPlayNetworking.send(new AbilityC2SPacket(
                     AbilityC2SPacket.ABILITY_ICE_MAGE_CHILL, null));
             }
+        } else if (gameWorld.isRole(player, ModRoles.LAODA)) {
+            if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
+            if (ability != null && ability.cooldown > 0) return;
+            PlayerShopComponent shop = PlayerShopComponent.KEY.get(player);
+            if (shop == null || shop.balance < ModConfig.skillCost("laoda")) return;
+            UUID targetId = AimClient.findLaodaElbowTarget(player);
+            if (targetId != null) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(
+                    AbilityC2SPacket.ABILITY_LAODA_ELBOW, targetId));
+            } else {
+                player.displayClientMessage(
+                    Component.translatable("message.brinswathe.laoda.no_target", Tunable.LAODA_ELBOW_RANGE.text()),
+                    true
+                );
+            }
         } else if (gameWorld.isRole(player, ModRoles.PRIEST)) {
             if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
             PlayerShopComponent shop = PlayerShopComponent.KEY.get(player);
@@ -397,6 +412,18 @@ public final class AbilityKeyClient {
             UUID targetId = AimClient.findWatchmanTarget(player);
             if (targetId != null) {
                 ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, targetId));
+            }
+            return;
+        }
+        if (ModRoles.LAODA.identifier().equals(roleId)) {
+            UUID targetId = AimClient.findLaodaElbowTarget(player);
+            if (targetId != null) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, targetId));
+            } else {
+                player.displayClientMessage(
+                    Component.translatable("message.brinswathe.laoda.no_target", Tunable.LAODA_ELBOW_RANGE.text()),
+                    true
+                );
             }
             return;
         }

@@ -28,6 +28,16 @@
       "brinswathe:ice_ball_explode"
     ]
   },
+  "laoda_man": {
+    "sounds": [
+      "brinswathe:laoda_man"
+    ]
+  },
+  "laoda_out": {
+    "sounds": [
+      "brinswathe:laoda_out"
+    ]
+  },
   "music_box": {
     "sounds": [
       {

@@ -237,6 +237,13 @@ public final class ShopAccess {
             GameConstants.SHOP_ENTRIES.stream()
         ).toList();
     }
+    static List<ShopEntry> laodaShop(GameWorldComponent game, Player player, String roleId) {
+        return List.of(new ShopEntry(
+            ModItems.ICED_TEA.getDefaultInstance(),
+            Tunable.LAODA_ICED_TEA_PRICE.intValue(),
+            ShopEntry.Type.TOOL
+        ));
+    }
     public static boolean ignoresOwnedCheck(ShopEntry entry) {
         return entry instanceof NecromancerRefreshShopEntry
             || entry instanceof NoisemakerFirecrackerShopEntry

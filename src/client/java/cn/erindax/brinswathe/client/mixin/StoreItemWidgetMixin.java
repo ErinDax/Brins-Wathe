@@ -68,6 +68,11 @@ public abstract class StoreItemWidgetMixin implements ModStoreItemWidget {
             float percent = player.getCooldowns().getCooldownPercent(ModItems.ICE_BALL, delta);
             return Math.max(1, Mth.ceil(percent * Tunable.ICE_MAGE_BALL_COOLDOWN_SECONDS.intValue()));
         }
+        if (this.entry.stack().is(ModItems.ICED_TEA)) {
+            if (!player.getCooldowns().isOnCooldown(ModItems.ICED_TEA)) return 0;
+            float percent = player.getCooldowns().getCooldownPercent(ModItems.ICED_TEA, delta);
+            return Math.max(1, Mth.ceil(percent * Tunable.LAODA_ICED_TEA_COOLDOWN_SECONDS.intValue()));
+        }
         BombComponent bomb = BombComponent.KEY.get(player);
         if (bomb == null) return 0;
         if (ShopAccess.isBomberShopBomb(this.entry.stack())) {

@@ -7,6 +7,7 @@ import cn.erindax.brinswathe.ModSounds;
 import cn.erindax.brinswathe.KnifeSkins;
 import cn.erindax.brinswathe.client.role.DisarmClient;
 import cn.erindax.brinswathe.client.role.IllusionistClient;
+import cn.erindax.brinswathe.client.role.LaodaPropellerLayer;
 import cn.erindax.brinswathe.client.role.MuzzlerSilenceClient;
 import cn.erindax.brinswathe.client.role.PuppetClient;
 import cn.erindax.brinswathe.client.role.SniperClient;
@@ -49,7 +50,9 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -125,6 +128,20 @@ public class BrinsWatheClient implements ClientModInitializer {
                     int seconds = Math.max(
                         1,
                         Mth.ceil(percent * cn.erindax.brinswathe.config.Tunable.ICE_MAGE_BALL_COOLDOWN_SECONDS.intValue())
+                    );
+                    lines.add(Component.translatable("item.brinswathe.xuezi.cooldown", seconds));
+                }
+                return;
+            }
+            if (stack.is(ModItems.ICED_TEA)) {
+                lines.add(Component.translatable("item.brinswathe.iced_tea.tooltip"));
+                if (Minecraft.getInstance().player != null
+                    && Minecraft.getInstance().player.getCooldowns().isOnCooldown(ModItems.ICED_TEA)) {
+                    float percent = Minecraft.getInstance().player.getCooldowns()
+                        .getCooldownPercent(ModItems.ICED_TEA, 0.0F);
+                    int seconds = Math.max(
+                        1,
+                        Mth.ceil(percent * cn.erindax.brinswathe.config.Tunable.LAODA_ICED_TEA_COOLDOWN_SECONDS.intValue())
                     );
                     lines.add(Component.translatable("item.brinswathe.xuezi.cooldown", seconds));
                 }
@@ -214,6 +231,13 @@ public class BrinsWatheClient implements ClientModInitializer {
         SurvivalMomentClient.init();
         ZhuimuClient.init();
         EntityRendererRegistry.register(ModEntities.ICE_BALL, ThrownItemRenderer::new);
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register(
+            (entityType, entityRenderer, registrationHelper, context) -> {
+                if (entityRenderer instanceof PlayerRenderer playerRenderer) {
+                    registrationHelper.register(new LaodaPropellerLayer(playerRenderer));
+                }
+            }
+        );
         VagrantClient.init();
         rpsBind = KeyBindingHelper.registerKeyBinding(new KeyMapping(
             "key.brinswathe.rps",

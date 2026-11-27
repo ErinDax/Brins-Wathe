@@ -2,6 +2,7 @@ package cn.erindax.brinswathe.client;
 
 import cn.erindax.brinswathe.role.Copycat;
 import cn.erindax.brinswathe.role.Grappler;
+import cn.erindax.brinswathe.role.Laoda;
 import cn.erindax.brinswathe.role.WatchmanRescue;
 import cn.erindax.brinswathe.component.IllusionistComponent;
 import cn.erindax.brinswathe.component.MorticianComponent;
@@ -244,6 +245,22 @@ public final class AimClient {
             0.35F
         );
         return hit != null && hit.getEntity() instanceof Player targetPlayer ? targetPlayer.getUUID() : null;
+    }
+
+    @Nullable
+    static UUID findLaodaElbowTarget(Player localPlayer) {
+        double range = Tunable.LAODA_ELBOW_RANGE.doubleValue();
+        HitResult hitResult = ProjectileUtil.getHitResultOnViewVector(
+            localPlayer,
+            entity -> entity instanceof Player target && Laoda.canElbow(localPlayer, target),
+            range
+        );
+        if (hitResult instanceof EntityHitResult entityHit
+            && entityHit.getEntity() instanceof Player targetPlayer
+            && Laoda.canElbow(localPlayer, targetPlayer)) {
+            return targetPlayer.getUUID();
+        }
+        return null;
     }
 
     @Nullable

@@ -15,6 +15,7 @@ import cn.erindax.brinswathe.component.GamblerComponent;
 import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;
 import cn.erindax.brinswathe.component.InspectorComponent;
+import cn.erindax.brinswathe.component.LaodaComponent;
 import cn.erindax.brinswathe.component.LiangziComponent;
 import cn.erindax.brinswathe.component.MediumComponent;
 import cn.erindax.brinswathe.component.MorticianComponent;
@@ -492,6 +493,18 @@ public class ModRoles {
         )
     );
 
+    public static Role LAODA = registerRole(
+        new Role(
+            ResourceLocation.fromNamespaceAndPath("brin", "laoda"),
+            0xFDB927,
+            true,
+            false,
+            MoodType.REAL,
+            WatheRoles.CIVILIAN.getMaxSprintTime(),
+            false
+        )
+    );
+
     public static HashMap<String, Role> getRoles() {
         return ROLES;
     }
@@ -533,6 +546,7 @@ public class ModRoles {
         Harpymodloader.setRoleMaximum(GHOST_ATTENDANT, 1);
         Harpymodloader.setRoleMaximum(FARMER, 1);
         Harpymodloader.setRoleMaximum(ICE_MAGE, 1);
+        Harpymodloader.setRoleMaximum(LAODA, 1);
 
         ModdedRoleAssigned.EVENT.register((player, role) -> {
             if (NoelleAccess.EXECUTIONER_ID.equals(role.identifier())) {
@@ -609,6 +623,10 @@ public class ModRoles {
                 GhostAttendantComponent component = GhostAttendantComponent.KEY.get(player);
                 if (component != null) component.reset();
             }
+            if (role.equals(LAODA)) {
+                LaodaComponent component = LaodaComponent.KEY.get(player);
+                if (component != null) component.reset();
+            }
             if (role.equals(WATCHMAN) && player instanceof ServerPlayer serverPlayer) {
                 ensureWatchmanRoomKey(serverPlayer);
             }
@@ -681,6 +699,8 @@ public class ModRoles {
             if (copycatComp != null) copycatComp.reset();
             GhostAttendantComponent ghostComp = GhostAttendantComponent.KEY.get(player);
             if (ghostComp != null) ghostComp.reset();
+            LaodaComponent laodaComp = LaodaComponent.KEY.get(player);
+            if (laodaComp != null) laodaComp.reset();
         });
     }
 

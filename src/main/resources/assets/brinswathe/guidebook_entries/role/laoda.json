@@ -1,0 +1,10 @@
+{
+  "title": "guidebook.role.brin:laoda",
+  "subtitle": "guidebook.role.title.brin:laoda",
+  "keywords": ["guidebook.role.brin:laoda"],
+  "description": [{
+    "id": "description",
+    "type": "text",
+    "text": "guidebook.role.description.brin:laoda"
+  }]
+}

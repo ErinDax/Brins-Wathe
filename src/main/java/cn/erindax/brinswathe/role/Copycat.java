@@ -107,6 +107,7 @@ public final class Copycat {
         ModRoles.MORTICIAN.identifier(),
         ModRoles.PUPPETEER.identifier(),
         ModRoles.ICE_MAGE.identifier(),
+        ModRoles.LAODA.identifier(),
         NoelleAccess.CONDUCTOR_ID,
         NoelleAccess.NOISEMAKER_ID,
         RECALLER_ID,
@@ -541,6 +542,12 @@ public final class Copycat {
 
         if (ModRoles.ICE_MAGE.identifier().equals(roleId)) {
             return IceMage.castGlobalSleepTask(player, gameWorld);
+        }
+
+        if (ModRoles.LAODA.identifier().equals(roleId)) {
+            if (targetId == null) return false;
+            ServerPlayer target = player.server.getPlayerList().getPlayer(targetId);
+            return target != null && Laoda.executeCopiedElbow(player, target);
         }
 
         if (NoelleAccess.CONDUCTOR_ID.equals(roleId)) {
