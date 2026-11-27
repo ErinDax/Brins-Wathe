@@ -35,6 +35,7 @@ public final class PersonalSettingsClient {
     private static final Map<ResourceLocation, Integer> ITEM_SLOTS = new LinkedHashMap<>();
     private static KeyMapping openBind;
     private static int buySlot;
+    private static boolean muteKnifeSkinSound;
 
     private PersonalSettingsClient() {
     }
@@ -98,6 +99,16 @@ public final class PersonalSettingsClient {
         return ClientPlayNetworking.canSend(ItemSlotsC2SPacket.TYPE);
     }
 
+    public static boolean muteKnifeSkinSound() {
+        return muteKnifeSkinSound;
+    }
+
+    public static void setMuteKnifeSkinSound(boolean mute) {
+        if (muteKnifeSkinSound == mute) return;
+        muteKnifeSkinSound = mute;
+        save();
+    }
+
     private static void syncBuySlot() {
         if (serverSupportsBuySlot()) ClientPlayNetworking.send(new BuySlotC2SPacket(buySlot));
     }
@@ -121,6 +132,9 @@ public final class PersonalSettingsClient {
         try {
             JsonObject root = JsonParser.parseString(Files.readString(PATH, StandardCharsets.UTF_8)).getAsJsonObject();
             if (root.has("buy_slot")) buySlot = clamp(root.get("buy_slot").getAsInt());
+            if (root.has("mute_knife_skin_sound") && root.get("mute_knife_skin_sound").isJsonPrimitive()) {
+                muteKnifeSkinSound = root.get("mute_knife_skin_sound").getAsBoolean();
+            }
             if (root.has("item_slots")) {
                 for (Map.Entry<String, JsonElement> entry : root.getAsJsonObject("item_slots").entrySet()) {
                     ResourceLocation id = ResourceLocation.tryParse(entry.getKey());
@@ -135,6 +149,7 @@ public final class PersonalSettingsClient {
     private static void save() {
         JsonObject root = new JsonObject();
         root.addProperty("buy_slot", buySlot);
+        root.addProperty("mute_knife_skin_sound", muteKnifeSkinSound);
         JsonObject itemSlots = new JsonObject();
         ITEM_SLOTS.forEach((id, slot) -> itemSlots.addProperty(id.toString(), slot));
         root.add("item_slots", itemSlots);

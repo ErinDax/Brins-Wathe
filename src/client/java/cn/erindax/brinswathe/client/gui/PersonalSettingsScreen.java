@@ -1,11 +1,14 @@
 package cn.erindax.brinswathe.client.gui;
 
 import cn.erindax.brinswathe.client.AdminClient;
+import cn.erindax.brinswathe.client.PersonalSettingsClient;
 import cn.erindax.brinswathe.client.musicbox.MusicBoxClient;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.CycleButton;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -22,7 +25,7 @@ public final class PersonalSettingsScreen extends Screen {
     protected void init() {
         int center = this.width / 2;
         boolean admin = AdminClient.canOpen(this.minecraft);
-        this.top = this.height / 2 - (admin ? 58 : 46);
+        this.top = this.height / 2 - (admin ? 70 : 58);
         this.addRenderableWidget(Button.builder(
                 Component.translatable("gui.brinswathe.settings.buy_slot"),
                 button -> this.minecraft.setScreen(new BuySlotScreen(this)))
@@ -38,12 +41,23 @@ public final class PersonalSettingsScreen extends Screen {
                 button -> MusicBoxClient.openScreen(this.minecraft, this))
             .bounds(center - 100, this.top + 48, 200, 20)
             .build());
-        int doneTop = this.top + 80;
+        CycleButton<Boolean> muteKnife = CycleButton.onOffBuilder(PersonalSettingsClient.muteKnifeSkinSound())
+            .create(
+                center - 100,
+                this.top + 72,
+                200,
+                20,
+                Component.translatable("gui.brinswathe.settings.mute_knife_sound"),
+                (button, value) -> PersonalSettingsClient.setMuteKnifeSkinSound(value)
+            );
+        muteKnife.setTooltip(Tooltip.create(Component.translatable("gui.brinswathe.settings.mute_knife_sound.tip")));
+        this.addRenderableWidget(muteKnife);
+        int doneTop = this.top + 104;
         if (admin) {
             this.addRenderableWidget(Button.builder(
                     Component.translatable("gui.brinswathe.settings.admin"),
                     button -> AdminClient.open())
-                .bounds(center - 100, this.top + 72, 200, 20)
+                .bounds(center - 100, this.top + 96, 200, 20)
                 .build());
             doneTop += 24;
         }

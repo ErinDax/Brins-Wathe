@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 import dev.doctor4t.wathe.client.model.item.KnifeModelLoadingPlugin;
+import dev.doctor4t.wathe.index.WatheSounds;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.fabric.api.resource.SimpleSynchronousResourceReloadListener;
@@ -208,8 +209,11 @@ public final class KnifeSkinClient {
         if (skin == null || skin.isBlank()) return;
         Minecraft client = Minecraft.getInstance();
         if (client.getSoundManager() == null) return;
+        ResourceLocation soundId = "knife".equalsIgnoreCase(type) && PersonalSettingsClient.muteKnifeSkinSound()
+            ? WatheSounds.ITEM_KNIFE_PREPARE.getLocation()
+            : KnifeSkins.soundLocation(type, skin);
         client.getSoundManager().play(new SimpleSoundInstance(
-            KnifeSkins.soundLocation(type, skin),
+            soundId,
             SoundSource.PLAYERS,
             volume,
             pitch,
