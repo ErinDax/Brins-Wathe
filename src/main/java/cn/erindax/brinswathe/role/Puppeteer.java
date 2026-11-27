@@ -28,12 +28,13 @@ public final class Puppeteer {
         Entity targetEntity = player.serverLevel().getEntity(payload.targetId());
         if (!(targetEntity instanceof PlayerBodyEntity body)) return;
         if (PuppeteerControlComponent.isPuppetModel(body)
-            || IllusionistComponent.isIllusionModel(body)
-            || MorticianComponent.isDisguiseBody(body)) return;
+            || IllusionistComponent.isIllusionModel(body)) return;
         if (((ArchivistSealedCorpse) body).brin$isArchivistSealed()) return;
         if (player.distanceToSqr(body) > 64.0D) return;
+        boolean disguise = MorticianComponent.isDisguiseBody(body);
         if (!AbilityCost.spend(player, "puppeteer")) return;
         if (!comp.craftPuppet(body)) return;
+        if (disguise) MorticianComponent.onTeammateOperated(body, true);
         player.playNotifySound(SoundEvents.EVOKER_PREPARE_ATTACK, SoundSource.PLAYERS, 1.0f, 0.8f);
     }
 

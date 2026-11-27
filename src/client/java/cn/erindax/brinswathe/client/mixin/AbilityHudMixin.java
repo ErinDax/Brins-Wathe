@@ -205,7 +205,16 @@ public abstract class AbilityHudMixin {
             }
         } else if (gameWorld.isRole(player, ModRoles.MORTICIAN)) {
             MorticianComponent mortician = MorticianComponent.KEY.get(player);
-            if (mortician == null || !mortician.isDisguised()) {
+            if (mortician != null && mortician.isDisguised()) {
+                if (mortician.forcedEndTicks() > 0) {
+                    Component line = Component.translatable(
+                        "tip.brinswathe.mortician.forced_end",
+                        (mortician.forcedEndTicks() + 19) / 20
+                    );
+                    int y = context.guiHeight() - font.lineHeight - 2;
+                    context.drawString(font, line, context.guiWidth() - font.width(line) - 2, y, ModRoles.MORTICIAN.color());
+                }
+            } else {
                 renderConfiguredRoleAbilityHud(
                     context,
                     font,

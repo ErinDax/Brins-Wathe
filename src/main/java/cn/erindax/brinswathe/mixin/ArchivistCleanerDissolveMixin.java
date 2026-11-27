@@ -1,5 +1,6 @@
 package cn.erindax.brinswathe.mixin;
 
+import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.entity.ArchivistSealedCorpse;
 import cn.erindax.brinswathe.entity.BoneharvestedCorpse;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
@@ -17,17 +18,38 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(SulfuricAcidBarrelItem.class)
 public abstract class ArchivistCleanerDissolveMixin {
     @Inject(method = "interactLivingEntity", at = @At("HEAD"), cancellable = true)
-    private void brinPreventCleanerDissolve(
+    private void brinPreventOrRedirectCleanerDissolve(
         ItemStack stack,
         Player player,
         LivingEntity target,
         InteractionHand hand,
         CallbackInfoReturnable<InteractionResult> cir
     ) {
-        if (target instanceof PlayerBodyEntity body
-            && (((ArchivistSealedCorpse) body).brin$isArchivistSealed()
-                || ((BoneharvestedCorpse) body).brin$isBoneharvested())) {
+        if (!(target instanceof PlayerBodyEntity)) {
+            PlayerBodyEntity body = MorticianComponent.resolveTargetBody(target);
+            if (body != null) {
+                cir.setReturnValue(((SulfuricAcidBarrelItem) (Object) this).interactLivingEntity(stack, player, body, hand));
+            }
+            return;
+        }
+        PlayerBodyEntity body = (PlayerBodyEntity) target;
+        if (((ArchivistSealedCorpse) body).brin$isArchivistSealed()
+            || ((BoneharvestedCorpse) body).brin$isBoneharvested()) {
             cir.setReturnValue(InteractionResult.FAIL);
+        }
+    }
+
+    @Inject(method = "interactLivingEntity", at = @At("RETURN"))
+    private void brinNotifyMorticianCleanerDissolve(
+        ItemStack stack,
+        Player player,
+        LivingEntity target,
+        InteractionHand hand,
+        CallbackInfoReturnable<InteractionResult> cir
+    ) {
+        if (player.level().isClientSide || !cir.getReturnValue().consumesAction()) return;
+        if (target instanceof PlayerBodyEntity body && MorticianComponent.isDisguiseBody(body)) {
+            MorticianComponent.onTeammateOperated(body, true);
         }
     }
 }

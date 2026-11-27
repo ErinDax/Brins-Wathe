@@ -7,7 +7,9 @@ import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.component.PuppeteerControlComponent;
 import cn.erindax.brinswathe.component.StalkerComponent;
 import cn.erindax.brinswathe.config.Tunable;
+import cn.erindax.brinswathe.entity.MorticianDisguiseBody;
 import cn.erindax.brinswathe.entity.PuppetEntity;
+import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
 import dev.doctor4t.wathe.game.GameFunctions;
 import java.util.UUID;
@@ -42,8 +44,48 @@ public final class AimClient {
         if (PuppeteerControlComponent.isPuppetBodyProxy(body)) {
             return !attacker.getUUID().equals(((PuppetEntity) body).brin$getPuppeteer());
         }
+        if (MorticianComponent.isDisguiseBody(body)) {
+            return !attacker.getUUID().equals(((MorticianDisguiseBody) body).brin$getMortician());
+        }
         if (attacker.getUUID().equals(body.getPlayerUuid())) return false;
         return IllusionistComponent.isIllusionModel(body);
+    }
+
+    public static HitResult findGunTarget(Player shooter, double range) {
+        HitResult primary = findWeaponTarget(shooter, range);
+        if (primary instanceof EntityHitResult) return primary;
+        if (!GameWorldComponent.KEY.get(shooter.level()).isInnocent(shooter)) return primary;
+        Entity origin = weaponAimOrigin(shooter);
+        Vec3 eye = origin.getEyePosition();
+        Vec3 end = eye.add(origin.getViewVector(1.0F).scale(range));
+        double bestDistSqr = primary.getType() == HitResult.Type.MISS
+            ? range * range
+            : primary.getLocation().distanceToSqr(eye);
+        PlayerBodyEntity bestCorpse = null;
+        Vec3 bestPos = null;
+        AABB searchBox = origin.getBoundingBox().expandTowards(end.subtract(eye)).inflate(1.0);
+        for (PlayerBodyEntity corpse : origin.level().getEntitiesOfClass(
+            PlayerBodyEntity.class,
+            searchBox,
+            MorticianComponent::isRealCorpse
+        )) {
+            AABB box = corpse.getBoundingBox().inflate(0.25D);
+            if (box.contains(eye)) {
+                bestCorpse = corpse;
+                bestPos = eye;
+                bestDistSqr = 0.0D;
+                continue;
+            }
+            var clip = box.clip(eye, end);
+            if (clip.isEmpty()) continue;
+            double distSqr = eye.distanceToSqr(clip.get());
+            if (distSqr < bestDistSqr) {
+                bestCorpse = corpse;
+                bestPos = clip.get();
+                bestDistSqr = distSqr;
+            }
+        }
+        return bestCorpse != null ? new EntityHitResult(bestCorpse, bestPos) : primary;
     }
 
     public static HitResult findWeaponTarget(Player attacker, double range) {
@@ -64,7 +106,9 @@ public final class AimClient {
                 && (IllusionistComponent.isIllusionModel(body)
                     || PuppeteerControlComponent.isPuppetModel(body))
                 ? ILLUSION_AIM_TOLERANCE
-                : 0.0F;
+                : candidate instanceof PlayerBodyEntity body && MorticianComponent.isDisguiseBody(body)
+                    ? 0.25F
+                    : 0.0F;
             AABB box = candidate.getBoundingBox().inflate(tolerance);
             if (box.contains(eye)) {
                 bestEntity = candidate;
@@ -246,7 +290,7 @@ public final class AimClient {
 
     @Nullable
     public static PlayerBodyEntity getPlayerBodyInCrosshair(Player localPlayer) {
-        return brinBodyInCrosshair(localPlayer, false);
+        return brinBodyInCrosshair(localPlayer, true);
     }
 
     @Nullable

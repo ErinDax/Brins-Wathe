@@ -3,6 +3,7 @@ package cn.erindax.brinswathe.mixin;
 import cn.erindax.brinswathe.role.Conspirator;
 import cn.erindax.brinswathe.ModModifiers;
 import cn.erindax.brinswathe.NoelleAccess;
+import cn.erindax.brinswathe.component.MorticianComponent;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
@@ -65,6 +66,7 @@ public abstract class GunShootIcMixin {
         if (ModModifiers.hasModifier(shooter, ModModifiers.MARKSMAN)) {
             applied = ticks / 2;
         }
+        applied += MorticianComponent.extraGunCooldownTicks(shooter);
         if (applied > 0) original.call(cooldowns, item, applied);
     }
 }

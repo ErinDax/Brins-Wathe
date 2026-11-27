@@ -1,8 +1,9 @@
 package cn.erindax.brinswathe.item;
 
 import cn.erindax.brinswathe.ModRoles;
-import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.component.BoneharvesterComponent;
+import cn.erindax.brinswathe.component.MorticianComponent;
+import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.entity.BoneharvestedCorpse;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
@@ -25,8 +26,13 @@ public class BoneKnifeItem extends Item {
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
-        if (!(target instanceof PlayerBodyEntity body)) return InteractionResult.PASS;
-        if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResult.SUCCESS;
+        if (!(player instanceof ServerPlayer serverPlayer)) {
+            return target instanceof PlayerBodyEntity || MorticianComponent.isDisguisedPlayer(target)
+                ? InteractionResult.SUCCESS
+                : InteractionResult.PASS;
+        }
+        PlayerBodyEntity body = MorticianComponent.resolveTargetBody(target);
+        if (body == null) return InteractionResult.PASS;
 
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(serverPlayer.level());
         if (!gameWorld.isRole(serverPlayer, ModRoles.BONEHARVESTER)) return InteractionResult.FAIL;
@@ -40,6 +46,9 @@ public class BoneKnifeItem extends Item {
 
         if (!component.applyBoneShield()) return InteractionResult.FAIL;
         processed.brin$setBoneharvested(true);
+        if (MorticianComponent.isDisguiseBody(body)) {
+            MorticianComponent.onTeammateOperated(body, false);
+        }
         serverPlayer.getCooldowns().addCooldown(this, ModConfig.boneKnifeCooldownSeconds() * 20);
         serverPlayer.playNotifySound(SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 1.0F, 1.15F);
         serverPlayer.displayClientMessage(

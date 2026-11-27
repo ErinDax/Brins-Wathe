@@ -4,6 +4,7 @@ import java.util.UUID;
 
 import cn.erindax.brinswathe.ModItemCooldowns;
 import cn.erindax.brinswathe.component.IllusionistComponent;
+import cn.erindax.brinswathe.component.MorticianComponent;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
 import dev.doctor4t.wathe.game.GameConstants;
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -33,6 +34,20 @@ public abstract class IllusionistKnifeStabMixin {
         Entity target = attacker.serverLevel().getEntity(payload.target());
         PlayerBodyEntity controlled = brinControlledClone(attacker);
         Entity stabOrigin = controlled != null ? controlled : attacker;
+
+        if (target instanceof PlayerBodyEntity body && MorticianComponent.isDisguiseBody(body)) {
+            Player disguisedOwner = MorticianComponent.resolveDisguiseOwner(body);
+            if (disguisedOwner == null || disguisedOwner == attacker || disguisedOwner.distanceTo(stabOrigin) > 3.0F) {
+                ci.cancel();
+                return;
+            }
+            GameFunctions.killPlayer(disguisedOwner, true, attacker, GameConstants.DeathReasons.KNIFE);
+            disguisedOwner.playSound(WatheSounds.ITEM_KNIFE_STAB, 1.0F, 1.0F);
+            attacker.swing(InteractionHand.MAIN_HAND);
+            ModItemCooldowns.applyKnifeStab(attacker);
+            ci.cancel();
+            return;
+        }
 
         if (target instanceof PlayerBodyEntity body) {
             boolean clone = IllusionistComponent.isClone(body);

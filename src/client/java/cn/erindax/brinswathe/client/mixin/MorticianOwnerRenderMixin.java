@@ -29,8 +29,12 @@ public abstract class MorticianOwnerRenderMixin {
                                             int light, CallbackInfo ci) {
         if (PuppetClient.isRenderingPuppetModel()) return;
 
+        EntityRendererAccessor rendererAccessor = (EntityRendererAccessor) this;
         Player localPlayer = Minecraft.getInstance().player;
-        if (localPlayer != null && GameFunctions.isPlayerSpectatingOrCreative(localPlayer)) return;
+        if (localPlayer != null && GameFunctions.isPlayerSpectatingOrCreative(localPlayer)) {
+            rendererAccessor.brinSetShadowRadius(0.5F);
+            return;
+        }
 
         MorticianComponent component = MorticianComponent.KEY.get(player);
         if (component == null || !component.isDisguised()) {
@@ -38,7 +42,10 @@ public abstract class MorticianOwnerRenderMixin {
             component = real == null || real == player ? null : MorticianComponent.KEY.get(real);
         }
         if (component != null && component.isDisguised()) {
+            rendererAccessor.brinSetShadowRadius(0.0F);
             ci.cancel();
+            return;
         }
+        rendererAccessor.brinSetShadowRadius(0.5F);
     }
 }

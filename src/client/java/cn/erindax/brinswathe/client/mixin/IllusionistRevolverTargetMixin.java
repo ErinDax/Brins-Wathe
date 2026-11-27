@@ -23,6 +23,6 @@ public abstract class IllusionistRevolverTargetMixin {
     private static void brinIncludeIllusionModels(Player shooter, CallbackInfoReturnable<HitResult> cir) {
         ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(shooter.getMainHandItem().getItem());
         if (FAKE_REVOLVER_ID.equals(itemId)) return;
-        cir.setReturnValue(AimClient.findWeaponTarget(shooter, 15.0D));
+        cir.setReturnValue(AimClient.findGunTarget(shooter, 15.0D));
     }
 }

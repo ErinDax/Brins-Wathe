@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe.mixin;
 
 import cn.erindax.brinswathe.component.IllusionistComponent;
+import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.component.PuppeteerControlComponent;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
 import dev.doctor4t.wathe.game.GameConstants;
@@ -36,6 +37,13 @@ public abstract class IllusionistGunShootMixin {
         if (FAKE_REVOLVER_ID.equals(itemId)) return null;
         Entity target = level.getEntity(entityId);
         if (!(target instanceof PlayerBodyEntity body)) return target;
+        if (MorticianComponent.isDisguiseBody(body)) {
+            return MorticianComponent.resolveDisguiseOwner(body);
+        }
+        if (MorticianComponent.isRealCorpse(body)) {
+            MorticianComponent.recordCorpseShot(context.player());
+            return null;
+        }
         if (PuppeteerControlComponent.resolveWeaponHit(body, context.player(), GameConstants.DeathReasons.GUN)) {
             return null;
         }

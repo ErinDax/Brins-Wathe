@@ -132,6 +132,9 @@ public enum Tunable {
 
     MORTICIAN_SKILL_COOLDOWN_SECONDS("roles.mortician.skill_cooldown_seconds", Kind.COUNT, 100),
     MORTICIAN_SKILL_DURATION_SECONDS("roles.mortician.skill_duration_seconds", Kind.COUNT, 5),
+    MORTICIAN_OPERATED_FORCED_END_SECONDS("roles.mortician.operated_forced_end_seconds", 30, 1),
+    MORTICIAN_CRAWL_SPEED("roles.mortician.crawl_speed", 0.5D, 0.05D, 1.0D),
+    MORTICIAN_CORPSE_SHOT_COOLDOWN_SECONDS("roles.mortician.corpse_shot_cooldown_seconds", 2, 0),
     MORTICIAN_SHOP_KNIFE("roles.mortician.shop_prices.knife", Kind.COUNT, 100),
     MORTICIAN_SHOP_PSYCHO_MODE("roles.mortician.shop_prices.psycho_mode", Kind.COUNT, 300),
 

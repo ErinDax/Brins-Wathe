@@ -6,9 +6,11 @@ import cn.erindax.brinswathe.ModModifiers;
 import cn.erindax.brinswathe.BrinsWathe;
 import cn.erindax.brinswathe.ModRoles;
 import cn.erindax.brinswathe.component.FuneralComponent;
+import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.component.StaminaComponent;
 import cn.erindax.brinswathe.component.ZhangshiComponent;
 import cn.erindax.brinswathe.config.ModConfig;
+import cn.erindax.brinswathe.config.Tunable;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -84,6 +86,10 @@ public abstract class PlayerMixin {
 			}
 			if (Funeral.isCarrying(self)) {
 				speed *= (float) (1.0D + FuneralComponent.slowdown());
+			}
+			MorticianComponent mortician = MorticianComponent.KEY.get(self);
+			if (mortician != null && mortician.isDisguised()) {
+				speed *= (float) Tunable.MORTICIAN_CRAWL_SPEED.doubleValue();
 			}
 		}
 		if (IcFlags.size2speed) {
