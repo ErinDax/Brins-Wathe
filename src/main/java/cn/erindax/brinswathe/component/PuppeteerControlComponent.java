@@ -12,14 +12,12 @@ import dev.doctor4t.wathe.index.WatheEntities;
 import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.index.WatheParticles;
 import dev.doctor4t.wathe.index.WatheSounds;
-import dev.doctor4t.wathe.util.ShopEntry;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -35,9 +33,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.BsXinQin.kinswathe.component.AbilityPlayerComponent;
@@ -59,12 +54,12 @@ public class PuppeteerControlComponent implements AutoSyncedComponent, ServerTic
     private static final int PARTICLE_INTERVAL_TICKS = 8;
     private static final double SUMMON_OFFSET = 1.0D;
     private static final int SELF_DESTRUCT_GRACE_TICKS = 20;
-    private static final String PUPPET_GEAR_NBT = "BrinPuppetGear";
     @Nullable
     private static ServerPlayer detonatingOwner;
 
     private enum ControlEnd {
-        RETURNED,
+        RECALLED,
+        DESTROYED,
         EXPIRED,
         KILLED,
         OWNER_LOST,
@@ -78,6 +73,7 @@ public class PuppeteerControlComponent implements AutoSyncedComponent, ServerTic
     public int craftCooldownTicks;
     public int puppetTicks;
     public boolean selfDestructArmed;
+    private int destroyedPuppets;
     @Nullable
     public UUID puppetEntityId;
     @Nullable
@@ -93,6 +89,21 @@ public class PuppeteerControlComponent implements AutoSyncedComponent, ServerTic
 
     public boolean isControlling() {
         return this.puppetEntityId != null;
+    }
+
+    public boolean canRecall() {
+        if (!this.isControlling() || this.controlAnchor == null) return false;
+        double recallRange = Tunable.PUPPETEER_RECALL_RANGE.doubleValue();
+        Vec3 current = this.player.position();
+        if (current.distanceToSqr(this.controlAnchor) > recallRange * recallRange) return false;
+        double clearRange = Tunable.PUPPETEER_RECALL_CLEAR_RANGE.doubleValue();
+        if (clearRange <= 0.0D) return true;
+        double clearRangeSqr = clearRange * clearRange;
+        for (Player other : this.player.level().players()) {
+            if (other == this.player || !GameFunctions.isPlayerAliveAndSurvival(other)) continue;
+            if (other.position().distanceToSqr(current) <= clearRangeSqr) return false;
+        }
+        return true;
     }
 
     @Override
@@ -184,13 +195,12 @@ public class PuppeteerControlComponent implements AutoSyncedComponent, ServerTic
         this.controlAgeTicks = 0;
         this.spawnBodyProxy();
         this.teleportOwnerToPuppet(serverPlayer, puppet);
-        this.givePuppetGear(serverPlayer);
         this.sync();
         return true;
     }
     public void returnToBody(ServerPlayer serverPlayer) {
         if (!this.isControlling()) return;
-        this.endControl(serverPlayer, ControlEnd.RETURNED);
+        this.endControl(serverPlayer, this.canRecall() ? ControlEnd.RECALLED : ControlEnd.DESTROYED);
     }
     public void handlePuppetKilled(ServerPlayer serverPlayer, @Nullable Entity killer) {
         if (!this.isControlling()) return;
@@ -204,27 +214,29 @@ public class PuppeteerControlComponent implements AutoSyncedComponent, ServerTic
         boolean hadPuppet = this.isControlling();
         PlayerBodyEntity puppet = this.puppetEntity(serverPlayer);
         Vec3 puppetPosition = puppet == null ? serverPlayer.position() : puppet.position();
-        boolean recalled = reason == ControlEnd.RETURNED && !this.selfDestructArmed && this.storePuppet(puppet);
+        boolean recalled = reason == ControlEnd.RECALLED && this.storePuppet(puppet);
         if (puppet != null) puppet.discard();
         this.puppetEntityId = null;
         this.puppetTicks = 0;
         int livedTicks = this.controlAgeTicks;
         this.controlAgeTicks = 0;
-        this.removePuppetGear(serverPlayer);
         this.removeBodyProxy(serverPlayer);
         boolean survives = reason != ControlEnd.OWNER_LOST && reason != ControlEnd.RESET;
 
         if (reason != ControlEnd.RESET) this.restoreOwnerToAnchor(serverPlayer);
         this.controlAnchor = null;
-        if (hadPuppet && this.selfDestructArmed && reason != ControlEnd.RESET) {
-            boolean detonate = reason == ControlEnd.RETURNED || livedTicks >= SELF_DESTRUCT_GRACE_TICKS;
+        if (hadPuppet && this.selfDestructArmed && reason != ControlEnd.RESET && !recalled) {
+            boolean detonate = reason == ControlEnd.DESTROYED || livedTicks >= SELF_DESTRUCT_GRACE_TICKS;
             if (detonate) {
                 this.selfDestructArmed = false;
                 selfDestruct(serverPlayer, puppetPosition);
             }
         }
         if (hadPuppet && survives) {
-            if (!recalled) this.startGlow(serverPlayer);
+            if (!recalled) {
+                this.destroyedPuppets++;
+                this.startGlow(serverPlayer);
+            }
             int slownessTicks = Tunable.PUPPETEER_KILLED_SLOWNESS_SECONDS.ticks();
             if (reason == ControlEnd.KILLED && slownessTicks > 0) {
                 serverPlayer.addEffect(new MobEffectInstance(
@@ -232,7 +244,9 @@ public class PuppeteerControlComponent implements AutoSyncedComponent, ServerTic
             }
             AbilityPlayerComponent ability = AbilityPlayerComponent.KEY.get(serverPlayer);
             if (ability != null) {
-                ability.setAbilityCooldown(ModConfig.puppeteerReturnCooldownSeconds());
+                int cooldownSeconds = ModConfig.puppeteerReturnCooldownSeconds()
+                    + this.destroyedPuppets * Tunable.PUPPETEER_DESTROY_COOLDOWN_INCREASE_SECONDS.intValue();
+                ability.setAbilityCooldown(cooldownSeconds);
             }
             serverPlayer.playNotifySound(SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 1.0F, 0.6F);
         } else {
@@ -385,29 +399,6 @@ public class PuppeteerControlComponent implements AutoSyncedComponent, ServerTic
         if (this.craftCooldownTicks % 20 == 0) this.sync();
     }
 
-    private void givePuppetGear(ServerPlayer serverPlayer) {
-        ShopEntry.insertStackInFreeSlot(serverPlayer, puppetGear(WatheItems.KNIFE));
-        ShopEntry.insertStackInFreeSlot(serverPlayer, puppetGear(WatheItems.CROWBAR));
-    }
-    private void removePuppetGear(ServerPlayer serverPlayer) {
-        for (int slot = 0; slot < serverPlayer.getInventory().getContainerSize(); slot++) {
-            if (isPuppetGear(serverPlayer.getInventory().getItem(slot))) {
-                serverPlayer.getInventory().setItem(slot, ItemStack.EMPTY);
-            }
-        }
-    }
-    private static ItemStack puppetGear(Item item) {
-        ItemStack stack = item.getDefaultInstance();
-        CompoundTag tag = new CompoundTag();
-        tag.putBoolean(PUPPET_GEAR_NBT, true);
-        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
-        return stack;
-    }
-    private static boolean isPuppetGear(ItemStack stack) {
-        if (stack.isEmpty()) return false;
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data != null && data.copyTag().getBoolean(PUPPET_GEAR_NBT);
-    }
     private static void selfDestruct(ServerPlayer owner, Vec3 center) {
         ServerLevel level = owner.serverLevel();
         level.playSound(
@@ -504,6 +495,7 @@ public class PuppeteerControlComponent implements AutoSyncedComponent, ServerTic
         this.storedPuppetTicks.clear();
         this.craftCooldownTicks = 0;
         this.selfDestructArmed = false;
+        this.destroyedPuppets = 0;
         this.sync();
     }
     public void sync() {
@@ -516,6 +508,7 @@ public class PuppeteerControlComponent implements AutoSyncedComponent, ServerTic
         this.puppetTicks = tag.getInt("puppetTicks");
         this.glowTicks = tag.getInt("glowTicks");
         this.selfDestructArmed = tag.getBoolean("selfDestructArmed");
+        this.destroyedPuppets = tag.getInt("destroyedPuppets");
         this.puppetEntityId = tag.hasUUID("puppetEntityId") ? tag.getUUID("puppetEntityId") : null;
         this.bodyProxyEntityId = tag.hasUUID("bodyProxyEntityId") ? tag.getUUID("bodyProxyEntityId") : null;
         this.controlAnchor = tag.contains("controlAnchorX")
@@ -542,6 +535,7 @@ public class PuppeteerControlComponent implements AutoSyncedComponent, ServerTic
         tag.putInt("puppetTicks", this.puppetTicks);
         tag.putInt("glowTicks", this.glowTicks);
         tag.putBoolean("selfDestructArmed", this.selfDestructArmed);
+        tag.putInt("destroyedPuppets", this.destroyedPuppets);
         if (this.puppetEntityId != null) tag.putUUID("puppetEntityId", this.puppetEntityId);
         if (this.bodyProxyEntityId != null) tag.putUUID("bodyProxyEntityId", this.bodyProxyEntityId);
         if (this.controlAnchor != null) {

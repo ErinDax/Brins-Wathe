@@ -357,10 +357,13 @@ public abstract class AbilityHudMixin {
         Component keyName = abilityBind == null
             ? Component.literal("G")
             : abilityBind.getTranslatedKeyMessage();
-        Component line = Component.translatable(
-            component.selfDestructArmed
+        String tipKey = component.canRecall()
+            ? "tip.brinswathe.puppeteer.controlling"
+            : component.selfDestructArmed
                 ? "tip.brinswathe.puppeteer.detonate"
-                : "tip.brinswathe.puppeteer.controlling",
+                : "tip.brinswathe.puppeteer.destroy";
+        Component line = Component.translatable(
+            tipKey,
             keyName,
             (component.puppetTicks + 19) / 20
         );
