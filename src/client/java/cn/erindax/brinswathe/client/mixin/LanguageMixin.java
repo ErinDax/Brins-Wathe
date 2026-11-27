@@ -18,9 +18,15 @@ public class LanguageMixin {
 
     @Inject(method = "getOrDefault", at = @At("RETURN"), cancellable = true)
     private void brinReplaceConfigVariables(String key, String fallback, CallbackInfoReturnable<String> callback) {
-        String translation = callback.getReturnValue();
-        if (!this.storage.containsKey(key)) {
+        String override = this.storage.get(LanguageVariables.OVERRIDE_PREFIX + key);
+        String translation = override != null ? override : callback.getReturnValue();
+        if (override == null && !this.storage.containsKey(key)) {
             for (String alias : LanguageVariables.aliases(key)) {
+                String aliasOverride = this.storage.get(LanguageVariables.OVERRIDE_PREFIX + alias);
+                if (aliasOverride != null) {
+                    translation = aliasOverride;
+                    break;
+                }
                 String aliasTranslation = this.storage.get(alias);
                 if (aliasTranslation == null) continue;
                 translation = aliasTranslation;
@@ -33,8 +39,15 @@ public class LanguageMixin {
     @Inject(method = "has", at = @At("RETURN"), cancellable = true)
     private void brinFindLanguageAlias(String key, CallbackInfoReturnable<Boolean> callback) {
         if (callback.getReturnValue()) return;
+        if (this.storage.containsKey(LanguageVariables.OVERRIDE_PREFIX + key)) {
+            callback.setReturnValue(true);
+            return;
+        }
         for (String alias : LanguageVariables.aliases(key)) {
-            if (!this.storage.containsKey(alias)) continue;
+            if (!this.storage.containsKey(alias)
+                && !this.storage.containsKey(LanguageVariables.OVERRIDE_PREFIX + alias)) {
+                continue;
+            }
             callback.setReturnValue(true);
             return;
         }

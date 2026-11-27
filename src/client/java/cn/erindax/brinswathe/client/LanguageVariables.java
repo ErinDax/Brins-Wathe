@@ -8,12 +8,15 @@ import java.util.LinkedHashSet;
 import java.util.List;
 
 public final class LanguageVariables {
+    public static final String OVERRIDE_PREFIX = "brinswathe.override.";
+
     private LanguageVariables() {
     }
 
     public static String replace(String key, String translation) {
         if (translation == null || translation.indexOf('{') < 0) return translation;
-        String roleId = configRoleId(roleId(key));
+        String cleanKey = key.startsWith(OVERRIDE_PREFIX) ? key.substring(OVERRIDE_PREFIX.length()) : key;
+        String roleId = configRoleId(cleanKey, roleId(cleanKey));
         if (roleId == null) return tunables(null, translation);
         Integer initialBalance = ModConfig.initialBalance(roleId);
         return tunables(roleId, translation
@@ -121,17 +124,19 @@ public final class LanguageVariables {
         return List.copyOf(aliases);
     }
 
-    private static String configRoleId(String roleId) {
+    private static String configRoleId(String key, String roleId) {
         if (roleId == null) return null;
-        if ("beastcatcher".equals(roleId) || "trapper".equals(roleId)) return "beast_trapper";
+        if ("beastcatcher".equals(roleId)) return "beast_trapper";
+        if ("trapper".equals(roleId) && !key.contains("noellesroles")) return "beast_trapper";
+        if ("the_insane_damned_paranoid_killer".equals(roleId)) return "insane_killer";
         return roleId;
     }
 
     private static String roleId(String key) {
-        int colonIndex = key.lastIndexOf("brin:");
-        if (colonIndex >= 0) return key.substring(colonIndex + 5);
-        int dotIndex = key.lastIndexOf("brin.");
-        if (dotIndex >= 0) return key.substring(dotIndex + 5);
+        int colonIndex = key.lastIndexOf(':');
+        if (colonIndex >= 0) return key.substring(colonIndex + 1);
+        int dotIndex = key.lastIndexOf('.');
+        if (dotIndex >= 0) return key.substring(dotIndex + 1);
         return null;
     }
 }
