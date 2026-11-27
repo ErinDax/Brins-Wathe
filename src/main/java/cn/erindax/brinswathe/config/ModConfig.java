@@ -29,7 +29,7 @@ public final class ModConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = "brinswathe.json5";
     private static final String LEGACY_FILE_NAME = "brinswathe.json";
-    private static final int CONFIG_VERSION = 58;
+    private static final int CONFIG_VERSION = 59;
     private static final int AFK_DEFAULT_ON_MIGRATION_VERSION = 43;
     private static final int STARTS_BROKE_MIGRATION_VERSION = 56;
     private static final Tunable[] STARTS_BROKE = {
@@ -63,7 +63,9 @@ public final class ModConfig {
         new Migration(Tunable.TRAPPER_SKILL_COST, 42, 75),
         new Migration(Tunable.WATCHMAN_SKILL_COST, 44, 250),
         new Migration(Tunable.PENITENT_INITIAL_BALANCE, 45, 0),
-        new Migration(Tunable.PUPPETEER_SHOP_KNIFE, 58, 150)
+        new Migration(Tunable.PUPPETEER_SHOP_KNIFE, 58, 150),
+        new Migration(Tunable.GRAPPLER_HOOK_RANGE, 59, 16),
+        new Migration(Tunable.GRAPPLER_SKILL_DURATION_SECONDS, 59, 2)
     };
     private static volatile Data current = createDefaults();
     private static Path configPath;
@@ -187,6 +189,12 @@ public final class ModConfig {
         Tunable tunable = Tunable.role(roleId, "skill_duration_seconds");
         if (tunable != null) return tunable.intValue();
         return "conspirator".equals(roleId) ? 15 : 0;
+    }
+
+    public static String skillDurationText(String roleId) {
+        Tunable tunable = Tunable.role(roleId, "skill_duration_seconds");
+        if (tunable != null) return tunable.text();
+        return Integer.toString("conspirator".equals(roleId) ? 15 : 0);
     }
 
     public static int nightmareForcedSleepCooldownSeconds() {

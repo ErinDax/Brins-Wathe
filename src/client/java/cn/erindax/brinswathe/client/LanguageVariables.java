@@ -22,7 +22,7 @@ public final class LanguageVariables {
         return tunables(roleId, translation
             .replace("{skill_cost}", Integer.toString(ModConfig.skillCost(roleId)))
             .replace("{skill_cooldown_seconds}", Integer.toString(ModConfig.skillCooldownSeconds(roleId)))
-            .replace("{skill_duration_seconds}", Integer.toString(ModConfig.skillDurationSeconds(roleId)))
+            .replace("{skill_duration_seconds}", ModConfig.skillDurationText(roleId))
             .replace("{initial_balance}", Integer.toString(initialBalance == null ? 0 : initialBalance))
             .replace("{knife_price}", Integer.toString(ModConfig.shopPrice(roleId, ShopItem.KNIFE)))
             .replace("{revolver_price}", Integer.toString(ModConfig.shopPrice(roleId, ShopItem.REVOLVER)))

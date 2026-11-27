@@ -94,8 +94,8 @@ public enum Tunable {
     GAMBLER_INITIAL_BALANCE("roles.gambler.initial_balance", Kind.COUNT, 0),
 
     GRAPPLER_SKILL_COOLDOWN_SECONDS("roles.grappler.skill_cooldown_seconds", Kind.COUNT, 90),
-    GRAPPLER_SKILL_DURATION_SECONDS("roles.grappler.skill_duration_seconds", Kind.COUNT, 2),
-    GRAPPLER_HOOK_RANGE("roles.grappler.hook_range", 16, 1, 32),
+    GRAPPLER_SKILL_DURATION_SECONDS("roles.grappler.skill_duration_seconds", 0.5D, 0.0D, 60.0D),
+    GRAPPLER_HOOK_RANGE("roles.grappler.hook_range", 10, 1, 32),
     GRAPPLER_SHOP_KNIFE("roles.grappler.shop_prices.knife", Kind.COUNT, 100),
     GRAPPLER_SHOP_PSYCHO_MODE("roles.grappler.shop_prices.psycho_mode", Kind.COUNT, 300),
 

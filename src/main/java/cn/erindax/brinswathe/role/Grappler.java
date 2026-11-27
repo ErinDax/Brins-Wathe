@@ -86,7 +86,7 @@ public final class Grappler {
         target.resetFallDistance();
         Pushed.mark(target);
         RpsManager.reanchor(target);
-        int stunTicks = Math.min(ModConfig.skillDurationSeconds("grappler"), Integer.MAX_VALUE / 20) * 20;
+        int stunTicks = Tunable.GRAPPLER_SKILL_DURATION_SECONDS.ticks();
         PlayerEffectComponent effect = PlayerEffectComponent.KEY.get(target);
         if (effect != null && effect.stunTicks < stunTicks) effect.setStunTicks(stunTicks);
         target.displayClientMessage(Component.translatable("message.brinswathe.grappler.hooked"), true);
