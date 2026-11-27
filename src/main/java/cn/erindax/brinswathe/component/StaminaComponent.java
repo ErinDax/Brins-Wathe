@@ -1,6 +1,8 @@
 package cn.erindax.brinswathe.component;
 
 import cn.erindax.brinswathe.BrinsWathe;
+import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.config.Tunable;
 import cn.erindax.brinswathe.role.CowboyDuel;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -51,6 +53,7 @@ public class StaminaComponent implements AutoSyncedComponent, ServerTickingCompo
     public float runSpeed = DEFAULT_RUN_SPEED;
     public int regenRate = DEFAULT_REGEN_RATE;
     private float regenProgress;
+    private float drainProgress;
     private boolean exhausted;
     private long appliedGlobalSettingsRevision = -1L;
 
@@ -173,6 +176,7 @@ public class StaminaComponent implements AutoSyncedComponent, ServerTickingCompo
         this.runSpeed = DEFAULT_RUN_SPEED;
         this.regenRate = DEFAULT_REGEN_RATE;
         this.regenProgress = 0.0F;
+        this.drainProgress = 0.0F;
         this.exhausted = false;
         this.appliedGlobalSettingsRevision = globalSettingsRevision;
         if (usesRunSpeedBonus(this.player)) {
@@ -186,10 +190,19 @@ public class StaminaComponent implements AutoSyncedComponent, ServerTickingCompo
         int previousStamina = this.currentStamina;
         boolean previousExhausted = this.exhausted;
         if (sprinting && this.currentStamina > 0) {
-            this.currentStamina--;
+            this.drainProgress += drainMultiplier(this.player);
+            int drained = (int) this.drainProgress;
+            if (drained > 0) {
+                this.currentStamina = Math.max(0, this.currentStamina - drained);
+                this.drainProgress -= drained;
+            }
             this.regenProgress = 0.0F;
-            if (this.currentStamina == 0) this.exhausted = true;
+            if (this.currentStamina == 0) {
+                this.exhausted = true;
+                this.drainProgress = 0.0F;
+            }
         } else if (this.currentStamina < this.maxStamina && this.regenRate > 0) {
+            this.drainProgress = 0.0F;
             this.regenProgress += this.regenRate / 20.0F;
             int recovered = (int) this.regenProgress;
             if (recovered > 0) {
@@ -197,12 +210,21 @@ public class StaminaComponent implements AutoSyncedComponent, ServerTickingCompo
                 this.regenProgress -= recovered;
             }
         } else {
+            this.drainProgress = 0.0F;
             this.regenProgress = 0.0F;
         }
         if (this.exhausted && this.currentStamina >= this.exhaustionRecoveryThreshold()) {
             this.exhausted = false;
         }
         if (this.currentStamina != previousStamina || this.exhausted != previousExhausted) this.sync();
+    }
+
+    private static float drainMultiplier(Player player) {
+        GameWorldComponent gameWorld = GameWorldComponent.KEY.get(player.level());
+        if (gameWorld != null && gameWorld.isRole(player, ModRoles.LIANGZI)) {
+            return (float) Tunable.LIANGZI_STAMINA_DRAIN_MULTIPLIER.doubleValue();
+        }
+        return 1.0F;
     }
 
     public boolean canSprint() {
@@ -221,6 +243,7 @@ public class StaminaComponent implements AutoSyncedComponent, ServerTickingCompo
         applyGlobalOverrides();
         this.currentStamina = this.maxStamina;
         this.regenProgress = 0.0F;
+        this.drainProgress = 0.0F;
         this.exhausted = false;
         this.sync();
     }

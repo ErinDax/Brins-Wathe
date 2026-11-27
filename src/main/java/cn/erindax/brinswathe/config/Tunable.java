@@ -116,6 +116,12 @@ public enum Tunable {
     INSPECTOR_SKILL_COST("roles.inspector.skill_cost", Kind.COUNT, 200),
     INSPECTOR_SKILL_DURATION_SECONDS("roles.inspector.skill_duration_seconds", Kind.COUNT, 10),
 
+    LIANGZI_WIDTH_STEP_PX("roles.liangzi.width_step_px", 0.1D, 0.0D, 16.0D),
+    LIANGZI_IMMUNITY_PER_STEP("roles.liangzi.immunity_per_step", 0.01D, 0.0D, 1.0D),
+    LIANGZI_BASE_IMMUNITY_CHANCE("roles.liangzi.base_immunity_chance", 0.25D, 0.0D, 1.0D),
+    LIANGZI_MAX_IMMUNITY_CHANCE("roles.liangzi.max_immunity_chance", 0.9D, 0.0D, 1.0D),
+    LIANGZI_STAMINA_DRAIN_MULTIPLIER("roles.liangzi.stamina_drain_multiplier", 1.2D, 1.0D, 10.0D),
+
     MEDIUM_SKILL_COST("roles.medium.skill_cost", Kind.COUNT, 200),
     MEDIUM_SKILL_COOLDOWN_SECONDS("roles.medium.skill_cooldown_seconds", Kind.COUNT, 120),
     MEDIUM_SKILL_DURATION_SECONDS("roles.medium.skill_duration_seconds", Kind.COUNT, 8),

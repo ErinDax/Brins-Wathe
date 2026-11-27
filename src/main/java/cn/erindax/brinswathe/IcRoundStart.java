@@ -1,5 +1,6 @@
 package cn.erindax.brinswathe;
 
+import cn.erindax.brinswathe.component.LiangziComponent;
 import cn.erindax.brinswathe.component.ResurrectedComponent;
 import cn.erindax.brinswathe.config.Tunable;
 import dev.doctor4t.wathe.api.Role;
@@ -38,6 +39,9 @@ public final class IcRoundStart {
         applyBadGuesser(world, game);
         for (Player player : world.players()) {
             if (!(player instanceof ServerPlayer serverPlayer)) continue;
+            if (game.isRole(serverPlayer, ModRoles.LIANGZI)) {
+                LiangziComponent.grantForcedModifiers(serverPlayer);
+            }
             stampFakeKnives(serverPlayer);
         }
     }

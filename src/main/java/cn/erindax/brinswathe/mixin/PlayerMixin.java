@@ -6,6 +6,7 @@ import cn.erindax.brinswathe.ModModifiers;
 import cn.erindax.brinswathe.BrinsWathe;
 import cn.erindax.brinswathe.ModRoles;
 import cn.erindax.brinswathe.component.FuneralComponent;
+import cn.erindax.brinswathe.component.LiangziComponent;
 import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.component.StaminaComponent;
 import cn.erindax.brinswathe.component.ZhangshiComponent;
@@ -14,16 +15,23 @@ import cn.erindax.brinswathe.config.Tunable;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
+import dev.doctor4t.wathe.item.CocktailItem;
 import java.lang.reflect.Field;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = Player.class, priority = 3000)
 public abstract class PlayerMixin {
@@ -97,6 +105,27 @@ public abstract class PlayerMixin {
 			speed *= (float) (scale < 1.0 ? Math.pow(scale, 0.6) : Math.pow(scale, 1.44));
 		}
 		return speed;
+	}
+
+	@ModifyReturnValue(method = "getDefaultDimensions", at = @At("RETURN"))
+	private EntityDimensions brinScaleLiangziWidth(EntityDimensions original, Pose pose) {
+		Player self = (Player) (Object) this;
+		float widthScale = LiangziComponent.widthScale(self);
+		return widthScale == 1.0F ? original : original.scale(widthScale, 1.0F);
+	}
+
+	@Inject(
+		method = "eat(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/food/FoodProperties;)Lnet/minecraft/world/item/ItemStack;",
+		at = @At("HEAD")
+	)
+	private void brinOnEatFood(
+		Level level,
+		ItemStack stack,
+		FoodProperties foodProperties,
+		CallbackInfoReturnable<ItemStack> cir
+	) {
+		if (level.isClientSide || stack.getItem() instanceof CocktailItem) return;
+		LiangziComponent.onEatFood((Player) (Object) this);
 	}
 
 	@Unique

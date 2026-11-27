@@ -16,6 +16,7 @@ import cn.erindax.brinswathe.component.FuneralComponent;
 import cn.erindax.brinswathe.component.GamblerComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;
 import cn.erindax.brinswathe.component.InspectorComponent;
+import cn.erindax.brinswathe.component.LiangziComponent;
 import cn.erindax.brinswathe.component.MediumComponent;
 import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.component.MuzzlerAbilityComponent;
@@ -132,6 +133,9 @@ public class ModComponents implements EntityComponentInitializer, WorldComponent
         registry.beginRegistration(Player.class, ResurrectedComponent.KEY)
             .respawnStrategy(RespawnCopyStrategy.NEVER_COPY)
             .end(ResurrectedComponent::new);
+        registry.beginRegistration(Player.class, LiangziComponent.KEY)
+            .respawnStrategy(RespawnCopyStrategy.NEVER_COPY)
+            .end(LiangziComponent::new);
     }
 
     @Override

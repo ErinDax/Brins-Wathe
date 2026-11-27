@@ -3,6 +3,8 @@ package cn.erindax.brinswathe.mixin;
 import cn.erindax.brinswathe.HarpyRoles;
 import cn.erindax.brinswathe.IcModifiers;
 import cn.erindax.brinswathe.ModModifiers;
+import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.component.LiangziComponent;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import java.util.ArrayList;
@@ -65,6 +67,21 @@ public abstract class GuaranteedGuesserMixin {
         ServerPlayer selected = candidates.get(world.getRandom().nextInt(candidates.size()));
         WorldModifierComponent.KEY.get(world).addModifier(selected.getUUID(), guesser);
         ModifierAssigned.EVENT.invoker().assignModifier(selected, guesser);
+    }
+
+    @Inject(method = "assignModifiers", at = @At("RETURN"), remap = false)
+    private void brinAssignLiangziModifiers(
+        int desiredRoleCount,
+        ServerLevel world,
+        GameWorldComponent gameWorld,
+        List<ServerPlayer> players,
+        CallbackInfo ci
+    ) {
+        for (ServerPlayer player : players) {
+            if (gameWorld.isRole(player, ModRoles.LIANGZI)) {
+                LiangziComponent.grantForcedModifiers(player);
+            }
+        }
     }
 
     @Inject(method = "lambda$assignModifiers$1", at = @At("HEAD"), cancellable = true)

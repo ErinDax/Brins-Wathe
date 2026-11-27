@@ -61,7 +61,19 @@ public final class LanguageVariables {
             .replace("{trap_catch_reward}", Integer.toString(ModConfig.trapperCatchReward()))
             .replace("{duel_timeout_seconds}", Integer.toString(ModConfig.cowboyDuelTimeoutSeconds()))
             .replace("{duel_countdown_seconds}", Integer.toString(ModConfig.cowboyDuelCountdownSeconds()))
-            .replace("{struggle_presses}", Integer.toString(ModConfig.zhuimuStrugglePresses())));
+            .replace("{struggle_presses}", Integer.toString(ModConfig.zhuimuStrugglePresses()))
+            .replace(
+                "{liangzi_base_immunity_percent}",
+                Long.toString(Math.round(Tunable.LIANGZI_BASE_IMMUNITY_CHANCE.doubleValue() * 100.0D))
+            )
+            .replace(
+                "{liangzi_max_immunity_percent}",
+                Long.toString(Math.round(Tunable.LIANGZI_MAX_IMMUNITY_CHANCE.doubleValue() * 100.0D))
+            )
+            .replace(
+                "{liangzi_stamina_extra_percent}",
+                Long.toString(Math.round((Tunable.LIANGZI_STAMINA_DRAIN_MULTIPLIER.doubleValue() - 1.0D) * 100.0D))
+            ));
     }
 
     private static String tunables(String roleId, String text) {

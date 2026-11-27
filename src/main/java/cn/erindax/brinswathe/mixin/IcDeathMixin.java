@@ -3,6 +3,8 @@ package cn.erindax.brinswathe.mixin;
 import cn.erindax.brinswathe.AfkKickManager;
 import cn.erindax.brinswathe.NoelleAccess;
 import cn.erindax.brinswathe.ShieldPierce;
+import cn.erindax.brinswathe.command.PlayerCommands;
+import cn.erindax.brinswathe.component.LiangziComponent;
 import cn.erindax.brinswathe.role.Priest;
 import cn.erindax.brinswathe.role.Subversion;
 import cn.erindax.brinswathe.role.CowboyDuel;
@@ -46,7 +48,8 @@ public abstract class IcDeathMixin {
     ) {
         if (AfkKickManager.isExecuting(victim)
             || Subversion.isPunishing(victim)
-            || Priest.isSacrificing(victim)) return true;
+            || Priest.isSacrificing(victim)
+            || PlayerCommands.isKillme(victim)) return true;
         if (victim.level().isClientSide || CowboyDuel.isActive()) {
             return original.call(invoker, victim, killer, deathReason);
         }
@@ -77,6 +80,9 @@ public abstract class IcDeathMixin {
         } else if (armor > NoelleAccess.bartenderArmor(victim)) {
             if (!pierce && killer != null) brinAddGold(killer, Tunable.SHIELD_BREAK_REWARD.intValue());
             RoundRecapComponent.onShieldBroken(victim, killer, deathReason);
+        }
+        if (allowed && LiangziComponent.tryImmuneFatalDamage(game, victim, killer, deathReason)) {
+            return false;
         }
         return allowed;
     }

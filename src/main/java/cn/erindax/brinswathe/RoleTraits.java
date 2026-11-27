@@ -56,6 +56,7 @@ public final class RoleTraits {
         brin("grappler").shop(ShopAccess::standardShop);
         brin("half_spirit").shop(ShopAccess::standardShop);
         brin("priest").balanceHud().skilledCivilian().shop(ShopAccess::emptyShop);
+        brin("liangzi").skilledCivilian().shop(ShopAccess::emptyShop);
 
         other(ShopAccess.STUPID_EXPRESS_THIEF_ID).economy().shopClosed();
         other(ShopAccess.STUPID_EXPRESS_ARSONIST_ID).shopClosed();

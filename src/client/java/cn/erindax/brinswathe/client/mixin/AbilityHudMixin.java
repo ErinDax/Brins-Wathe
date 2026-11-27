@@ -10,6 +10,7 @@ import cn.erindax.brinswathe.component.CowboyComponent;
 import cn.erindax.brinswathe.component.GamblerComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;
 import cn.erindax.brinswathe.component.InspectorComponent;
+import cn.erindax.brinswathe.component.LiangziComponent;
 import cn.erindax.brinswathe.component.MediumComponent;
 import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.component.MuzzlerAbilityComponent;
@@ -281,6 +282,8 @@ public abstract class AbilityHudMixin {
             renderConfiguredRoleAbilityHud(context, font, ability, player, "half_spirit", ModRoles.HALF_SPIRIT.color());
         } else if (gameWorld.isRole(player, ModRoles.PRIEST)) {
             renderConfiguredRoleAbilityHud(context, font, ability, player, "priest", ModRoles.PRIEST.color());
+        } else if (gameWorld.isRole(player, ModRoles.LIANGZI)) {
+            renderLiangziHud(context, font, player);
         } else if (gameWorld.isRole(player, WatheRoles.VIGILANTE)) {
             renderConfiguredRoleAbilityHud(context, font, ability, player, "vigilante", WatheRoles.VIGILANTE.color());
         }
@@ -446,6 +449,21 @@ public abstract class AbilityHudMixin {
         Component line = Component.translatable("tip.brinswathe.sniper.tasks", done, needed);
         int y = context.guiHeight() - font.lineHeight - 2;
         context.drawString(font, line, context.guiWidth() - font.width(line) - 2, y, color);
+    }
+    private void renderLiangziHud(GuiGraphics context, Font font, LocalPlayer player) {
+        if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
+        LiangziComponent comp = LiangziComponent.KEY.get(player);
+        if (comp == null) return;
+        int immunityPercent = comp.immunityPercent();
+        Component line;
+        if (comp.effectiveWidthSteps() > 0) {
+            String widthText = String.format(java.util.Locale.ROOT, "%.1f", comp.extraWidthPx());
+            line = Component.translatable("tip.brinswathe.liangzi.inflated", widthText, immunityPercent);
+        } else {
+            line = Component.translatable("tip.brinswathe.liangzi.normal", immunityPercent);
+        }
+        int y = context.guiHeight() - font.lineHeight - 2;
+        context.drawString(font, line, context.guiWidth() - font.width(line) - 2, y, ModRoles.LIANGZI.color());
     }
     private void renderValentinaHud(GuiGraphics context, Font font, int color, ValentinaComponent component) {
         Component line;

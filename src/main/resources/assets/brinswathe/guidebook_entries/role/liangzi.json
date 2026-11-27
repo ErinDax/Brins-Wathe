@@ -1,0 +1,10 @@
+{
+  "title": "guidebook.role.brin:liangzi",
+  "subtitle": "guidebook.role.title.brin:liangzi",
+  "keywords": ["guidebook.role.brin:liangzi"],
+  "description": [{
+    "id": "description",
+    "type": "text",
+    "text": "guidebook.role.description.brin:liangzi"
+  }]
+}

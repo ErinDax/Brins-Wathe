@@ -12,6 +12,7 @@ import dev.doctor4t.wathe.game.GameFunctions;
 import dev.doctor4t.wathe.index.WatheItems;
 import dev.doctor4t.wathe.util.AnnounceWelcomePayload;
 import java.util.List;
+import java.util.UUID;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -27,8 +28,13 @@ public final class PlayerCommands {
     private static final ResourceLocation VOODOO_DEATH =
         ResourceLocation.fromNamespaceAndPath("noellesroles", "voodoo");
     private static final List<String> WANT_BE_ROLES = List.of("vulture", "executioner", "jester");
+    private static UUID killmeExecuting;
 
     private PlayerCommands() {
+    }
+
+    public static boolean isKillme(Player player) {
+        return killmeExecuting != null && killmeExecuting.equals(player.getUUID());
     }
 
     static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
@@ -122,7 +128,12 @@ public final class PlayerCommands {
             source.sendFailure(Component.literal("killme 指令已被管理员禁用"));
             return 0;
         }
-        GameFunctions.killPlayer(player, true, null, VOODOO_DEATH);
+        killmeExecuting = player.getUUID();
+        try {
+            GameFunctions.killPlayer(player, true, null, VOODOO_DEATH);
+        } finally {
+            killmeExecuting = null;
+        }
         return 1;
     }
 }

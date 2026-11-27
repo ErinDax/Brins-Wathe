@@ -12,6 +12,7 @@ import cn.erindax.brinswathe.component.FuneralComponent;
 import cn.erindax.brinswathe.component.GamblerComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;
 import cn.erindax.brinswathe.component.InspectorComponent;
+import cn.erindax.brinswathe.component.LiangziComponent;
 import cn.erindax.brinswathe.component.MediumComponent;
 import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.component.NightmareComponent;
@@ -416,6 +417,18 @@ public class ModRoles {
         )
     );
 
+    public static Role LIANGZI = registerRole(
+        new Role(
+            ResourceLocation.fromNamespaceAndPath("brin", "liangzi"),
+            0xE08A3C,
+            true,
+            false,
+            MoodType.REAL,
+            WatheRoles.CIVILIAN.getMaxSprintTime(),
+            false
+        )
+    );
+
     public static HashMap<String, Role> getRoles() {
         return ROLES;
     }
@@ -451,6 +464,7 @@ public class ModRoles {
         Harpymodloader.setRoleMaximum(GRAPPLER, 1);
         Harpymodloader.setRoleMaximum(HALF_SPIRIT, 1);
         Harpymodloader.setRoleMaximum(PRIEST, 1);
+        Harpymodloader.setRoleMaximum(LIANGZI, 1);
 
         ModdedRoleAssigned.EVENT.register((player, role) -> {
             if (NoelleAccess.EXECUTIONER_ID.equals(role.identifier())) {
@@ -509,6 +523,11 @@ public class ModRoles {
             if (role.equals(SPY)) {
                 SpyComponent component = SpyComponent.KEY.get(player);
                 if (component != null) component.reset();
+            }
+            if (role.equals(LIANGZI)) {
+                LiangziComponent component = LiangziComponent.KEY.get(player);
+                if (component != null) component.reset();
+                LiangziComponent.grantForcedModifiers(player);
             }
             if (role.equals(WATCHMAN) && player instanceof ServerPlayer serverPlayer) {
                 ensureWatchmanRoomKey(serverPlayer);
@@ -574,6 +593,8 @@ public class ModRoles {
             if (zhuimuComp != null) zhuimuComp.reset();
             SpyComponent spyComp = SpyComponent.KEY.get(player);
             if (spyComp != null) spyComp.reset();
+            LiangziComponent liangziComp = LiangziComponent.KEY.get(player);
+            if (liangziComp != null) liangziComp.reset();
         });
     }
 

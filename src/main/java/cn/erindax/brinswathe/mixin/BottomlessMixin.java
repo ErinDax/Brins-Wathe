@@ -1,8 +1,10 @@
 package cn.erindax.brinswathe.mixin;
 
 import cn.erindax.brinswathe.ModModifiers;
+import cn.erindax.brinswathe.ModRoles;
 import dev.doctor4t.wathe.block.FoodPlatterBlock;
 import dev.doctor4t.wathe.block_entity.BeveragePlateBlockEntity;
+import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.index.WatheDataComponentTypes;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -35,7 +37,8 @@ public abstract class BottomlessMixin {
     ) {
         if (player.isCreative()) return;
         if (!player.getMainHandItem().isEmpty()) return;
-        if (!ModModifiers.hasModifier(player, ModModifiers.BOTTOMLESS)) return;
+        if (!ModModifiers.hasModifier(player, ModModifiers.BOTTOMLESS)
+            && !GameWorldComponent.KEY.get(level).isRole(player, ModRoles.LIANGZI)) return;
         if (level.isClientSide) {
             cir.setReturnValue(InteractionResult.SUCCESS);
             return;
