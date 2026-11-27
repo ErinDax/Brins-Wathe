@@ -11,6 +11,7 @@ import cn.erindax.brinswathe.component.ArmsDealerComponent;
 import cn.erindax.brinswathe.component.CopycatComponent;
 import cn.erindax.brinswathe.component.CowboyComponent;
 import cn.erindax.brinswathe.component.GamblerComponent;
+import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;
 import cn.erindax.brinswathe.component.InspectorComponent;
 import cn.erindax.brinswathe.component.LiangziComponent;
@@ -89,6 +90,11 @@ public abstract class AbilityHudMixin {
             && !ModRoles.ignoresOpeningSafeTime(gameWorld, player)
             && brinAbilityCooldownTicks(player, gameWorld, ability) <= 0;
         Font font = Minecraft.getInstance().font;
+        if (GhostAttendantComponent.isWraith(player)) {
+            renderGhostAttendantWraithHud(context, font, player);
+            brinRenderBlindnessOverlay(context, tickCounter);
+            return;
+        }
         int morphTicks = MorphlingAccess.morphTicks(player);
         if (morphTicks > 0) {
             renderMorphlingDurationHud(context, font, morphTicks);
@@ -552,6 +558,49 @@ public abstract class AbilityHudMixin {
         }
         int y = context.guiHeight() - font.lineHeight - 2;
         context.drawString(font, line, context.guiWidth() - font.width(line) - 2, y, color);
+    }
+    private void renderGhostAttendantWraithHud(GuiGraphics context, Font font, LocalPlayer player) {
+        GhostAttendantComponent comp = GhostAttendantComponent.KEY.get(player);
+        if (comp == null) return;
+        int color = ModRoles.GHOST_ATTENDANT.color();
+        Component possessLine;
+        if (comp.isPossessing()) {
+            possessLine = Component.translatable(
+                "tip.brinswathe.ghost_attendant.possessing",
+                (comp.possessTicks() + 19) / 20
+            );
+        } else if (comp.possessCooldownTicks() > 0) {
+            possessLine = Component.translatable(
+                "tip.brinswathe.ghost_attendant.possess_cooldown",
+                (comp.possessCooldownTicks() + 19) / 20
+            );
+        } else {
+            possessLine = Component.translatable("tip.brinswathe.ghost_attendant.possess_ready");
+        }
+
+        Component xrayLine;
+        if (comp.xrayTicks() > 0) {
+            xrayLine = Component.translatable(
+                "tip.brinswathe.ghost_attendant.xray_active",
+                (comp.xrayTicks() + 19) / 20
+            );
+        } else if (comp.xrayCooldownTicks() > 0) {
+            xrayLine = Component.translatable(
+                "tip.brinswathe.ghost_attendant.xray_cooldown",
+                (comp.xrayCooldownTicks() + 19) / 20
+            );
+        } else {
+            KeyMapping abilityBind = BrinsWatheClient.getAbilityBind();
+            Component keyName = abilityBind == null
+                ? Component.literal("G")
+                : abilityBind.getTranslatedKeyMessage();
+            xrayLine = Component.translatable("tip.brinswathe.ghost_attendant.xray_ready", keyName);
+        }
+
+        int bottomY = context.guiHeight() - font.lineHeight - 2;
+        int topY = bottomY - font.lineHeight - 2;
+        context.drawString(font, possessLine, context.guiWidth() - font.width(possessLine) - 2, topY, color);
+        context.drawString(font, xrayLine, context.guiWidth() - font.width(xrayLine) - 2, bottomY, color);
     }
     private void renderValentinaHud(GuiGraphics context, Font font, int color, ValentinaComponent component) {
         Component line;

@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe.mixin;
 
 import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.component.MediumComponent;
 import cn.erindax.brinswathe.config.Tunable;
 
 import dev.doctor4t.wathe.cca.GameWorldComponent;
@@ -54,7 +55,10 @@ public abstract class ChatRangeMixin {
     private static boolean brinCanHear(ServerPlayer sender, boolean senderSpectating, ServerPlayer recipient, boolean isMedium) {
         boolean recipientSpectating = GameFunctions.isPlayerSpectatingOrCreative(recipient);
         if (recipientSpectating) return true;
-        if (senderSpectating) return false;
+        if (senderSpectating) {
+            MediumComponent medium = MediumComponent.KEY.get(recipient);
+            return medium != null && medium.inTrainChannel;
+        }
         if (isMedium) return false;
         if (recipient.level() != sender.level()) return false;
         double range = Tunable.LIVING_CHAT_RANGE.doubleValue();

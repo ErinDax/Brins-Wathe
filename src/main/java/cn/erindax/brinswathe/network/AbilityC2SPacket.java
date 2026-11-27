@@ -60,6 +60,8 @@ public record AbilityC2SPacket(
     public static final int ABILITY_PRIEST_REVIVE = 41;
     public static final int ABILITY_COPYCAT_LEARN = 42;
     public static final int ABILITY_COPYCAT_USE = 43;
+    public static final int ABILITY_GHOST_ATTENDANT_XRAY = 44;
+    public static final int ABILITY_GHOST_ATTENDANT_POSSESS = 45;
 
     private static void write(RegistryFriendlyByteBuf buf, AbilityC2SPacket packet) {
         buf.writeVarInt(packet.abilityType);

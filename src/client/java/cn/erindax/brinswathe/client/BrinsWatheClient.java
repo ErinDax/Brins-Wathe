@@ -12,9 +12,11 @@ import cn.erindax.brinswathe.client.role.SniperClient;
 import cn.erindax.brinswathe.client.role.StalkerTrackerHud;
 import cn.erindax.brinswathe.client.role.SurvivalMomentClient;
 import cn.erindax.brinswathe.client.role.ZhuimuClient;
+import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.client.gui.EventLogScreen;
 import cn.erindax.brinswathe.client.musicbox.MusicBoxClient;
+import cn.erindax.brinswathe.network.AbilityC2SPacket;
 import cn.erindax.brinswathe.network.ArchivistWitnessS2CPacket;
 import cn.erindax.brinswathe.network.BlindFlashS2CPacket;
 import cn.erindax.brinswathe.network.ConfigS2CPacket;
@@ -74,6 +76,7 @@ import java.util.UUID;
 
 public class BrinsWatheClient implements ClientModInitializer {
     private static boolean abilityKeyWasDown;
+    private static boolean wraithAttackWasDown;
     private static int blindFlashTotal;
     private static int blindFlashRemaining;
     private static final Set<UUID> hiddenDuelists = new HashSet<>();
@@ -242,6 +245,18 @@ public class BrinsWatheClient implements ClientModInitializer {
                 });
             }
             abilityKeyWasDown = abilityKeyDown;
+            boolean attackDown = client.options != null && client.options.keyAttack.isDown();
+            if (attackDown && !wraithAttackWasDown && client.screen == null
+                && client.player != null && GhostAttendantComponent.isWraith(client.player)) {
+                UUID targetId = AimClient.findWraithPossessTarget(client.player);
+                if (targetId != null) {
+                    ClientPlayNetworking.send(new AbilityC2SPacket(
+                        AbilityC2SPacket.ABILITY_GHOST_ATTENDANT_POSSESS,
+                        targetId
+                    ));
+                }
+            }
+            wraithAttackWasDown = attackDown;
             IllusionistClient.tickIllusionistControl(client);
             PuppetClient.tickPuppetControl(client);
             SniperClient.tickSniperAiming(client);
@@ -295,9 +310,9 @@ public class BrinsWatheClient implements ClientModInitializer {
     }
 
     public static boolean shouldHideSpectatorIdentities() {
-        if (!cowboyDuelHidesIdentities) return false;
         Player player = Minecraft.getInstance().player;
-        return player != null && GameFunctions.isPlayerSpectatingOrCreative(player);
+        if (player == null || !GameFunctions.isPlayerSpectatingOrCreative(player)) return false;
+        return cowboyDuelHidesIdentities || GhostAttendantComponent.isWraith(player);
     }
     public static void setSuppressSpectatorRoleHud(boolean suppress) {
         suppressSpectatorRoleHud = suppress;

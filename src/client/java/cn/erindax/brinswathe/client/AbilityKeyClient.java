@@ -8,6 +8,7 @@ import cn.erindax.brinswathe.component.ConspiratorComponent;
 import cn.erindax.brinswathe.component.CopycatComponent;
 import cn.erindax.brinswathe.component.CowboyComponent;
 import cn.erindax.brinswathe.component.GamblerComponent;
+import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;
 import cn.erindax.brinswathe.component.InspectorComponent;
 import cn.erindax.brinswathe.component.PuppeteerControlComponent;
@@ -46,6 +47,16 @@ public final class AbilityKeyClient {
     public static void handleAbilityKeyPress() {
         var player = Minecraft.getInstance().player;
         if (player == null) return;
+        if (GhostAttendantComponent.isWraith(player)) {
+            GhostAttendantComponent comp = GhostAttendantComponent.KEY.get(player);
+            if (comp != null && comp.xrayCooldownTicks() <= 0 && comp.xrayTicks() <= 0) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(
+                    AbilityC2SPacket.ABILITY_GHOST_ATTENDANT_XRAY,
+                    null
+                ));
+            }
+            return;
+        }
 
         PlayerBodyEntity touchedBody = AimClient.getInspectableBodyInCrosshair(player);
         if (touchedBody != null) {

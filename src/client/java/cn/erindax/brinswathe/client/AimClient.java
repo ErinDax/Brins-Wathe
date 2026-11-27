@@ -226,6 +226,27 @@ public final class AimClient {
     }
 
     @Nullable
+    static UUID findWraithPossessTarget(Player localPlayer) {
+        double range = Tunable.GHOST_ATTENDANT_POSSESS_RANGE.doubleValue();
+        Vec3 eye = localPlayer.getEyePosition();
+        Vec3 end = eye.add(localPlayer.getViewVector(1.0F).scale(range));
+        AABB box = localPlayer.getBoundingBox().expandTowards(localPlayer.getViewVector(1.0F).scale(range)).inflate(1.0D);
+        EntityHitResult hit = ProjectileUtil.getEntityHitResult(
+            localPlayer.level(),
+            localPlayer,
+            eye,
+            end,
+            box,
+            entity -> entity instanceof Player target
+                && target != localPlayer
+                && GameFunctions.isPlayerAliveAndSurvival(target)
+                && !MorticianComponent.isDisguisedPlayer(target),
+            0.35F
+        );
+        return hit != null && hit.getEntity() instanceof Player targetPlayer ? targetPlayer.getUUID() : null;
+    }
+
+    @Nullable
     static UUID findWatchmanTarget(Player localPlayer) {
         UUID raycast = findPlayerInCrosshair(localPlayer);
         if (raycast != null && WatchmanRescue.canRescue(localPlayer.level().getPlayerByUUID(raycast))) {

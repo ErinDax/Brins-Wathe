@@ -100,6 +100,13 @@ public enum Tunable {
     GAMBLER_TASK_REWARD("roles.gambler.task_reward", 50, 1),
     GAMBLER_INITIAL_BALANCE("roles.gambler.initial_balance", Kind.COUNT, 0),
 
+    GHOST_ATTENDANT_FLY_SPEED("roles.ghost_attendant.fly_speed", 0.022D, 0.005D, 0.2D),
+    GHOST_ATTENDANT_XRAY_DURATION_SECONDS("roles.ghost_attendant.xray_duration_seconds", Kind.COUNT, 5),
+    GHOST_ATTENDANT_XRAY_COOLDOWN_SECONDS("roles.ghost_attendant.xray_cooldown_seconds", Kind.COUNT, 30),
+    GHOST_ATTENDANT_POSSESS_DURATION_SECONDS("roles.ghost_attendant.possess_duration_seconds", Kind.COUNT, 30),
+    GHOST_ATTENDANT_POSSESS_COOLDOWN_SECONDS("roles.ghost_attendant.possess_cooldown_seconds", Kind.COUNT, 60),
+    GHOST_ATTENDANT_POSSESS_RANGE("roles.ghost_attendant.possess_range", 4.5D, 1.0D, 16.0D),
+
     GRAPPLER_SKILL_COOLDOWN_SECONDS("roles.grappler.skill_cooldown_seconds", Kind.COUNT, 90),
     GRAPPLER_SKILL_DURATION_SECONDS("roles.grappler.skill_duration_seconds", 0.5D, 0.0D, 60.0D),
     GRAPPLER_HOOK_RANGE("roles.grappler.hook_range", 10, 1, 32),

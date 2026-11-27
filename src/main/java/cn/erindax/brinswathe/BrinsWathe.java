@@ -13,6 +13,7 @@ import cn.erindax.brinswathe.component.NightmareComponent;
 import cn.erindax.brinswathe.component.PenitentComponent;
 import cn.erindax.brinswathe.component.PuppeteerControlComponent;
 import cn.erindax.brinswathe.component.StaminaComponent;
+import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.component.TrapperComponent;
 import cn.erindax.brinswathe.component.ValentinaComponent;
 import cn.erindax.brinswathe.component.ZhangshiComponent;
@@ -728,6 +729,14 @@ public class BrinsWathe implements ModInitializer {
 			AbilityC2SPacket.TYPE,
 			(payload, context) -> {
 				ServerPlayer player = context.player();
+				if (payload.abilityType() == AbilityC2SPacket.ABILITY_GHOST_ATTENDANT_XRAY) {
+					if (!CowboyDuel.isActive()) GhostAttendantComponent.handleXray(player);
+					return;
+				}
+				if (payload.abilityType() == AbilityC2SPacket.ABILITY_GHOST_ATTENDANT_POSSESS) {
+					if (!CowboyDuel.isActive()) GhostAttendantComponent.handlePossessPacket(player, payload.targetId());
+					return;
+				}
 				if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
 				if (org.BsXinQin.kinswathe.component.GameSafeComponent.KEY
 					.get(player.level()).isGameSafe

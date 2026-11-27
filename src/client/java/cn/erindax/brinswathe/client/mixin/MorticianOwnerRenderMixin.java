@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe.client.mixin;
 
 import cn.erindax.brinswathe.client.role.PuppetClient;
+import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.component.MorticianComponent;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -31,8 +32,10 @@ public abstract class MorticianOwnerRenderMixin {
 
         EntityRendererAccessor rendererAccessor = (EntityRendererAccessor) this;
         Player localPlayer = Minecraft.getInstance().player;
-        if (localPlayer != null && GameFunctions.isPlayerSpectatingOrCreative(localPlayer)) {
-            rendererAccessor.brinSetShadowRadius(0.5F);
+        if (localPlayer != null
+            && GameFunctions.isPlayerSpectatingOrCreative(localPlayer)
+            && !GhostAttendantComponent.isWraith(localPlayer)) {
+            rendererAccessor.brinSetShadowRadius(GhostAttendantComponent.isVisibleWraith(player) ? 0.0F : 0.5F);
             return;
         }
 
@@ -46,6 +49,6 @@ public abstract class MorticianOwnerRenderMixin {
             ci.cancel();
             return;
         }
-        rendererAccessor.brinSetShadowRadius(0.5F);
+        rendererAccessor.brinSetShadowRadius(GhostAttendantComponent.isVisibleWraith(player) ? 0.0F : 0.5F);
     }
 }

@@ -1,0 +1,10 @@
+{
+  "title": "guidebook.role.brin:ghost_attendant",
+  "subtitle": "guidebook.role.title.brin:ghost_attendant",
+  "keywords": ["guidebook.role.brin:ghost_attendant"],
+  "description": [{
+    "id": "description",
+    "type": "text",
+    "text": "guidebook.role.description.brin:ghost_attendant"
+  }]
+}

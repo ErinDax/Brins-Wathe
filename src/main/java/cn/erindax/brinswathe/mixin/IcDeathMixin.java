@@ -4,6 +4,7 @@ import cn.erindax.brinswathe.AfkKickManager;
 import cn.erindax.brinswathe.NoelleAccess;
 import cn.erindax.brinswathe.ShieldPierce;
 import cn.erindax.brinswathe.command.PlayerCommands;
+import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.component.LiangziComponent;
 import cn.erindax.brinswathe.role.Copycat;
 import cn.erindax.brinswathe.role.Priest;
@@ -82,6 +83,9 @@ public abstract class IcDeathMixin {
         } else if (armor > NoelleAccess.bartenderArmor(victim)) {
             if (!pierce && killer != null) brinAddGold(killer, Tunable.SHIELD_BREAK_REWARD.intValue());
             RoundRecapComponent.onShieldBroken(victim, killer, deathReason);
+        }
+        if (allowed && GhostAttendantComponent.tryBlockFatalDamage(game, victim, deathReason)) {
+            return false;
         }
         if (allowed && LiangziComponent.tryImmuneFatalDamage(game, victim, killer, deathReason)) {
             return false;

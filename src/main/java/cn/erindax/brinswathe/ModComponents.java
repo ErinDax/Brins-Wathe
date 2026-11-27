@@ -16,6 +16,7 @@ import cn.erindax.brinswathe.component.ConspiratorComponent;
 import cn.erindax.brinswathe.component.DisarmComponent;
 import cn.erindax.brinswathe.component.FuneralComponent;
 import cn.erindax.brinswathe.component.GamblerComponent;
+import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;
 import cn.erindax.brinswathe.component.InspectorComponent;
 import cn.erindax.brinswathe.component.LiangziComponent;
@@ -144,6 +145,9 @@ public class ModComponents implements EntityComponentInitializer, WorldComponent
         registry.beginRegistration(Player.class, CopycatComponent.KEY)
             .respawnStrategy(RespawnCopyStrategy.NEVER_COPY)
             .end(CopycatComponent::new);
+        registry.beginRegistration(Player.class, GhostAttendantComponent.KEY)
+            .respawnStrategy(RespawnCopyStrategy.NEVER_COPY)
+            .end(GhostAttendantComponent::new);
     }
 
     @Override

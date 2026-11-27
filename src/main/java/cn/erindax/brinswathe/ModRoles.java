@@ -12,6 +12,7 @@ import cn.erindax.brinswathe.component.CowboyComponent;
 import cn.erindax.brinswathe.component.ConspiratorComponent;
 import cn.erindax.brinswathe.component.FuneralComponent;
 import cn.erindax.brinswathe.component.GamblerComponent;
+import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;
 import cn.erindax.brinswathe.component.InspectorComponent;
 import cn.erindax.brinswathe.component.LiangziComponent;
@@ -455,6 +456,18 @@ public class ModRoles {
         )
     );
 
+    public static Role GHOST_ATTENDANT = registerRole(
+        new Role(
+            ResourceLocation.fromNamespaceAndPath("brin", "ghost_attendant"),
+            0x7FD4E6,
+            true,
+            false,
+            MoodType.REAL,
+            WatheRoles.CIVILIAN.getMaxSprintTime(),
+            false
+        )
+    );
+
     public static HashMap<String, Role> getRoles() {
         return ROLES;
     }
@@ -493,6 +506,7 @@ public class ModRoles {
         Harpymodloader.setRoleMaximum(LIANGZI, 1);
         Harpymodloader.setRoleMaximum(ARMS_DEALER, 1);
         Harpymodloader.setRoleMaximum(COPYCAT, 1);
+        Harpymodloader.setRoleMaximum(GHOST_ATTENDANT, 1);
 
         ModdedRoleAssigned.EVENT.register((player, role) -> {
             if (NoelleAccess.EXECUTIONER_ID.equals(role.identifier())) {
@@ -565,6 +579,10 @@ public class ModRoles {
                 CopycatComponent component = CopycatComponent.KEY.get(player);
                 if (component != null) component.reset();
             }
+            if (role.equals(GHOST_ATTENDANT)) {
+                GhostAttendantComponent component = GhostAttendantComponent.KEY.get(player);
+                if (component != null) component.reset();
+            }
             if (role.equals(WATCHMAN) && player instanceof ServerPlayer serverPlayer) {
                 ensureWatchmanRoomKey(serverPlayer);
             }
@@ -635,6 +653,8 @@ public class ModRoles {
             if (armsDealerComp != null) armsDealerComp.reset();
             CopycatComponent copycatComp = CopycatComponent.KEY.get(player);
             if (copycatComp != null) copycatComp.reset();
+            GhostAttendantComponent ghostComp = GhostAttendantComponent.KEY.get(player);
+            if (ghostComp != null) ghostComp.reset();
         });
     }
 

@@ -8,7 +8,9 @@ import cn.erindax.brinswathe.component.AvengerComponent;
 import cn.erindax.brinswathe.component.BerserkerComponent;
 import cn.erindax.brinswathe.component.BombComponent;
 import cn.erindax.brinswathe.component.BoneharvesterComponent;
+import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;
+import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.component.NightmareComponent;
 import cn.erindax.brinswathe.component.PenitentComponent;
 import cn.erindax.brinswathe.component.PuppeteerControlComponent;
@@ -86,6 +88,11 @@ public abstract class HideInstinctMixin {
     private static void brinEnableRoleInstinct(CallbackInfoReturnable<Boolean> cir) {
         Player localPlayer = Minecraft.getInstance().player;
         if (localPlayer == null || WatheClient.instinctKeybind == null) return;
+        if (!BrinsWatheClient.isCowboyDuelHidingIdentities()
+            && GhostAttendantComponent.hasActiveXray(localPlayer)) {
+            cir.setReturnValue(true);
+            return;
+        }
         if (BrinsWatheClient.shouldHideSpectatorIdentities()) {
             cir.setReturnValue(false);
             return;
@@ -182,7 +189,30 @@ public abstract class HideInstinctMixin {
 
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(localPlayer.level());
         if (GameFunctions.isPlayerSpectatingOrCreative(localPlayer)) {
-            if (BrinsWatheClient.isCowboyDuelHidingIdentities()) cir.setReturnValue(-1);
+            if (BrinsWatheClient.isCowboyDuelHidingIdentities()) {
+                cir.setReturnValue(-1);
+                return;
+            }
+            if (GhostAttendantComponent.isWraith(localPlayer)) {
+                if (!GhostAttendantComponent.hasActiveXray(localPlayer)) {
+                    cir.setReturnValue(-1);
+                    return;
+                }
+                if (target instanceof Player targetPlayer
+                    && targetPlayer != localPlayer
+                    && GameFunctions.isPlayerAliveAndSurvival(targetPlayer)
+                    && !targetPlayer.isInvisible()
+                    && !MorticianComponent.isDisguisedPlayer(targetPlayer)) {
+                    cir.setReturnValue(ModRoles.GHOST_ATTENDANT.color());
+                    return;
+                }
+                if (target instanceof PlayerBodyEntity body && !body.isInvisible()) {
+                    cir.setReturnValue(BODY_OUTLINE);
+                    return;
+                }
+                cir.setReturnValue(-1);
+                return;
+            }
             return;
         }
 
