@@ -67,6 +67,7 @@ import cn.erindax.brinswathe.role.BomberBombs;
 import cn.erindax.brinswathe.role.BoneharvesterCorpseManager;
 import cn.erindax.brinswathe.role.Conductor;
 import cn.erindax.brinswathe.role.Conspirator;
+import cn.erindax.brinswathe.role.Copycat;
 import cn.erindax.brinswathe.role.Cowboy;
 import cn.erindax.brinswathe.role.CowboyDuel;
 import cn.erindax.brinswathe.role.Disarm;
@@ -457,7 +458,8 @@ public class BrinsWathe implements ModInitializer {
             }
 
             TrapperComponent trapperComp = TrapperComponent.KEY.get(player);
-            if (trapperComp != null && gameWorld.isRole(player, ModRoles.TRAPPER)) {
+            if (trapperComp != null
+                && (gameWorld.isRole(player, ModRoles.TRAPPER) || !trapperComp.activeTrapEntityIds().isEmpty())) {
                 checkTrapperTrap(player, trapperComp);
             }
 
@@ -563,7 +565,7 @@ public class BrinsWathe implements ModInitializer {
 				continue;
 			}
 			for (ServerPlayer other : player.server.getPlayerList().getPlayers()) {
-				if (other.level() != entity.level()) continue;
+				if (other == player || other.level() != entity.level()) continue;
 				if (!GameFunctions.isPlayerAliveAndSurvival(other)) continue;
 				if (comp.isTrapped(other.getUUID())) continue;
 				GameWorldComponent gameWorld = GameWorldComponent.KEY.get(other.level());
@@ -784,6 +786,8 @@ public class BrinsWathe implements ModInitializer {
                     case AbilityC2SPacket.ABILITY_GRAPPLER_HOOK -> Grappler.handleHook(player, gameWorld, ability, payload);
                     case AbilityC2SPacket.ABILITY_HALF_SPIRIT_PHASE -> HalfSpirit.handlePhase(player, gameWorld, ability);
                     case AbilityC2SPacket.ABILITY_PRIEST_REVIVE -> Priest.handleRevive(player, gameWorld, ability, payload);
+                    case AbilityC2SPacket.ABILITY_COPYCAT_LEARN -> Copycat.handleLearn(player, gameWorld, payload);
+                    case AbilityC2SPacket.ABILITY_COPYCAT_USE -> Copycat.handleUse(player, gameWorld, payload);
                 }
 			}
 		);
@@ -810,7 +814,8 @@ public class BrinsWathe implements ModInitializer {
 				ServerPlayer player = context.player();
 				if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
 				GameWorldComponent gameWorld = GameWorldComponent.KEY.get(player.level());
-				if (!gameWorld.isRole(player, ModRoles.ILLUSIONIST)) return;
+				if (!gameWorld.isRole(player, ModRoles.ILLUSIONIST)
+					&& !gameWorld.isRole(player, ModRoles.COPYCAT)) return;
 				IllusionistComponent component = IllusionistComponent.KEY.get(player);
 				if (component != null) {
 					component.applyControlInput(

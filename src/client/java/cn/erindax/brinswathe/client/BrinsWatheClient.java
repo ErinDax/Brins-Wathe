@@ -318,7 +318,9 @@ public class BrinsWatheClient implements ClientModInitializer {
         if (!(entity instanceof Player target) || archivistWitnesses.isEmpty()) return false;
         Minecraft client = Minecraft.getInstance();
         if (client.player == null || client.level == null) return false;
-        if (!GameWorldComponent.KEY.get(client.level).isRole(client.player, ModRoles.ARCHIVIST)) return false;
+        GameWorldComponent game = GameWorldComponent.KEY.get(client.level);
+        if (!game.isRole(client.player, ModRoles.ARCHIVIST)
+            && !game.isRole(client.player, ModRoles.COPYCAT)) return false;
         return archivistWitnesses.containsKey(target.getUUID());
     }
     @Nullable

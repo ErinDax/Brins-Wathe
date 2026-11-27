@@ -96,7 +96,7 @@ public abstract class HideInstinctMixin {
         SniperComponent sniper = SniperComponent.KEY.get(localPlayer);
         if (role != null
             && "brin".equals(role.identifier().getNamespace())
-            && gameWorld.isRole(localPlayer, ModRoles.SNIPER)
+            && (gameWorld.isRole(localPlayer, ModRoles.SNIPER) || gameWorld.isRole(localPlayer, ModRoles.COPYCAT))
             && WatheClient.isPlayerAliveAndInSurvival()
             && sniper != null
             && sniper.isAbilityActive()) {
@@ -125,7 +125,8 @@ public abstract class HideInstinctMixin {
                 cir.setReturnValue(avenger != null && avenger.instinctTicks() > 0);
                 return;
             }
-            if (gameWorld.isRole(localPlayer, ModRoles.VALENTINA)) {
+            if (gameWorld.isRole(localPlayer, ModRoles.VALENTINA)
+                || gameWorld.isRole(localPlayer, ModRoles.COPYCAT)) {
                 ValentinaComponent valentina = ValentinaComponent.KEY.get(localPlayer);
                 if (valentina != null && valentina.instinctTicks() > 0) {
                     cir.setReturnValue(true);
@@ -330,7 +331,8 @@ public abstract class HideInstinctMixin {
             return;
         }
 
-        if (gameWorld.isRole(localPlayer, ModRoles.VALENTINA)) {
+        if (gameWorld.isRole(localPlayer, ModRoles.VALENTINA)
+            || gameWorld.isRole(localPlayer, ModRoles.COPYCAT)) {
             ValentinaComponent valentinaComponent = ValentinaComponent.KEY.get(localPlayer);
             if (valentinaComponent != null && valentinaComponent.instinctTicks() > 0) {
                 if (!(target instanceof Player targetPlayer)

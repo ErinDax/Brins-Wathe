@@ -40,7 +40,8 @@ public final class Sniper {
     }
 
     public static void handleCancel(ServerPlayer player, GameWorldComponent gameWorld) {
-        if (!gameWorld.isRole(player, ModRoles.SNIPER)) return;
+        if (!gameWorld.isRole(player, ModRoles.SNIPER)
+            && !gameWorld.isRole(player, ModRoles.COPYCAT)) return;
         SniperComponent component = SniperComponent.KEY.get(player);
         if (component == null || !component.isAiming()) return;
         component.cancelAiming();

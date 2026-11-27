@@ -1,0 +1,10 @@
+{
+  "title": "guidebook.role.brin:copycat",
+  "subtitle": "guidebook.role.title.brin:copycat",
+  "keywords": ["guidebook.role.brin:copycat"],
+  "description": [{
+    "id": "description",
+    "type": "text",
+    "text": "guidebook.role.description.brin:copycat"
+  }]
+}

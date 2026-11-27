@@ -48,7 +48,8 @@ public final class ArchivistWitness {
         int glowTicks = Tunable.ARCHIVIST_WITNESS_GLOW_SECONDS.ticks();
         for (ServerPlayer archivist : player.server.getPlayerList().getPlayers()) {
             if (archivist == player || archivist.level() != player.level()) continue;
-            if (!game.isRole(archivist, ModRoles.ARCHIVIST)) continue;
+            if (!game.isRole(archivist, ModRoles.ARCHIVIST)
+                && !game.isRole(archivist, ModRoles.COPYCAT)) continue;
             if (!GameFunctions.isPlayerAliveAndSurvival(archivist)) continue;
             ArchivistComponent component = ArchivistComponent.KEY.get(archivist);
             if (component == null || !component.sealedCorpses.contains(bodyId)) continue;

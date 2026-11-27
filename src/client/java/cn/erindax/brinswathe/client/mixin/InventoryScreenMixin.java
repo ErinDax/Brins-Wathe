@@ -4,11 +4,13 @@ import cn.erindax.brinswathe.NoelleAccess;
 import cn.erindax.brinswathe.ModRoles;
 import cn.erindax.brinswathe.client.CohortLabels;
 import cn.erindax.brinswathe.client.gui.RoleSelectWidget;
+import cn.erindax.brinswathe.component.CopycatComponent;
 import cn.erindax.brinswathe.component.CowboyComponent;
 import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.component.NightmareComponent;
 import cn.erindax.brinswathe.component.PuppeteerControlComponent;
 import cn.erindax.brinswathe.network.AbilityC2SPacket;
+import cn.erindax.brinswathe.role.Copycat;
 
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -33,6 +35,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.DefaultPlayerSkin;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.entity.player.Player;
 
@@ -94,21 +97,35 @@ public abstract class InventoryScreenMixin extends LimitedHandledScreen<Inventor
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(this.player.level());
         AbilityPlayerComponent ability = AbilityPlayerComponent.KEY.get(this.player);
 
-        boolean isPuppeteer = gameWorld.isRole(this.player, ModRoles.PUPPETEER);
-        boolean isStuntDouble = gameWorld.isRole(this.player, ModRoles.STUNT_DOUBLE);
+        boolean isCopycat = gameWorld.isRole(this.player, ModRoles.COPYCAT);
+        CopycatComponent copycat = isCopycat ? CopycatComponent.KEY.get(this.player) : null;
+        ResourceLocation copiedRoleId = copycat != null && !copycat.isAwaitingFinish()
+            ? copycat.copiedRoleLocation()
+            : null;
+        boolean copycatInventory = isCopycat && Copycat.usesInventorySelection(copiedRoleId, this.player);
+
+        boolean isPuppeteer = gameWorld.isRole(this.player, ModRoles.PUPPETEER)
+            || (copycatInventory && ModRoles.PUPPETEER.identifier().equals(copiedRoleId));
+        boolean isStuntDouble = gameWorld.isRole(this.player, ModRoles.STUNT_DOUBLE)
+            || (copycatInventory && ModRoles.STUNT_DOUBLE.identifier().equals(copiedRoleId));
         boolean isConspirator = gameWorld.isRole(this.player, ModRoles.CONSPIRATOR);
         boolean isNightmare = gameWorld.isRole(this.player, ModRoles.NIGHTMARE);
-        boolean isMortician = gameWorld.isRole(this.player, ModRoles.MORTICIAN);
-        boolean isCowboy = gameWorld.isRole(this.player, ModRoles.COWBOY);
+        boolean isMortician = gameWorld.isRole(this.player, ModRoles.MORTICIAN)
+            || (copycatInventory && ModRoles.MORTICIAN.identifier().equals(copiedRoleId));
+        boolean isCowboy = gameWorld.isRole(this.player, ModRoles.COWBOY)
+            || (copycatInventory && ModRoles.COWBOY.identifier().equals(copiedRoleId));
+        boolean isCopycatOtherTarget = copycatInventory
+            && !isPuppeteer && !isStuntDouble && !isMortician && !isCowboy;
         NightmareComponent nightmare = NightmareComponent.KEY.get(this.player);
 
-        if (!isPuppeteer && !isStuntDouble && !isConspirator && !isNightmare && !isMortician && !isCowboy) return;
+        if (!isPuppeteer && !isStuntDouble && !isConspirator && !isNightmare
+            && !isMortician && !isCowboy && !isCopycatOtherTarget) return;
         if (isNightmare && nightmare == null) return;
         if (isMortician) {
             MorticianComponent mortician = MorticianComponent.KEY.get(this.player);
             if (mortician == null || mortician.isDisguised()) return;
         }
-        if (isCowboy) {
+        if (isCowboy && !copycatInventory) {
             CowboyComponent cowboy = CowboyComponent.KEY.get(this.player);
             if (cowboy == null || cowboy.duelUsed()) return;
         }
@@ -177,24 +194,28 @@ public abstract class InventoryScreenMixin extends LimitedHandledScreen<Inventor
             int rowWidth = frameWidth + spacing * (rowSize - 1);
             int btnX = (this.width - rowWidth) / 2 + 7 + column * spacing;
             int btnY = firstY + row * verticalSpacing;
-            int abilityType = isPuppeteer
-                ? AbilityC2SPacket.ABILITY_PUPPETEER_SUMMON
-                : isStuntDouble
-                    ? AbilityC2SPacket.ABILITY_STUNT_DOUBLE_MIMIC
-                    : isConspirator
-                        ? AbilityC2SPacket.ABILITY_CONSPIRATOR_CHANNEL
-                        : isMortician
-                            ? AbilityC2SPacket.ABILITY_MORTICIAN_DISGUISE
-                            : isCowboy
-                                ? AbilityC2SPacket.ABILITY_COWBOY_DUEL
-                                : AbilityC2SPacket.ABILITY_NIGHTMARE_FORCE_SLEEP;
+            int abilityType = copycatInventory
+                ? AbilityC2SPacket.ABILITY_COPYCAT_USE
+                : isPuppeteer
+                    ? AbilityC2SPacket.ABILITY_PUPPETEER_SUMMON
+                    : isStuntDouble
+                        ? AbilityC2SPacket.ABILITY_STUNT_DOUBLE_MIMIC
+                        : isConspirator
+                            ? AbilityC2SPacket.ABILITY_CONSPIRATOR_CHANNEL
+                            : isMortician
+                                ? AbilityC2SPacket.ABILITY_MORTICIAN_DISGUISE
+                                : isCowboy
+                                    ? AbilityC2SPacket.ABILITY_COWBOY_DUEL
+                                    : AbilityC2SPacket.ABILITY_NIGHTMARE_FORCE_SLEEP;
 
             this.addRenderableWidget(new CohortLabels.HeadButton(
                 targetUUID, btnX, btnY,
                 button -> {
-                    int currentCooldown = isNightmare
-                        ? nightmare.forcedSleepTaskCooldown
-                        : ability.cooldown;
+                    int currentCooldown = copycatInventory
+                        ? copycat.cooldownTicks()
+                        : isNightmare
+                            ? nightmare.forcedSleepTaskCooldown
+                            : ability.cooldown;
                     if (currentCooldown > 0) return;
                     ClientPlayNetworking.send(new AbilityC2SPacket(abilityType, targetUUID));
                     this.onClose();
@@ -202,9 +223,11 @@ public abstract class InventoryScreenMixin extends LimitedHandledScreen<Inventor
             ) {
                 @Override
                 public void renderWidget(@NotNull net.minecraft.client.gui.GuiGraphics context, int mouseX, int mouseY, float delta) {
-                    int cooldown = isNightmare
-                        ? nightmare.forcedSleepTaskCooldown
-                        : ability.cooldown;
+                    int cooldown = copycatInventory
+                        ? copycat.cooldownTicks()
+                        : isNightmare
+                            ? nightmare.forcedSleepTaskCooldown
+                            : ability.cooldown;
                     boolean onCooldown = cooldown > 0;
                     super.renderWidget(context, mouseX, mouseY, delta);
                     if (onCooldown) {

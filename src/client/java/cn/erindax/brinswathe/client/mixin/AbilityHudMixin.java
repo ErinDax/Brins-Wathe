@@ -6,7 +6,9 @@ import cn.erindax.brinswathe.NoelleAccess;
 import cn.erindax.brinswathe.ModRoles;
 import cn.erindax.brinswathe.client.AimClient;
 import cn.erindax.brinswathe.client.BrinsWatheClient;
+import cn.erindax.brinswathe.client.RoleLabels;
 import cn.erindax.brinswathe.component.ArmsDealerComponent;
+import cn.erindax.brinswathe.component.CopycatComponent;
 import cn.erindax.brinswathe.component.CowboyComponent;
 import cn.erindax.brinswathe.component.GamblerComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;
@@ -25,6 +27,7 @@ import cn.erindax.brinswathe.component.ZhuimuComponent;
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.config.Tunable;
 import cn.erindax.brinswathe.entity.ArchivistSealedCorpse;
+import cn.erindax.brinswathe.role.Copycat;
 
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.api.WatheRoles;
@@ -287,6 +290,8 @@ public abstract class AbilityHudMixin {
             renderLiangziHud(context, font, player);
         } else if (gameWorld.isRole(player, ModRoles.ARMS_DEALER)) {
             renderArmsDealerHud(context, font, player);
+        } else if (gameWorld.isRole(player, ModRoles.COPYCAT)) {
+            renderCopycatHud(context, font, player);
         } else if (gameWorld.isRole(player, WatheRoles.VIGILANTE)) {
             renderConfiguredRoleAbilityHud(context, font, ability, player, "vigilante", WatheRoles.VIGILANTE.color());
         }
@@ -307,6 +312,10 @@ public abstract class AbilityHudMixin {
         if (gameWorld.isRole(player, ModRoles.STALKER)) {
             StalkerComponent stalker = StalkerComponent.KEY.get(player);
             return stalker == null ? 0 : stalker.cooldownTicks();
+        }
+        if (gameWorld.isRole(player, ModRoles.COPYCAT)) {
+            CopycatComponent copycat = CopycatComponent.KEY.get(player);
+            return copycat == null ? 0 : copycat.cooldownTicks();
         }
         return ability == null ? 0 : ability.cooldown;
     }
@@ -478,6 +487,71 @@ public abstract class AbilityHudMixin {
         );
         int y = context.guiHeight() - font.lineHeight - 2;
         context.drawString(font, line, context.guiWidth() - font.width(line) - 2, y, ModRoles.ARMS_DEALER.color());
+    }
+    private void renderCopycatHud(GuiGraphics context, Font font, LocalPlayer player) {
+        if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
+        CopycatComponent copycat = CopycatComponent.KEY.get(player);
+        if (copycat == null) return;
+        int color = ModRoles.COPYCAT.color();
+        SniperComponent sniper = SniperComponent.KEY.get(player);
+        if (sniper != null && sniper.isAiming()) {
+            renderSniperAimHud(context, font, color);
+            return;
+        }
+        PuppeteerControlComponent puppeteer = PuppeteerControlComponent.KEY.get(player);
+        if (puppeteer != null && puppeteer.isControlling()) {
+            renderPuppeteerControlHud(context, font, color, puppeteer);
+            return;
+        }
+        IllusionistComponent illusionist = IllusionistComponent.KEY.get(player);
+        if (illusionist != null && !illusionist.cloneEntityIds.isEmpty()) {
+            renderIllusionistControlHud(context, font, color, illusionist);
+            return;
+        }
+        MediumComponent medium = MediumComponent.KEY.get(player);
+        if (medium != null && medium.channelTicks > 0) {
+            renderMediumChannelHud(context, font, color, medium);
+            return;
+        }
+        MuzzlerAbilityComponent muzzler = MuzzlerAbilityComponent.KEY.get(player.level());
+        if (muzzler != null && muzzler.ticksOf(player) > 0) {
+            Component line = Component.translatable("tip.brinswathe.muzzler.duration", (muzzler.ticksOf(player) + 19) / 20);
+            int y = context.guiHeight() - font.lineHeight - 2;
+            context.drawString(font, line, context.guiWidth() - font.width(line) - 2, y, color);
+            return;
+        }
+        MorticianComponent mortician = MorticianComponent.KEY.get(player);
+        if (mortician != null && mortician.isDisguised()) {
+            if (mortician.forcedEndTicks() > 0) {
+                Component line = Component.translatable(
+                    "tip.brinswathe.mortician.forced_end",
+                    (mortician.forcedEndTicks() + 19) / 20
+                );
+                int y = context.guiHeight() - font.lineHeight - 2;
+                context.drawString(font, line, context.guiWidth() - font.width(line) - 2, y, color);
+            }
+            return;
+        }
+
+        Component line;
+        if (copycat.cooldownTicks() > 0) {
+            line = Component.translatable("tip.brinswathe.copycat.cooldown", (copycat.cooldownTicks() + 19) / 20);
+        } else {
+            KeyMapping abilityBind = BrinsWatheClient.getAbilityBind();
+            Component keyName = abilityBind == null
+                ? Component.literal("G")
+                : abilityBind.getTranslatedKeyMessage();
+            Role copied = copycat.copiedRole();
+            if (copied == null) {
+                line = Component.translatable("tip.brinswathe.copycat.ready", keyName);
+            } else if (Copycat.usesInventorySelection(copied.identifier(), player)) {
+                line = Component.translatable("tip.brinswathe.copycat.copied_inventory", RoleLabels.of(copied));
+            } else {
+                line = Component.translatable("tip.brinswathe.copycat.copied", RoleLabels.of(copied), keyName);
+            }
+        }
+        int y = context.guiHeight() - font.lineHeight - 2;
+        context.drawString(font, line, context.guiWidth() - font.width(line) - 2, y, color);
     }
     private void renderValentinaHud(GuiGraphics context, Font font, int color, ValentinaComponent component) {
         Component line;

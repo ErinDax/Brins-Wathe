@@ -5,6 +5,7 @@ import cn.erindax.brinswathe.ModRoles;
 import cn.erindax.brinswathe.client.gui.FactionScreen;
 import cn.erindax.brinswathe.client.gui.SpyGuessScreen;
 import cn.erindax.brinswathe.component.ConspiratorComponent;
+import cn.erindax.brinswathe.component.CopycatComponent;
 import cn.erindax.brinswathe.component.CowboyComponent;
 import cn.erindax.brinswathe.component.GamblerComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;
@@ -19,6 +20,7 @@ import cn.erindax.brinswathe.component.ZhuimuComponent;
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.config.Tunable;
 import cn.erindax.brinswathe.network.AbilityC2SPacket;
+import cn.erindax.brinswathe.role.Copycat;
 import dev.doctor4t.wathe.api.WatheRoles;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
@@ -28,7 +30,9 @@ import dev.doctor4t.wathe.game.GameFunctions;
 import java.util.UUID;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import org.BsXinQin.kinswathe.component.AbilityPlayerComponent;
 import org.BsXinQin.kinswathe.component.GameSafeComponent;
@@ -60,6 +64,10 @@ public final class AbilityKeyClient {
         }
         if (GameSafeComponent.KEY.get(player.level()).isGameSafe
             && !ModRoles.ignoresOpeningSafeTime(gameWorld, player)) {
+            return;
+        }
+        if (gameWorld.isRole(player, ModRoles.COPYCAT)) {
+            handleCopycatKeyPress(player);
             return;
         }
         if (NoelleAccess.isRole(gameWorld, player, NoelleAccess.CONDUCTOR_ID)) {
@@ -287,6 +295,121 @@ public final class AbilityKeyClient {
                 );
             }
         }
+    }
+
+    private static void handleCopycatKeyPress(LocalPlayer player) {
+        if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
+        CopycatComponent copycat = CopycatComponent.KEY.get(player);
+        if (copycat == null || copycat.cooldownTicks() > 0) return;
+
+        if (!copycat.hasCopiedSkill()) {
+            UUID targetId = AimClient.findCopycatLearnTarget(player);
+            if (targetId != null) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_LEARN, targetId));
+            } else {
+                player.displayClientMessage(
+                    Component.translatable(
+                        "message.brinswathe.copycat.no_target",
+                        Tunable.COPYCAT_LEARN_RANGE.text()
+                    ),
+                    true
+                );
+            }
+            return;
+        }
+
+        ResourceLocation roleId = copycat.copiedRoleLocation();
+        if (roleId == null) return;
+
+        if (ModRoles.ILLUSIONIST.identifier().equals(roleId)) {
+            IllusionistComponent component = IllusionistComponent.KEY.get(player);
+            UUID next = component != null && !component.cloneEntityIds.isEmpty()
+                ? getNextControlTarget(component)
+                : null;
+            ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, next));
+            return;
+        }
+        if (ModRoles.PUPPETEER.identifier().equals(roleId)) {
+            PuppeteerControlComponent component = PuppeteerControlComponent.KEY.get(player);
+            if (component == null) return;
+            if (component.isControlling()) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, null));
+            } else if (!component.storedPuppets.isEmpty()) {
+                Minecraft.getInstance().setScreen(new LimitedInventoryScreen(player));
+            } else {
+                UUID corpseId = AimClient.findPlayerBodyInCrosshair(player);
+                if (corpseId != null) {
+                    ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, corpseId));
+                }
+            }
+            return;
+        }
+        if (Copycat.usesInventorySelection(roleId, player)) {
+            if (!copycat.isAwaitingFinish()) {
+                Minecraft.getInstance().setScreen(new LimitedInventoryScreen(player));
+            }
+            return;
+        }
+        if (WatheRoles.VIGILANTE.identifier().equals(roleId) || Copycat.DETECTIVE_ID.equals(roleId)) {
+            UUID targetId = AimClient.findPlayerInCrosshair(player);
+            if (targetId != null) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, targetId));
+            }
+            return;
+        }
+        if (NoelleAccess.NOISEMAKER_ID.equals(roleId)) {
+            UUID targetId = AimClient.findAimedAnyPlayer(player);
+            if (targetId != null) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, targetId));
+            }
+            return;
+        }
+        if (ModRoles.STALKER.identifier().equals(roleId)) {
+            UUID targetId = AimClient.findStalkerAimTarget(player);
+            if (targetId != null) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, targetId));
+            }
+            return;
+        }
+        if (ModRoles.GRAPPLER.identifier().equals(roleId)) {
+            UUID targetId = AimClient.findGrapplerTarget(player);
+            if (targetId != null) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, targetId));
+            } else {
+                player.displayClientMessage(
+                    Component.translatable("message.brinswathe.grappler.no_target", Tunable.GRAPPLER_HOOK_RANGE.intValue()),
+                    true
+                );
+            }
+            return;
+        }
+        if (ModRoles.WATCHMAN.identifier().equals(roleId)) {
+            UUID targetId = AimClient.findWatchmanTarget(player);
+            if (targetId != null) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, targetId));
+            }
+            return;
+        }
+        if (ModRoles.ARCHIVIST.identifier().equals(roleId)) {
+            PlayerBodyEntity corpse = AimClient.getInspectableBodyInCrosshair(player);
+            if (corpse != null) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, corpse.getUUID()));
+            }
+            return;
+        }
+        if (ModRoles.PRIEST.identifier().equals(roleId)) {
+            PlayerBodyEntity corpse = AimClient.getPriestBodyInCrosshair(player);
+            if (corpse != null) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, corpse.getUUID()));
+            } else {
+                player.displayClientMessage(
+                    Component.translatable("message.brinswathe.priest.no_target", Tunable.PRIEST_REVIVE_RANGE.text()),
+                    true
+                );
+            }
+            return;
+        }
+        ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, null));
     }
 
     @Nullable

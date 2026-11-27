@@ -237,7 +237,7 @@ public class SniperComponent implements AutoSyncedComponent, ServerTickingCompon
         if (!(this.player instanceof ServerPlayer sniper)) return;
 
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(sniper.level());
-        if (!gameWorld.isRole(sniper, ModRoles.SNIPER)
+        if ((!gameWorld.isRole(sniper, ModRoles.SNIPER) && !gameWorld.isRole(sniper, ModRoles.COPYCAT))
             || !GameFunctions.isPlayerAliveAndSurvival(sniper)) {
             if (this.isAbilityActive() || this.cooldownTicks > 0 || this.glowTicks > 0) this.reset();
             return;

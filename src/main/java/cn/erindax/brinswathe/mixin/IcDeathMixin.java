@@ -5,6 +5,7 @@ import cn.erindax.brinswathe.NoelleAccess;
 import cn.erindax.brinswathe.ShieldPierce;
 import cn.erindax.brinswathe.command.PlayerCommands;
 import cn.erindax.brinswathe.component.LiangziComponent;
+import cn.erindax.brinswathe.role.Copycat;
 import cn.erindax.brinswathe.role.Priest;
 import cn.erindax.brinswathe.role.Subversion;
 import cn.erindax.brinswathe.role.CowboyDuel;
@@ -49,6 +50,7 @@ public abstract class IcDeathMixin {
         if (AfkKickManager.isExecuting(victim)
             || Subversion.isPunishing(victim)
             || Priest.isSacrificing(victim)
+            || Copycat.isSacrificing(victim)
             || PlayerCommands.isKillme(victim)) return true;
         if (victim.level().isClientSide || CowboyDuel.isActive()) {
             return original.call(invoker, victim, killer, deathReason);

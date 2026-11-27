@@ -79,13 +79,19 @@ public final class ValentinaComponent implements AutoSyncedComponent, ServerTick
         return true;
     }
 
+    public void activateCopiedInstinct(int ticks) {
+        this.instinctTicks = Math.max(1, ticks);
+        this.sync();
+    }
+
     @Override
     public void serverTick() {
         if (CowboyDuel.isActive()) return;
         if (!(this.player instanceof ServerPlayer serverPlayer)) return;
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(serverPlayer.level());
         if (gameWorld.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE
-            || !gameWorld.isRole(serverPlayer, ModRoles.VALENTINA)
+            || (!gameWorld.isRole(serverPlayer, ModRoles.VALENTINA)
+                && !gameWorld.isRole(serverPlayer, ModRoles.COPYCAT))
             || !GameFunctions.isPlayerAliveAndSurvival(serverPlayer)) {
             this.reset();
             return;

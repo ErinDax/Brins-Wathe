@@ -7,6 +7,7 @@ import cn.erindax.brinswathe.component.BerserkerComponent;
 import cn.erindax.brinswathe.component.BombComponent;
 import cn.erindax.brinswathe.component.BoneharvesterComponent;
 import cn.erindax.brinswathe.component.CompensatorComponent;
+import cn.erindax.brinswathe.component.CopycatComponent;
 import cn.erindax.brinswathe.component.CowboyComponent;
 import cn.erindax.brinswathe.component.ConspiratorComponent;
 import cn.erindax.brinswathe.component.FuneralComponent;
@@ -442,6 +443,18 @@ public class ModRoles {
         )
     );
 
+    public static Role COPYCAT = registerRole(
+        new Role(
+            ResourceLocation.fromNamespaceAndPath("brin", "copycat"),
+            0xBA55D3,
+            true,
+            false,
+            MoodType.REAL,
+            WatheRoles.CIVILIAN.getMaxSprintTime(),
+            false
+        )
+    );
+
     public static HashMap<String, Role> getRoles() {
         return ROLES;
     }
@@ -479,6 +492,7 @@ public class ModRoles {
         Harpymodloader.setRoleMaximum(PRIEST, 1);
         Harpymodloader.setRoleMaximum(LIANGZI, 1);
         Harpymodloader.setRoleMaximum(ARMS_DEALER, 1);
+        Harpymodloader.setRoleMaximum(COPYCAT, 1);
 
         ModdedRoleAssigned.EVENT.register((player, role) -> {
             if (NoelleAccess.EXECUTIONER_ID.equals(role.identifier())) {
@@ -545,6 +559,10 @@ public class ModRoles {
             }
             if (role.equals(ARMS_DEALER)) {
                 ArmsDealerComponent component = ArmsDealerComponent.KEY.get(player);
+                if (component != null) component.reset();
+            }
+            if (role.equals(COPYCAT)) {
+                CopycatComponent component = CopycatComponent.KEY.get(player);
                 if (component != null) component.reset();
             }
             if (role.equals(WATCHMAN) && player instanceof ServerPlayer serverPlayer) {
@@ -615,6 +633,8 @@ public class ModRoles {
             if (liangziComp != null) liangziComp.reset();
             ArmsDealerComponent armsDealerComp = ArmsDealerComponent.KEY.get(player);
             if (armsDealerComp != null) armsDealerComp.reset();
+            CopycatComponent copycatComp = CopycatComponent.KEY.get(player);
+            if (copycatComp != null) copycatComp.reset();
         });
     }
 

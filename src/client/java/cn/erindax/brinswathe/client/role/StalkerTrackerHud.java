@@ -50,7 +50,8 @@ public final class StalkerTrackerHud {
         if (player == null || minecraft.level == null || minecraft.options.hideGui) return;
         if (viewProjection == null || cameraPosition == null) return;
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(player.level());
-        if (!gameWorld.isRole(player, ModRoles.STALKER)) return;
+        if (!gameWorld.isRole(player, ModRoles.STALKER)
+            && !gameWorld.isRole(player, ModRoles.COPYCAT)) return;
         if (gameWorld.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE) return;
         if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
 

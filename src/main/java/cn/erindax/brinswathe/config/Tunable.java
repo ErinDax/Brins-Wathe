@@ -87,6 +87,9 @@ public enum Tunable {
     CONSPIRATOR_SKILL_COST("roles.conspirator.skill_cost", Kind.COUNT, 150),
     CONSPIRATOR_SKILL_COOLDOWN_SECONDS("roles.conspirator.skill_cooldown_seconds", Kind.COUNT, 200),
 
+    COPYCAT_LEARN_RANGE("roles.copycat.learn_range", 8.0D, 1.0D, 32.0D),
+    COPYCAT_COOLDOWN_STEP_SECONDS("roles.copycat.cooldown_step_seconds", Kind.COUNT, 120),
+
     EXECUTIONER_CONVERSION_BALANCE("roles.executioner.conversion_balance", 200),
     EXECUTIONER_REVIVE_INVISIBILITY_SECONDS("roles.executioner.revive_invisibility_seconds", 30),
 

@@ -56,6 +56,18 @@ public class StalkerComponent implements AutoSyncedComponent, ServerTickingCompo
         return new Vec3(this.targetX, this.targetY, this.targetZ);
     }
 
+    public static boolean tryTrackCopied(ServerPlayer stalker, ServerPlayer target) {
+        GameWorldComponent gameWorld = GameWorldComponent.KEY.get(stalker.level());
+        if (gameWorld.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE) return false;
+        if (!GameFunctions.isPlayerAliveAndSurvival(stalker)) return false;
+        if (target == stalker || !GameFunctions.isPlayerAliveAndSurvival(target)) return false;
+        if (!isAimedAt(stalker, target)) return false;
+        StalkerComponent component = KEY.get(stalker);
+        if (component == null || target.getUUID().equals(component.targetId)) return false;
+        component.track(target);
+        return true;
+    }
+
     public static void tryTrack(ServerPlayer stalker, ServerPlayer target) {
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(stalker.level());
         if (!gameWorld.isRole(stalker, ModRoles.STALKER)) return;
@@ -124,7 +136,7 @@ public class StalkerComponent implements AutoSyncedComponent, ServerTickingCompo
         if (CowboyDuel.isActive()) return;
         if (!(this.player instanceof ServerPlayer stalker)) return;
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(stalker.level());
-        if (!gameWorld.isRole(stalker, ModRoles.STALKER)
+        if ((!gameWorld.isRole(stalker, ModRoles.STALKER) && !gameWorld.isRole(stalker, ModRoles.COPYCAT))
             || !GameFunctions.isPlayerAliveAndSurvival(stalker)
             || gameWorld.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE) {
             this.reset();

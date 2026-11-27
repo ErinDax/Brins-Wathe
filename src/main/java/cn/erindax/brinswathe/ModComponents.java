@@ -10,6 +10,7 @@ import cn.erindax.brinswathe.component.ModCustomWinnerComponent;
 import cn.erindax.brinswathe.component.RoundRecapComponent;
 import cn.erindax.brinswathe.component.CoWinnerComponent;
 import cn.erindax.brinswathe.component.CompensatorComponent;
+import cn.erindax.brinswathe.component.CopycatComponent;
 import cn.erindax.brinswathe.component.CowboyComponent;
 import cn.erindax.brinswathe.component.ConspiratorComponent;
 import cn.erindax.brinswathe.component.DisarmComponent;
@@ -140,6 +141,9 @@ public class ModComponents implements EntityComponentInitializer, WorldComponent
         registry.beginRegistration(Player.class, ArmsDealerComponent.KEY)
             .respawnStrategy(RespawnCopyStrategy.NEVER_COPY)
             .end(ArmsDealerComponent::new);
+        registry.beginRegistration(Player.class, CopycatComponent.KEY)
+            .respawnStrategy(RespawnCopyStrategy.NEVER_COPY)
+            .end(CopycatComponent::new);
     }
 
     @Override

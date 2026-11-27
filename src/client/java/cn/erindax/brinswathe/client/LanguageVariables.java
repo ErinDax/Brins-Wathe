@@ -73,6 +73,10 @@ public final class LanguageVariables {
             .replace(
                 "{liangzi_stamina_extra_percent}",
                 Long.toString(Math.round((Tunable.LIANGZI_STAMINA_DRAIN_MULTIPLIER.doubleValue() - 1.0D) * 100.0D))
+            )
+            .replace(
+                "{copycat_second_cooldown_seconds}",
+                Integer.toString(Tunable.COPYCAT_COOLDOWN_STEP_SECONDS.intValue() * 2)
             ));
     }
 

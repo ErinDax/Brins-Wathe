@@ -19,7 +19,8 @@ public final class StuntDoubleDeathTransfer {
             if (!GameFunctions.isPlayerAliveAndSurvival(stuntDouble)) continue;
 
             GameWorldComponent gameWorld = GameWorldComponent.KEY.get(stuntDouble.level());
-            if (!gameWorld.isRole(stuntDouble, ModRoles.STUNT_DOUBLE)) continue;
+            if (!gameWorld.isRole(stuntDouble, ModRoles.STUNT_DOUBLE)
+                && !gameWorld.isRole(stuntDouble, ModRoles.COPYCAT)) continue;
 
             StuntDoubleComponent component = StuntDoubleComponent.KEY.get(stuntDouble);
             if (component == null

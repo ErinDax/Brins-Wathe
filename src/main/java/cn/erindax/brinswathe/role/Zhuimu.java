@@ -102,7 +102,7 @@ public final class Zhuimu {
         GameWorldComponent game = GameWorldComponent.KEY.get(player.level());
         if (CowboyDuel.isActive() || component == null || component.hasBoat()
             || game.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE
-            || !game.isRole(player, ModRoles.ZHUIMU)
+            || (!game.isRole(player, ModRoles.ZHUIMU) && !game.isRole(player, ModRoles.COPYCAT))
             || !GameFunctions.isPlayerAliveAndSurvival(player)) return false;
         ServerLevel level = player.serverLevel();
         ZhuimuBoat boat = ModEntities.ZHUIMU_BOAT.create(level);
@@ -154,7 +154,7 @@ public final class Zhuimu {
             && component != null
             && component.tracks(boat)
             && game.getGameStatus() == GameWorldComponent.GameStatus.ACTIVE
-            && game.isRole(owner, ModRoles.ZHUIMU)
+            && (game.isRole(owner, ModRoles.ZHUIMU) || game.isRole(owner, ModRoles.COPYCAT))
             && GameFunctions.isPlayerAliveAndSurvival(owner);
     }
 

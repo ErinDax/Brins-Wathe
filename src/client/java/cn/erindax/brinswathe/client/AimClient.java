@@ -1,5 +1,6 @@
 package cn.erindax.brinswathe.client;
 
+import cn.erindax.brinswathe.role.Copycat;
 import cn.erindax.brinswathe.role.Grappler;
 import cn.erindax.brinswathe.role.WatchmanRescue;
 import cn.erindax.brinswathe.component.IllusionistComponent;
@@ -200,6 +201,25 @@ public final class AimClient {
         );
         if (hitResult instanceof EntityHitResult entityHit
             && entityHit.getEntity() instanceof Player targetPlayer) {
+            return targetPlayer.getUUID();
+        }
+        return null;
+    }
+
+    @Nullable
+    static UUID findCopycatLearnTarget(Player localPlayer) {
+        double range = Tunable.COPYCAT_LEARN_RANGE.doubleValue();
+        HitResult hitResult = ProjectileUtil.getHitResultOnViewVector(
+            localPlayer,
+            entity -> entity instanceof Player target
+                && target != localPlayer
+                && GameFunctions.isPlayerAliveAndSurvival(target)
+                && !MorticianComponent.isDisguisedPlayer(target),
+            range
+        );
+        if (hitResult instanceof EntityHitResult entityHit
+            && entityHit.getEntity() instanceof Player targetPlayer
+            && Copycat.canSeeTarget(localPlayer, targetPlayer, range)) {
             return targetPlayer.getUUID();
         }
         return null;
