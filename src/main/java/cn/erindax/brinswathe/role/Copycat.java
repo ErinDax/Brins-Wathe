@@ -288,6 +288,30 @@ public final class Copycat {
             return;
         }
 
+        if (ModRoles.STALKER.identifier().equals(roleId)) {
+            StalkerComponent stalker = StalkerComponent.KEY.get(player);
+            if (stalker == null) return;
+            if (!stalker.copiedMineGranted()) {
+                BuySlots.beginPurchase(player);
+                try {
+                    if (!ShopEntry.insertStackInFreeSlot(player, ModItems.CAMERA_MINE.getDefaultInstance())) return;
+                } finally {
+                    BuySlots.endPurchase();
+                }
+                stalker.markCopiedMineGranted();
+                player.playNotifySound(SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 1.0F, 1.1F);
+                return;
+            }
+            if (stalker.hasActiveCamera()) {
+                if (StalkerComponent.toggleMonitoring(player)) {
+                    comp.markAwaitingFinish();
+                }
+            } else {
+                StalkerComponent.toggleMonitoring(player);
+            }
+            return;
+        }
+
         if (comp.isAwaitingFinish()) return;
 
         if (ModRoles.MORTICIAN.identifier().equals(roleId)) {
@@ -400,13 +424,6 @@ public final class Copycat {
             if (!rescued && !hasBomb && !leftoverStun) return false;
             player.playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0F, 1.25F);
             return true;
-        }
-
-        if (ModRoles.STALKER.identifier().equals(roleId)) {
-            if (targetId == null) return false;
-            ServerPlayer target = player.server.getPlayerList().getPlayer(targetId);
-            if (target == null || target.level() != player.level()) return false;
-            return StalkerComponent.tryTrackCopied(player, target);
         }
 
         if (ModRoles.INSPECTOR.identifier().equals(roleId)) {

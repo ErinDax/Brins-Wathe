@@ -46,7 +46,7 @@ public final class RoleTraits {
         brin("zhangshi").shop(ShopAccess::zhangshiShop);
         brin("mortician").shop(ShopAccess::standardShop);
         brin("avenger").skilledCivilian().shop(ShopAccess::emptyShop);
-        brin("stalker").skilledCivilian().shop(ShopAccess::emptyShop);
+        brin("stalker").economy().skilledCivilian().shop(ShopAccess::stalkerShop);
         brin("cowboy").economy().skilledCivilian().shop(ShopAccess::emptyShop);
         brin("valentina").skilledCivilian().shop(ShopAccess::emptyShop);
         brin("subverter").shop(ShopAccess::emptyShop);

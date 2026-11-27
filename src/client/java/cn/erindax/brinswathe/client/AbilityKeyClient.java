@@ -179,13 +179,10 @@ public final class AbilityKeyClient {
             return;
         }
         if (gameWorld.isRole(player, ModRoles.STALKER)) {
-            StalkerComponent stalker = StalkerComponent.KEY.get(player);
-            if (stalker == null || stalker.cooldownTicks() > 0) return;
-            UUID targetId = AimClient.findStalkerAimTarget(player);
-            if (targetId != null) {
-                ClientPlayNetworking.send(new AbilityC2SPacket(
-                    AbilityC2SPacket.ABILITY_STALKER_TRACK, targetId));
-            }
+            ClientPlayNetworking.send(new AbilityC2SPacket(
+                AbilityC2SPacket.ABILITY_STALKER_TRACK,
+                null
+            ));
             return;
         }
         if (gameWorld.isRole(player, ModRoles.VALENTINA)) {
@@ -376,10 +373,7 @@ public final class AbilityKeyClient {
             return;
         }
         if (ModRoles.STALKER.identifier().equals(roleId)) {
-            UUID targetId = AimClient.findStalkerAimTarget(player);
-            if (targetId != null) {
-                ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, targetId));
-            }
+            ClientPlayNetworking.send(new AbilityC2SPacket(AbilityC2SPacket.ABILITY_COPYCAT_USE, null));
             return;
         }
         if (ModRoles.GRAPPLER.identifier().equals(roleId)) {

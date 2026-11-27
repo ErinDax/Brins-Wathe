@@ -751,7 +751,6 @@ public class BrinsWathe implements ModInitializer {
 				if (org.BsXinQin.kinswathe.component.GameSafeComponent.KEY
 					.get(player.level()).isGameSafe
 					&& payload.abilityType() != AbilityC2SPacket.ABILITY_SNIPER_CANCEL
-					&& payload.abilityType() != AbilityC2SPacket.ABILITY_STALKER_TRACK
 					&& payload.abilityType() != AbilityC2SPacket.ABILITY_SUBVERT_KILLER
 					&& payload.abilityType() != AbilityC2SPacket.ABILITY_SUBVERT_CIVILIAN
 					&& payload.abilityType() != AbilityC2SPacket.ABILITY_MUZZLER_SILENCE) return;

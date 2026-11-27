@@ -24,7 +24,7 @@ public abstract class BombVisibilityMixin {
                                         ItemDisplayContext displayContext, HumanoidArm arm,
                                         PoseStack poseStack, MultiBufferSource multiBufferSource,
                                         int packedLight, CallbackInfo ci) {
-        if (!stack.is(ModItems.BOMB) && !stack.is(ModItems.MINE)) return;
+        if (!stack.is(ModItems.BOMB) && !stack.is(ModItems.MINE) && !stack.is(ModItems.CAMERA_MINE)) return;
         if (holder == Minecraft.getInstance().player) return;
         ci.cancel();
     }

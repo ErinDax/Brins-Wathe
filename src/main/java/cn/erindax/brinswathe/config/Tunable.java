@@ -229,6 +229,8 @@ public enum Tunable {
 
     STALKER_SKILL_COOLDOWN_SECONDS("roles.stalker.skill_cooldown_seconds", Kind.COUNT, 90),
     STALKER_AIM_RANGE("roles.stalker.aim_range", 8, 1, 128),
+    STALKER_MINE_PRICE("roles.stalker.mine_price", Kind.COUNT, 200),
+    STALKER_MONITOR_DURATION_SECONDS("roles.stalker.monitor_duration_seconds", Kind.COUNT, 30),
 
     STUNT_DOUBLE_SKILL_COOLDOWN_SECONDS("roles.stunt_double.skill_cooldown_seconds", Kind.COUNT, 30),
     STUNT_DOUBLE_SKILL_DURATION_SECONDS("roles.stunt_double.skill_duration_seconds", Kind.COUNT, 30),

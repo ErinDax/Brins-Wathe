@@ -213,6 +213,13 @@ public final class ShopAccess {
             )
         ).toList();
     }
+    static List<ShopEntry> stalkerShop(GameWorldComponent game, Player player, String roleId) {
+        return List.of(new ShopEntry(
+            ModItems.CAMERA_MINE.getDefaultInstance(),
+            Tunable.STALKER_MINE_PRICE.intValue(),
+            ShopEntry.Type.TOOL
+        ));
+    }
     public static boolean ignoresOwnedCheck(ShopEntry entry) {
         return entry instanceof NecromancerRefreshShopEntry
             || entry instanceof NoisemakerFirecrackerShopEntry

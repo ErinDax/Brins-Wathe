@@ -13,9 +13,6 @@ public final class Stalker {
     public static void handleTrack(ServerPlayer player, GameWorldComponent gameWorld,
                                    AbilityC2SPacket payload) {
         if (!gameWorld.isRole(player, ModRoles.STALKER)) return;
-        if (payload.targetId() == null) return;
-        ServerPlayer target = player.server.getPlayerList().getPlayer(payload.targetId());
-        if (target == null || target.level() != player.level()) return;
-        StalkerComponent.tryTrack(player, target);
+        StalkerComponent.toggleMonitoring(player);
     }
 }

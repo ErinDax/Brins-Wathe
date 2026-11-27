@@ -2,6 +2,7 @@ package cn.erindax.brinswathe;
 
 import cn.erindax.brinswathe.item.BombItem;
 import cn.erindax.brinswathe.item.BoneKnifeItem;
+import cn.erindax.brinswathe.item.CameraMineItem;
 import cn.erindax.brinswathe.item.MineItem;
 import cn.erindax.brinswathe.item.XueziItem;
 import cn.erindax.brinswathe.item.ZhuimuBoatItem;
@@ -33,6 +34,12 @@ public final class ModItems {
         BuiltInRegistries.ITEM,
         ResourceLocation.fromNamespaceAndPath(BrinsWathe.MOD_ID, "mine"),
         new MineItem(new Item.Properties().stacksTo(1))
+    );
+
+    public static final Item CAMERA_MINE = Registry.register(
+        BuiltInRegistries.ITEM,
+        ResourceLocation.fromNamespaceAndPath(BrinsWathe.MOD_ID, "camera_mine"),
+        new CameraMineItem(new Item.Properties().stacksTo(1))
     );
 
     public static final Item EXTRA_TRAP = Registry.register(

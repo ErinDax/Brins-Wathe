@@ -163,6 +163,10 @@ public class CopycatComponent implements AutoSyncedComponent, ServerTickingCompo
             MediumComponent comp = MediumComponent.KEY.get(serverPlayer);
             return comp != null && comp.channelTicks > 0;
         }
+        if (ModRoles.STALKER.identifier().equals(id)) {
+            StalkerComponent comp = StalkerComponent.KEY.get(serverPlayer);
+            return comp != null && comp.hasActiveCamera();
+        }
         if ("starexpress".equals(id.getNamespace()) && "muzzler".equals(id.getPath())) {
             MuzzlerAbilityComponent comp = MuzzlerAbilityComponent.KEY.get(serverPlayer.level());
             return comp != null && comp.ticksOf(serverPlayer) > 0;

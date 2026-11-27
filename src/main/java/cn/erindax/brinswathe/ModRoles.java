@@ -723,6 +723,6 @@ public class ModRoles {
         return null;
     }
     public static boolean ignoresOpeningSafeTime(GameWorldComponent game, Player player) {
-        return game != null && player != null && (game.isRole(player, STALKER) || game.isRole(player, SUBVERTER));
+        return game != null && player != null && game.isRole(player, SUBVERTER);
     }
 }

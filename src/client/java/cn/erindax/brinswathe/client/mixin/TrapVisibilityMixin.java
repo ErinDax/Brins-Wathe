@@ -1,9 +1,13 @@
 package cn.erindax.brinswathe.client.mixin;
 
 import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.entity.BomberMine;
+import cn.erindax.brinswathe.entity.StalkerCameraMine;
 import cn.erindax.brinswathe.entity.TrapperFangs;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
 import net.fabricmc.api.EnvType;
@@ -16,9 +20,11 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.SkullBlockRenderer;
 import net.minecraft.client.renderer.entity.EvokerFangsRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.EvokerFangs;
+import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -31,6 +37,10 @@ public abstract class TrapVisibilityMixin {
     @Unique
     private static final RenderType BRIN_CREEPER_HEAD = RenderType.entityCutoutNoCullZOffset(
         ResourceLocation.withDefaultNamespace("textures/entity/creeper/creeper.png")
+    );
+    @Unique
+    private static final RenderType BRIN_CAMERA_MINE = RenderType.entityCutoutNoCull(
+        ResourceLocation.fromNamespaceAndPath("brinswathe", "textures/item/camera_mine.png")
     );
     @Unique
     private static final double BRIN_MINE_SINK = 0.25D;
@@ -54,9 +64,20 @@ public abstract class TrapVisibilityMixin {
             return;
         }
         GameWorldComponent gameWorld = GameWorldComponent.KEY.get(localPlayer.level());
+        boolean fullSpectator = GameFunctions.isPlayerSpectatingOrCreative(localPlayer)
+            && !GhostAttendantComponent.isWraith(localPlayer);
+        if (((StalkerCameraMine) entity).brin$isStalkerMine()) {
+            if (entity.getOwner() == localPlayer
+                || gameWorld.isRole(localPlayer, ModRoles.STALKER)
+                || fullSpectator) {
+                brinRenderCameraMine(entity, poseStack, multiBufferSource, i);
+            }
+            ci.cancel();
+            return;
+        }
         if (!gameWorld.canUseKillerFeatures(localPlayer)
             && !gameWorld.isRole(localPlayer, ModRoles.WATCHMAN)
-            && !GameFunctions.isPlayerSpectatingOrCreative(localPlayer)) {
+            && !fullSpectator) {
             ci.cancel();
             return;
         }
@@ -64,6 +85,30 @@ public abstract class TrapVisibilityMixin {
             brinRenderMine(entity, poseStack, multiBufferSource, i);
             ci.cancel();
         }
+    }
+    @Unique
+    private static void brinRenderCameraMine(
+        EvokerFangs entity,
+        PoseStack poseStack,
+        MultiBufferSource buffers,
+        int light
+    ) {
+        poseStack.pushPose();
+        poseStack.translate(0.0D, 0.03D, 0.0D);
+        poseStack.mulPose(Axis.YP.rotationDegrees(-entity.getYRot()));
+        poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
+        float r = 0.28F;
+        Matrix4f mat = poseStack.last().pose();
+        VertexConsumer vc = buffers.getBuffer(BRIN_CAMERA_MINE);
+        vc.addVertex(mat, -r, -r, 0.0F).setColor(255, 255, 255, 255).setUv(0.0F, 0.0F)
+            .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(0.0F, 0.0F, 1.0F);
+        vc.addVertex(mat, -r, r, 0.0F).setColor(255, 255, 255, 255).setUv(0.0F, 1.0F)
+            .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(0.0F, 0.0F, 1.0F);
+        vc.addVertex(mat, r, r, 0.0F).setColor(255, 255, 255, 255).setUv(1.0F, 1.0F)
+            .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(0.0F, 0.0F, 1.0F);
+        vc.addVertex(mat, r, -r, 0.0F).setColor(255, 255, 255, 255).setUv(1.0F, 0.0F)
+            .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(0.0F, 0.0F, 1.0F);
+        poseStack.popPose();
     }
     @Unique
     private static void brinRenderMine(EvokerFangs entity, PoseStack poseStack,

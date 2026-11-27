@@ -202,18 +202,7 @@ public abstract class AbilityHudMixin {
                 renderConfiguredRoleAbilityHud(context, font, ability, player, "medium", ModRoles.MEDIUM.color());
             }
         } else if (gameWorld.isRole(player, ModRoles.STALKER)) {
-            StalkerComponent component = StalkerComponent.KEY.get(player);
-            if (component != null) {
-                renderConfiguredRoleAbilityHud(
-                    context,
-                    font,
-                    component.cooldownTicks(),
-                    player,
-                    "stalker",
-                    ModRoles.STALKER.color(),
-                    true
-                );
-            }
+            renderStalkerHud(context, font, player, ModRoles.STALKER.color());
         } else if (gameWorld.isRole(player, ModRoles.MORTICIAN)) {
             MorticianComponent mortician = MorticianComponent.KEY.get(player);
             if (mortician != null && mortician.isDisguised()) {
@@ -519,6 +508,11 @@ public abstract class AbilityHudMixin {
             renderMediumChannelHud(context, font, color, medium);
             return;
         }
+        StalkerComponent stalker = StalkerComponent.KEY.get(player);
+        if (stalker != null && stalker.hasActiveCamera()) {
+            renderStalkerHud(context, font, player, color);
+            return;
+        }
         MuzzlerAbilityComponent muzzler = MuzzlerAbilityComponent.KEY.get(player.level());
         if (muzzler != null && muzzler.ticksOf(player) > 0) {
             Component line = Component.translatable("tip.brinswathe.muzzler.duration", (muzzler.ticksOf(player) + 19) / 20);
@@ -601,6 +595,33 @@ public abstract class AbilityHudMixin {
         int topY = bottomY - font.lineHeight - 2;
         context.drawString(font, possessLine, context.guiWidth() - font.width(possessLine) - 2, topY, color);
         context.drawString(font, xrayLine, context.guiWidth() - font.width(xrayLine) - 2, bottomY, color);
+    }
+    private void renderStalkerHud(GuiGraphics context, Font font, LocalPlayer player, int color) {
+        if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
+        StalkerComponent comp = StalkerComponent.KEY.get(player);
+        if (comp == null) return;
+        KeyMapping abilityBind = BrinsWatheClient.getAbilityBind();
+        Component keyName = abilityBind == null
+            ? Component.literal("G")
+            : abilityBind.getTranslatedKeyMessage();
+        Component line;
+        if (comp.isWatching()) {
+            line = Component.translatable(
+                "tip.brinswathe.stalker.watching",
+                (comp.monitorRemainingTicks() + 19) / 20,
+                keyName
+            );
+        } else if (comp.hasActiveCamera()) {
+            line = Component.translatable(
+                "tip.brinswathe.stalker.ready",
+                keyName,
+                (comp.monitorRemainingTicks() + 19) / 20
+            );
+        } else {
+            line = Component.translatable("tip.brinswathe.stalker.no_camera");
+        }
+        int y = context.guiHeight() - font.lineHeight - 2;
+        context.drawString(font, line, context.guiWidth() - font.width(line) - 2, y, color);
     }
     private void renderValentinaHud(GuiGraphics context, Font font, int color, ValentinaComponent component) {
         Component line;
