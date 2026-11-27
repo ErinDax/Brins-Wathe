@@ -1,9 +1,11 @@
 package cn.erindax.brinswathe.client.mixin;
 
 import cn.erindax.brinswathe.client.BrinsWatheClient;
+import cn.erindax.brinswathe.client.CohortLabels;
 import cn.erindax.brinswathe.client.gui.ModStoreItemWidget;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedHandledScreen;
 import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedInventoryScreen;
 import java.util.List;
 import net.fabricmc.api.EnvType;
@@ -19,9 +21,12 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.InventoryMenu;
 import org.agmas.harpymodloader.Harpymodloader;
 import org.agmas.harpymodloader.component.WorldModifierComponent;
 import org.agmas.harpymodloader.modifiers.Modifier;
+import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -31,14 +36,32 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Environment(EnvType.CLIENT)
-@Mixin(LimitedInventoryScreen.class)
-public abstract class InventoryIdentityMixin {
+@Mixin(value = LimitedInventoryScreen.class, priority = 2100)
+public abstract class InventoryIdentityMixin extends LimitedHandledScreen<InventoryMenu> {
     @Shadow
     @Final
     public LocalPlayer player;
 
+    public InventoryIdentityMixin(
+        @NotNull InventoryMenu handler,
+        @NotNull Inventory inventory,
+        @NotNull Component title
+    ) {
+        super(handler, inventory, title);
+    }
+
+    @Inject(method = "init()V", at = @At("TAIL"))
+    private void brinSetupGuesserHeads(CallbackInfo ci) {
+        CohortLabels.setupGuesserHeads(
+            (LimitedInventoryScreen) (Object) this,
+            this::addRenderableWidget,
+            this::removeWidget
+        );
+    }
+
     @Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V", at = @At("TAIL"))
     private void brinRenderIdentity(GuiGraphics graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+        CohortLabels.renderAll((LimitedInventoryScreen) (Object) this, graphics);
         if (this.player == null || BrinsWatheClient.isCowboyDuelHidingIdentities()) return;
         GameWorldComponent game = GameWorldComponent.KEY.get(this.player.level());
         if (game == null || !game.isRunning()) return;

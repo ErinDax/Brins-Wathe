@@ -1,8 +1,8 @@
 package cn.erindax.brinswathe.client.mixin;
 
-import cn.erindax.brinswathe.ModModifiers;
 import cn.erindax.brinswathe.NoelleAccess;
 import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.client.CohortLabels;
 import cn.erindax.brinswathe.client.gui.RoleSelectWidget;
 import cn.erindax.brinswathe.component.CowboyComponent;
 import cn.erindax.brinswathe.component.MorticianComponent;
@@ -58,34 +58,6 @@ public abstract class InventoryScreenMixin extends LimitedHandledScreen<Inventor
 
     public InventoryScreenMixin(@NotNull InventoryMenu handler, @NotNull net.minecraft.world.entity.player.Inventory inventory, @NotNull Component title) {
         super(handler, inventory, title);
-    }
-
-    @Inject(method = "init()V", at = @At("TAIL"))
-    private void brinFilterGuesserMimics(CallbackInfo ci) {
-        Minecraft client = Minecraft.getInstance();
-        if (this.player == null || client.level == null) return;
-        if (!ModModifiers.hasModifier(this.player, ModModifiers.GUESSER)) return;
-        GameWorldComponent game = GameWorldComponent.KEY.get(this.player.level());
-        if (game.isInnocent(this.player)) return;
-        java.util.List<net.minecraft.client.gui.components.events.GuiEventListener> remove = new java.util.ArrayList<>();
-        for (net.minecraft.client.gui.components.events.GuiEventListener child : this.children()) {
-            if (!child.getClass().getName().endsWith("GuesserPlayerWidget")) continue;
-            try {
-                java.lang.reflect.Field field = child.getClass().getField("targetUUID");
-                Object value = field.get(child);
-                if (!(value instanceof UUID targetId)) continue;
-                Player target = client.level.getPlayerByUUID(targetId);
-                if (target == null) continue;
-                if (NoelleAccess.isRole(game, target, NoelleAccess.MIMIC_ID)
-                    && !ModModifiers.hasModifier(target, ModModifiers.MICEYES)) {
-                    remove.add(child);
-                }
-            } catch (ReflectiveOperationException ignored) {
-            }
-        }
-        for (net.minecraft.client.gui.components.events.GuiEventListener child : remove) {
-            this.removeWidget(child);
-        }
     }
 
     @Inject(method = "init()V", at = @At("HEAD"))
@@ -166,11 +138,13 @@ public abstract class InventoryScreenMixin extends LimitedHandledScreen<Inventor
 
         if (targets.isEmpty()) return;
 
+        boolean localKiller = CohortLabels.isLocalKiller(gameWorld, this.player);
         int margin = 8;
         int frameWidth = 30;
         int preferredSpacing = 36;
         int minimumSpacing = 30;
-        int verticalSpacing = 30;
+        int verticalSpacing = localKiller ? 38 : 30;
+        int bottomPadding = localKiller ? 32 : 23;
         int availableWidth = Math.max(frameWidth, this.width - margin * 2);
         int columns = Math.min(
             targets.size(),
@@ -180,7 +154,7 @@ public abstract class InventoryScreenMixin extends LimitedHandledScreen<Inventor
         int preferredY = (this.height - 32) / 2 + 80;
         int firstY = Math.max(
             7,
-            Math.min(preferredY, this.height - 23 - (rows - 1) * verticalSpacing)
+            Math.min(preferredY, this.height - bottomPadding - (rows - 1) * verticalSpacing)
         );
 
         for (int i = 0; i < targets.size(); i++) {
@@ -215,9 +189,8 @@ public abstract class InventoryScreenMixin extends LimitedHandledScreen<Inventor
                                 ? AbilityC2SPacket.ABILITY_COWBOY_DUEL
                                 : AbilityC2SPacket.ABILITY_NIGHTMARE_FORCE_SLEEP;
 
-            this.addRenderableWidget(new net.minecraft.client.gui.components.Button(
-                btnX, btnY, 16, 16,
-                Component.empty(),
+            this.addRenderableWidget(new CohortLabels.HeadButton(
+                targetUUID, btnX, btnY,
                 button -> {
                     int currentCooldown = isNightmare
                         ? nightmare.forcedSleepTaskCooldown
@@ -225,8 +198,7 @@ public abstract class InventoryScreenMixin extends LimitedHandledScreen<Inventor
                     if (currentCooldown > 0) return;
                     ClientPlayNetworking.send(new AbilityC2SPacket(abilityType, targetUUID));
                     this.onClose();
-                },
-                s -> s.get()
+                }
             ) {
                 @Override
                 public void renderWidget(@NotNull net.minecraft.client.gui.GuiGraphics context, int mouseX, int mouseY, float delta) {

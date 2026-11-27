@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe.client.mixin;
 
 import cn.erindax.brinswathe.role.MorphlingAccess;
+import cn.erindax.brinswathe.client.CohortLabels;
 import cn.erindax.brinswathe.client.role.MorphlingClient;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedHandledScreen;
@@ -69,12 +70,15 @@ public abstract class MorphlingScreenMixin extends LimitedHandledScreen<Inventor
             if (skin == null) skin = DefaultPlayerSkin.get(targetId);
             String name = MorphlingClient.name(targetId);
             PlayerSkin face = skin;
-            this.addRenderableWidget(new net.minecraft.client.gui.components.Button(
-                x + i * spacing, y, 16, 16,
-                Component.empty(),
-                button -> MorphlingClient.sendMorph(targetId),
-                supplier -> supplier.get()
+            this.addRenderableWidget(new CohortLabels.HeadButton(
+                targetId, x + i * spacing, y,
+                button -> MorphlingClient.sendMorph(targetId)
             ) {
+                @Override
+                public boolean headVisible() {
+                    return MorphlingAccess.morphTicks(MorphlingScreenMixin.this.player) <= 0;
+                }
+
                 @Override
                 public void renderWidget(
                     @NotNull net.minecraft.client.gui.GuiGraphics context,

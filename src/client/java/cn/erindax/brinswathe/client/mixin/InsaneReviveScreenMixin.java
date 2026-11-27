@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe.client.mixin;
 
 import cn.erindax.brinswathe.NoelleAccess;
+import cn.erindax.brinswathe.client.CohortLabels;
 import cn.erindax.brinswathe.network.AbilityC2SPacket;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedHandledScreen;
@@ -14,7 +15,6 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
@@ -72,16 +72,14 @@ public abstract class InsaneReviveScreenMixin extends LimitedHandledScreen<Inven
             String name = info == null
                 ? targetId.toString().substring(0, 8)
                 : info.getProfile().getName();
-            this.addRenderableWidget(new Button(
-                x + i * spacing, y, 16, 16,
-                Component.empty(),
+            this.addRenderableWidget(new CohortLabels.HeadButton(
+                targetId, x + i * spacing, y,
                 button -> {
                     if (NoelleAccess.noelleAbilityCooldown(this.player) > 0) return;
                     ClientPlayNetworking.send(new AbilityC2SPacket(
                         AbilityC2SPacket.ABILITY_INSANE_REVIVE, targetId));
                     this.onClose();
-                },
-                supplier -> supplier.get()
+                }
             ) {
                 @Override
                 public void renderWidget(@NotNull GuiGraphics context, int mouseX, int mouseY, float delta) {
