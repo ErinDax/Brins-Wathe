@@ -34,6 +34,10 @@ public enum Tunable {
     ARCHIVIST_SKILL_COOLDOWN_SECONDS("roles.archivist.skill_cooldown_seconds", Kind.COUNT, 30),
     ARCHIVIST_WITNESS_GLOW_SECONDS("roles.archivist.witness_glow_seconds", 10),
 
+    ARMS_DEALER_ROTATION_PRICE("roles.arms_dealer.rotation_price", Kind.COUNT, 100),
+    ARMS_DEALER_ROTATION_COOLDOWN_SECONDS("roles.arms_dealer.rotation_cooldown_seconds", Kind.COUNT, 60),
+    ARMS_DEALER_DELUSION_VIAL_PRICE("roles.arms_dealer.delusion_vial_price", 30),
+
     AVENGER_SKILL_DURATION_SECONDS("roles.avenger.skill_duration_seconds", Kind.COUNT, 20),
     AVENGER_INSTINCT_SECONDS("roles.avenger.instinct_seconds", Kind.COUNT, 6),
 

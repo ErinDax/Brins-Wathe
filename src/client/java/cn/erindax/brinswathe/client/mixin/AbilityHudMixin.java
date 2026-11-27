@@ -6,6 +6,7 @@ import cn.erindax.brinswathe.NoelleAccess;
 import cn.erindax.brinswathe.ModRoles;
 import cn.erindax.brinswathe.client.AimClient;
 import cn.erindax.brinswathe.client.BrinsWatheClient;
+import cn.erindax.brinswathe.component.ArmsDealerComponent;
 import cn.erindax.brinswathe.component.CowboyComponent;
 import cn.erindax.brinswathe.component.GamblerComponent;
 import cn.erindax.brinswathe.component.IllusionistComponent;
@@ -284,6 +285,8 @@ public abstract class AbilityHudMixin {
             renderConfiguredRoleAbilityHud(context, font, ability, player, "priest", ModRoles.PRIEST.color());
         } else if (gameWorld.isRole(player, ModRoles.LIANGZI)) {
             renderLiangziHud(context, font, player);
+        } else if (gameWorld.isRole(player, ModRoles.ARMS_DEALER)) {
+            renderArmsDealerHud(context, font, player);
         } else if (gameWorld.isRole(player, WatheRoles.VIGILANTE)) {
             renderConfiguredRoleAbilityHud(context, font, ability, player, "vigilante", WatheRoles.VIGILANTE.color());
         }
@@ -464,6 +467,17 @@ public abstract class AbilityHudMixin {
         }
         int y = context.guiHeight() - font.lineHeight - 2;
         context.drawString(font, line, context.guiWidth() - font.width(line) - 2, y, ModRoles.LIANGZI.color());
+    }
+    private void renderArmsDealerHud(GuiGraphics context, Font font, LocalPlayer player) {
+        if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
+        ArmsDealerComponent comp = ArmsDealerComponent.KEY.get(player);
+        if (comp == null || !comp.isRotationStarted() || comp.cooldownTicks() <= 0) return;
+        Component line = Component.translatable(
+            "tip.brinswathe.arms_dealer.cooldown",
+            (comp.cooldownTicks() + 19) / 20
+        );
+        int y = context.guiHeight() - font.lineHeight - 2;
+        context.drawString(font, line, context.guiWidth() - font.width(line) - 2, y, ModRoles.ARMS_DEALER.color());
     }
     private void renderValentinaHud(GuiGraphics context, Font font, int color, ValentinaComponent component) {
         Component line;

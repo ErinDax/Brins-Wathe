@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe;
 
 import cn.erindax.brinswathe.component.ArchivistComponent;
+import cn.erindax.brinswathe.component.ArmsDealerComponent;
 import cn.erindax.brinswathe.component.AvengerComponent;
 import cn.erindax.brinswathe.component.BerserkerComponent;
 import cn.erindax.brinswathe.component.BombComponent;
@@ -429,6 +430,18 @@ public class ModRoles {
         )
     );
 
+    public static Role ARMS_DEALER = registerRole(
+        new Role(
+            ResourceLocation.fromNamespaceAndPath("brin", "arms_dealer"),
+            0xD46A2E,
+            false,
+            true,
+            MoodType.FAKE,
+            WatheRoles.KILLER.getMaxSprintTime(),
+            true
+        )
+    );
+
     public static HashMap<String, Role> getRoles() {
         return ROLES;
     }
@@ -465,6 +478,7 @@ public class ModRoles {
         Harpymodloader.setRoleMaximum(HALF_SPIRIT, 1);
         Harpymodloader.setRoleMaximum(PRIEST, 1);
         Harpymodloader.setRoleMaximum(LIANGZI, 1);
+        Harpymodloader.setRoleMaximum(ARMS_DEALER, 1);
 
         ModdedRoleAssigned.EVENT.register((player, role) -> {
             if (NoelleAccess.EXECUTIONER_ID.equals(role.identifier())) {
@@ -528,6 +542,10 @@ public class ModRoles {
                 LiangziComponent component = LiangziComponent.KEY.get(player);
                 if (component != null) component.reset();
                 LiangziComponent.grantForcedModifiers(player);
+            }
+            if (role.equals(ARMS_DEALER)) {
+                ArmsDealerComponent component = ArmsDealerComponent.KEY.get(player);
+                if (component != null) component.reset();
             }
             if (role.equals(WATCHMAN) && player instanceof ServerPlayer serverPlayer) {
                 ensureWatchmanRoomKey(serverPlayer);
@@ -595,6 +613,8 @@ public class ModRoles {
             if (spyComp != null) spyComp.reset();
             LiangziComponent liangziComp = LiangziComponent.KEY.get(player);
             if (liangziComp != null) liangziComp.reset();
+            ArmsDealerComponent armsDealerComp = ArmsDealerComponent.KEY.get(player);
+            if (armsDealerComp != null) armsDealerComp.reset();
         });
     }
 

@@ -2,6 +2,7 @@ package cn.erindax.brinswathe;
 
 import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.config.ModConfig.ShopItem;
+import cn.erindax.brinswathe.component.ArmsDealerComponent;
 import cn.erindax.brinswathe.component.BombComponent;
 import cn.erindax.brinswathe.component.NightmareComponent;
 import cn.erindax.brinswathe.component.PenitentComponent;
@@ -198,10 +199,25 @@ public final class ShopAccess {
             ))
         ).toList();
     }
+    static List<ShopEntry> armsDealerShop(GameWorldComponent game, Player player, String roleId) {
+        return Stream.concat(
+            Stream.of(new ArmsDealerRotationShopEntry()),
+            Stream.concat(
+                GameConstants.SHOP_ENTRIES.stream()
+                    .filter(entry -> entry.stack().is(WatheItems.LOCKPICK)
+                        || entry.stack().is(WatheItems.CROWBAR)
+                        || entry.stack().is(WatheItems.FIRECRACKER)
+                        || entry.stack().is(WatheItems.NOTE)
+                        || entry.stack().is(WatheItems.BLACKOUT)),
+                Stream.of(entry(delusionVialStack(), Tunable.ARMS_DEALER_DELUSION_VIAL_PRICE, ShopEntry.Type.POISON))
+            )
+        ).toList();
+    }
     public static boolean ignoresOwnedCheck(ShopEntry entry) {
         return entry instanceof NecromancerRefreshShopEntry
             || entry instanceof NoisemakerFirecrackerShopEntry
-            || entry instanceof MiceyesShopEntry;
+            || entry instanceof MiceyesShopEntry
+            || entry instanceof ArmsDealerRotationShopEntry;
     }
     public static boolean isCreditPurchase(ShopEntry entry) {
         return entry instanceof NoisemakerShoutShopEntry;
@@ -269,6 +285,31 @@ public final class ShopAccess {
         ItemStack stack = Items.TNT.getDefaultInstance();
         stack.set(DataComponents.CUSTOM_NAME, Component.translatable("item.brinswathe.puppeteer_self_destruct"));
         return stack;
+    }
+    private static ItemStack armsDealerRotationStack() {
+        ItemStack stack = WatheItems.KNIFE.getDefaultInstance();
+        stack.set(
+            DataComponents.CUSTOM_NAME,
+            Component.translatable("item.brinswathe.arms_dealer_rotation")
+                .withStyle(style -> style.withItalic(false))
+        );
+        stack.set(DataComponents.LORE, new ItemLore(List.of(
+            Component.translatable("item.brinswathe.arms_dealer_rotation.tooltip")
+                .withStyle(style -> style.withItalic(false).withColor(ChatFormatting.GRAY))
+        )));
+        return stack;
+    }
+    private static final class ArmsDealerRotationShopEntry extends ShopEntry {
+        private ArmsDealerRotationShopEntry() {
+            super(armsDealerRotationStack(), Tunable.ARMS_DEALER_ROTATION_PRICE.intValue(), Type.WEAPON);
+        }
+        @Override
+        public boolean onBuy(Player player) {
+            if (!(player instanceof ServerPlayer serverPlayer)) return false;
+            ArmsDealerComponent component = ArmsDealerComponent.KEY.get(serverPlayer);
+            if (component == null || component.isRotationStarted()) return false;
+            return component.startRotation(serverPlayer);
+        }
     }
     private static final class PuppeteerSelfDestructShopEntry extends ShopEntry {
         private PuppeteerSelfDestructShopEntry() {

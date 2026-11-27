@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe;
 
 import cn.erindax.brinswathe.component.ArchivistComponent;
+import cn.erindax.brinswathe.component.ArmsDealerComponent;
 import cn.erindax.brinswathe.component.AvengerComponent;
 import cn.erindax.brinswathe.component.BerserkerComponent;
 import cn.erindax.brinswathe.component.BombComponent;
@@ -136,6 +137,9 @@ public class ModComponents implements EntityComponentInitializer, WorldComponent
         registry.beginRegistration(Player.class, LiangziComponent.KEY)
             .respawnStrategy(RespawnCopyStrategy.NEVER_COPY)
             .end(LiangziComponent::new);
+        registry.beginRegistration(Player.class, ArmsDealerComponent.KEY)
+            .respawnStrategy(RespawnCopyStrategy.NEVER_COPY)
+            .end(ArmsDealerComponent::new);
     }
 
     @Override

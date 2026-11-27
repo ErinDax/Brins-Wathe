@@ -1,6 +1,10 @@
 package cn.erindax.brinswathe.mixin;
 
+import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.component.ArmsDealerComponent;
 import cn.erindax.brinswathe.role.CowboyDuel;
+import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.index.WatheItems;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -17,7 +21,10 @@ public abstract class AvengerGunDropMixin {
         CallbackInfoReturnable<Boolean> cir
     ) {
         if (player == null || stack.isEmpty()) return;
-        if (CowboyDuel.isDuelGun(stack)) {
+        if (CowboyDuel.isDuelGun(stack)
+            || ArmsDealerComponent.isRotationWeapon(stack)
+            || (stack.is(WatheItems.REVOLVER)
+                && GameWorldComponent.KEY.get(player.level()).isRole(player, ModRoles.ARMS_DEALER))) {
             cir.setReturnValue(false);
         }
     }
