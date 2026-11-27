@@ -1,0 +1,10 @@
+{
+  "title": "guidebook.role.brin:priest",
+  "subtitle": "guidebook.role.title.brin:priest",
+  "keywords": ["guidebook.role.brin:priest"],
+  "description": [{
+    "id": "description",
+    "type": "text",
+    "text": "guidebook.role.description.brin:priest"
+  }]
+}

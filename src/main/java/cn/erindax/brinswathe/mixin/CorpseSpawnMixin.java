@@ -1,5 +1,6 @@
 package cn.erindax.brinswathe.mixin;
 
+import cn.erindax.brinswathe.entity.ArchivistSealedCorpse;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
@@ -30,10 +31,11 @@ public abstract class CorpseSpawnMixin {
         Player killer,
         ResourceLocation deathReason
     ) {
-        if (entity instanceof PlayerBodyEntity) {
-            entity.setPos(victim.getX(), victim.getY(), victim.getZ());
-            entity.setYRot(victim.getYHeadRot());
-            entity.setYHeadRot(victim.getYHeadRot());
+        if (entity instanceof PlayerBodyEntity body) {
+            body.setPos(victim.getX(), victim.getY(), victim.getZ());
+            body.setYRot(victim.getYHeadRot());
+            body.setYHeadRot(victim.getYHeadRot());
+            ((ArchivistSealedCorpse) body).brin$setDeathGameTime(world.getGameTime());
         }
         return original.call(world, entity);
     }

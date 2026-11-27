@@ -175,6 +175,10 @@ public enum Tunable {
     PENITENT_INITIAL_BALANCE("roles.penitent.initial_balance", Kind.COUNT, 50),
     PENITENT_SHOP_KNIFE("roles.penitent.shop_prices.knife", Kind.COUNT, 100),
 
+    PRIEST_SKILL_COST("roles.priest.skill_cost", Kind.COUNT, 200),
+    PRIEST_MAX_DEATH_SECONDS("roles.priest.max_death_seconds", 10, 1),
+    PRIEST_REVIVE_RANGE("roles.priest.revive_range", 6.0D, 1.0D, 32.0D),
+
     PUPPETEER_SKILL_COOLDOWN_SECONDS("roles.puppeteer.skill_cooldown_seconds", Kind.COUNT, 90),
     PUPPETEER_SKILL_DURATION_SECONDS("roles.puppeteer.skill_duration_seconds", Kind.COUNT, 60),
     PUPPETEER_RETURN_COOLDOWN_SECONDS("roles.puppeteer.return_cooldown_seconds", Kind.COUNT, 60),

@@ -89,6 +89,12 @@ public abstract class IllusionistCloneEntityMixin
     private static final String BRIN_MORTICIAN_NBT = "BrinMortician";
 
     @Unique
+    private static final String BRIN_DEATH_GAME_TIME_NBT = "BrinDeathGameTime";
+
+    @Unique
+    private long brin$deathGameTime = -1L;
+
+    @Unique
     private static final EntityDataAccessor<Boolean> BRIN_MORTICIAN_DISGUISE =
         SynchedEntityData.defineId(PlayerBodyEntity.class, EntityDataSerializers.BOOLEAN);
 
@@ -129,6 +135,7 @@ public abstract class IllusionistCloneEntityMixin
         tag.putBoolean(BRIN_MORTICIAN_DISGUISE_NBT, this.brin$isMorticianDisguise());
         UUID mortician = this.brin$getMortician();
         if (mortician != null) tag.putUUID(BRIN_MORTICIAN_NBT, mortician);
+        if (this.brin$deathGameTime >= 0L) tag.putLong(BRIN_DEATH_GAME_TIME_NBT, this.brin$deathGameTime);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -143,6 +150,7 @@ public abstract class IllusionistCloneEntityMixin
         this.brin$setPuppeteer(tag.hasUUID(BRIN_PUPPETEER_NBT) ? tag.getUUID(BRIN_PUPPETEER_NBT) : null);
         this.brin$setMorticianDisguise(tag.getBoolean(BRIN_MORTICIAN_DISGUISE_NBT));
         this.brin$setMortician(tag.hasUUID(BRIN_MORTICIAN_NBT) ? tag.getUUID(BRIN_MORTICIAN_NBT) : null);
+        this.brin$deathGameTime = tag.contains(BRIN_DEATH_GAME_TIME_NBT) ? tag.getLong(BRIN_DEATH_GAME_TIME_NBT) : -1L;
     }
 
     @Override
@@ -235,6 +243,16 @@ public abstract class IllusionistCloneEntityMixin
     @Override
     public void brin$setArchivistSealed(boolean sealed) {
         ((PlayerBodyEntity) (Object) this).getEntityData().set(BRIN_ARCHIVIST_SEALED, sealed);
+    }
+
+    @Override
+    public long brin$getDeathGameTime() {
+        return this.brin$deathGameTime;
+    }
+
+    @Override
+    public void brin$setDeathGameTime(long gameTime) {
+        this.brin$deathGameTime = gameTime;
     }
 
     @Override

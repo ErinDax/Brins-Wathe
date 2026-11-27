@@ -84,6 +84,7 @@ import cn.erindax.brinswathe.role.Mortician;
 import cn.erindax.brinswathe.role.Muzzler;
 import cn.erindax.brinswathe.role.Nightmare;
 import cn.erindax.brinswathe.role.Noisemaker;
+import cn.erindax.brinswathe.role.Priest;
 import cn.erindax.brinswathe.role.Puppeteer;
 import cn.erindax.brinswathe.role.Sniper;
 import cn.erindax.brinswathe.role.Spy;
@@ -782,6 +783,7 @@ public class BrinsWathe implements ModInitializer {
                     case AbilityC2SPacket.ABILITY_ZHUIMU_STRUGGLE_RIGHT -> Zhuimu.struggle(player, true);
                     case AbilityC2SPacket.ABILITY_GRAPPLER_HOOK -> Grappler.handleHook(player, gameWorld, ability, payload);
                     case AbilityC2SPacket.ABILITY_HALF_SPIRIT_PHASE -> HalfSpirit.handlePhase(player, gameWorld, ability);
+                    case AbilityC2SPacket.ABILITY_PRIEST_REVIVE -> Priest.handleRevive(player, gameWorld, ability, payload);
                 }
 			}
 		);

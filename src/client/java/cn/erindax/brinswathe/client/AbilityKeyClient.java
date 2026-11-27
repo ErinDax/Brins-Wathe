@@ -16,10 +16,12 @@ import cn.erindax.brinswathe.component.StalkerComponent;
 import cn.erindax.brinswathe.component.SubverterComponent;
 import cn.erindax.brinswathe.component.ValentinaComponent;
 import cn.erindax.brinswathe.component.ZhuimuComponent;
+import cn.erindax.brinswathe.config.ModConfig;
 import cn.erindax.brinswathe.config.Tunable;
 import cn.erindax.brinswathe.network.AbilityC2SPacket;
 import dev.doctor4t.wathe.api.WatheRoles;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
+import dev.doctor4t.wathe.cca.PlayerShopComponent;
 import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedInventoryScreen;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
 import dev.doctor4t.wathe.game.GameFunctions;
@@ -265,6 +267,25 @@ public final class AbilityKeyClient {
         } else if (gameWorld.isRole(player, ModRoles.HALF_SPIRIT)) {
             ClientPlayNetworking.send(new AbilityC2SPacket(
                 AbilityC2SPacket.ABILITY_HALF_SPIRIT_PHASE, null));
+        } else if (gameWorld.isRole(player, ModRoles.PRIEST)) {
+            if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
+            PlayerShopComponent shop = PlayerShopComponent.KEY.get(player);
+            if (shop == null || shop.balance < ModConfig.skillCost("priest")) return;
+            PlayerBodyEntity corpse = AimClient.getPriestBodyInCrosshair(player);
+            if (corpse != null) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(
+                    AbilityC2SPacket.ABILITY_PRIEST_REVIVE,
+                    corpse.getUUID()
+                ));
+            } else {
+                player.displayClientMessage(
+                    Component.translatable(
+                        "message.brinswathe.priest.no_target",
+                        Tunable.PRIEST_REVIVE_RANGE.text()
+                    ),
+                    true
+                );
+            }
         }
     }
 

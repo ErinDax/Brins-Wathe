@@ -279,6 +279,8 @@ public abstract class AbilityHudMixin {
             renderConfiguredRoleAbilityHud(context, font, ability, player, "grappler", ModRoles.GRAPPLER.color());
         } else if (gameWorld.isRole(player, ModRoles.HALF_SPIRIT)) {
             renderConfiguredRoleAbilityHud(context, font, ability, player, "half_spirit", ModRoles.HALF_SPIRIT.color());
+        } else if (gameWorld.isRole(player, ModRoles.PRIEST)) {
+            renderConfiguredRoleAbilityHud(context, font, ability, player, "priest", ModRoles.PRIEST.color());
         } else if (gameWorld.isRole(player, WatheRoles.VIGILANTE)) {
             renderConfiguredRoleAbilityHud(context, font, ability, player, "vigilante", WatheRoles.VIGILANTE.color());
         }

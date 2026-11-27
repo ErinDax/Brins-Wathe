@@ -290,19 +290,23 @@ public final class AimClient {
 
     @Nullable
     public static PlayerBodyEntity getPlayerBodyInCrosshair(Player localPlayer) {
-        return brinBodyInCrosshair(localPlayer, true);
+        return brinBodyInCrosshair(localPlayer, true, 8.0D);
     }
 
     @Nullable
     public static PlayerBodyEntity getInspectableBodyInCrosshair(Player localPlayer) {
-        return brinBodyInCrosshair(localPlayer, true);
+        return brinBodyInCrosshair(localPlayer, true, 8.0D);
     }
 
     @Nullable
-    private static PlayerBodyEntity brinBodyInCrosshair(Player localPlayer, boolean includeDisguises) {
+    public static PlayerBodyEntity getPriestBodyInCrosshair(Player localPlayer) {
+        return brinBodyInCrosshair(localPlayer, true, Tunable.PRIEST_REVIVE_RANGE.doubleValue());
+    }
+
+    @Nullable
+    private static PlayerBodyEntity brinBodyInCrosshair(Player localPlayer, boolean includeDisguises, double range) {
         Vec3 eye = localPlayer.getEyePosition();
         Vec3 look = localPlayer.getLookAngle();
-        double range = 8.0D;
         Vec3 end = eye.add(look.scale(range));
         HitResult blockHit = localPlayer.level().clip(new ClipContext(
             eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, localPlayer));
