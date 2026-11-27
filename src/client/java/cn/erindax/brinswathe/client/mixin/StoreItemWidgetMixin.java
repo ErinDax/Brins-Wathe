@@ -4,6 +4,7 @@ import cn.erindax.brinswathe.ModItems;
 import cn.erindax.brinswathe.ShopAccess;
 import cn.erindax.brinswathe.component.BombComponent;
 import cn.erindax.brinswathe.config.ModConfig;
+import cn.erindax.brinswathe.config.Tunable;
 import cn.erindax.brinswathe.client.gui.ModStoreItemWidget;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedInventoryScreen;
@@ -61,6 +62,11 @@ public abstract class StoreItemWidgetMixin implements ModStoreItemWidget {
             if (!player.getCooldowns().isOnCooldown(ModItems.XUEZI)) return 0;
             float percent = player.getCooldowns().getCooldownPercent(ModItems.XUEZI, delta);
             return Math.max(1, Mth.ceil(percent * ModConfig.xueziCooldownSeconds()));
+        }
+        if (this.entry.stack().is(ModItems.ICE_BALL)) {
+            if (!player.getCooldowns().isOnCooldown(ModItems.ICE_BALL)) return 0;
+            float percent = player.getCooldowns().getCooldownPercent(ModItems.ICE_BALL, delta);
+            return Math.max(1, Mth.ceil(percent * Tunable.ICE_MAGE_BALL_COOLDOWN_SECONDS.intValue()));
         }
         BombComponent bomb = BombComponent.KEY.get(player);
         if (bomb == null) return 0;

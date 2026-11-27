@@ -106,6 +106,7 @@ public final class Copycat {
         ModRoles.ILLUSIONIST.identifier(),
         ModRoles.MORTICIAN.identifier(),
         ModRoles.PUPPETEER.identifier(),
+        ModRoles.ICE_MAGE.identifier(),
         NoelleAccess.CONDUCTOR_ID,
         NoelleAccess.NOISEMAKER_ID,
         RECALLER_ID,
@@ -536,6 +537,10 @@ public final class Copycat {
 
         if (ModRoles.TRAPPER.identifier().equals(roleId)) {
             return TrapperTraps.place(player, true);
+        }
+
+        if (ModRoles.ICE_MAGE.identifier().equals(roleId)) {
+            return IceMage.castGlobalSleepTask(player, gameWorld);
         }
 
         if (NoelleAccess.CONDUCTOR_ID.equals(roleId)) {

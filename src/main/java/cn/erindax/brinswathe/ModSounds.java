@@ -14,6 +14,7 @@ public final class ModSounds {
     public static final SoundEvent COWBOY_SHOWDOWN = register("cowboy_showdown");
     public static final SoundEvent KNIFE_PREPARE_PURUISAISSI = register("item.knife.prepare.puruisaissi");
     public static final SoundEvent KNIFE_PREPARE_MAOMOCHUI = register("item.knife.prepare.maomochui");
+    public static final SoundEvent ICE_BALL_EXPLODE = register("ice_ball_explode");
 
     private ModSounds() {
     }

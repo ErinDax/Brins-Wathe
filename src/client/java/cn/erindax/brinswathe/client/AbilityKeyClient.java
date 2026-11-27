@@ -283,6 +283,11 @@ public final class AbilityKeyClient {
         } else if (gameWorld.isRole(player, ModRoles.HALF_SPIRIT)) {
             ClientPlayNetworking.send(new AbilityC2SPacket(
                 AbilityC2SPacket.ABILITY_HALF_SPIRIT_PHASE, null));
+        } else if (gameWorld.isRole(player, ModRoles.ICE_MAGE)) {
+            if (ability != null && ability.cooldown <= 0) {
+                ClientPlayNetworking.send(new AbilityC2SPacket(
+                    AbilityC2SPacket.ABILITY_ICE_MAGE_CHILL, null));
+            }
         } else if (gameWorld.isRole(player, ModRoles.PRIEST)) {
             if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
             PlayerShopComponent shop = PlayerShopComponent.KEY.get(player);

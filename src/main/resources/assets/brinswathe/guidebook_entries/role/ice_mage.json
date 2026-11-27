@@ -1,0 +1,10 @@
+{
+  "title": "guidebook.role.brin:ice_mage",
+  "subtitle": "guidebook.role.title.brin:ice_mage",
+  "keywords": ["guidebook.role.brin:ice_mage"],
+  "description": [{
+    "id": "description",
+    "type": "text",
+    "text": "guidebook.role.description.brin:ice_mage"
+  }]
+}

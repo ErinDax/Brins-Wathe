@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe.client;
 
 import cn.erindax.brinswathe.ModRoles;
+import cn.erindax.brinswathe.ModEntities;
 import cn.erindax.brinswathe.ModItems;
 import cn.erindax.brinswathe.ModSounds;
 import cn.erindax.brinswathe.KnifeSkins;
@@ -47,6 +48,8 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -111,6 +114,20 @@ public class BrinsWatheClient implements ClientModInitializer {
                     Farmer.remainingLeftUses(stack),
                     Math.max(1, cn.erindax.brinswathe.config.Tunable.FARMER_WHIP_MAX_LEFT_USES.intValue())
                 ));
+                return;
+            }
+            if (stack.is(ModItems.ICE_BALL)) {
+                lines.add(Component.translatable("item.brinswathe.ice_ball.tooltip"));
+                if (Minecraft.getInstance().player != null
+                    && Minecraft.getInstance().player.getCooldowns().isOnCooldown(ModItems.ICE_BALL)) {
+                    float percent = Minecraft.getInstance().player.getCooldowns()
+                        .getCooldownPercent(ModItems.ICE_BALL, 0.0F);
+                    int seconds = Math.max(
+                        1,
+                        Mth.ceil(percent * cn.erindax.brinswathe.config.Tunable.ICE_MAGE_BALL_COOLDOWN_SECONDS.intValue())
+                    );
+                    lines.add(Component.translatable("item.brinswathe.xuezi.cooldown", seconds));
+                }
                 return;
             }
             if (stack.is(WatheItems.KNIFE)) {
@@ -196,6 +213,7 @@ public class BrinsWatheClient implements ClientModInitializer {
         MuzzlerSilenceClient.init();
         SurvivalMomentClient.init();
         ZhuimuClient.init();
+        EntityRendererRegistry.register(ModEntities.ICE_BALL, ThrownItemRenderer::new);
         VagrantClient.init();
         rpsBind = KeyBindingHelper.registerKeyBinding(new KeyMapping(
             "key.brinswathe.rps",

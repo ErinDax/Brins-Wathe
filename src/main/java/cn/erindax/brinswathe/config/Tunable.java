@@ -123,6 +123,12 @@ public enum Tunable {
     HALF_SPIRIT_SHOP_KNIFE("roles.half_spirit.shop_prices.knife", Kind.COUNT, 100),
     HALF_SPIRIT_SHOP_PSYCHO_MODE("roles.half_spirit.shop_prices.psycho_mode", Kind.COUNT, 300),
 
+    ICE_MAGE_SKILL_COOLDOWN_SECONDS("roles.ice_mage.skill_cooldown_seconds", Kind.COUNT, 200),
+    ICE_MAGE_BALL_PRICE("roles.ice_mage.ball_price", Kind.COUNT, 50),
+    ICE_MAGE_BALL_COOLDOWN_SECONDS("roles.ice_mage.ball_cooldown_seconds", Kind.COUNT, 120),
+    ICE_MAGE_FREEZE_SECONDS("roles.ice_mage.freeze_seconds", 5.0D, 0.5D, 60.0D),
+    ICE_MAGE_BLAST_DIAMETER("roles.ice_mage.blast_diameter", 5.0D, 1.0D, 32.0D),
+
     ILLUSIONIST_SKILL_COOLDOWN_SECONDS("roles.illusionist.skill_cooldown_seconds", Kind.COUNT, 120),
     ILLUSIONIST_SKILL_DURATION_SECONDS("roles.illusionist.skill_duration_seconds", Kind.COUNT, 10),
     ILLUSIONIST_CLONE_KILL_BLIND_SECONDS("roles.illusionist.clone_kill_blind_seconds", 5),

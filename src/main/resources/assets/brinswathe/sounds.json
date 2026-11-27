@@ -23,6 +23,11 @@
       "wathe:item/knife_prepare_maomochui"
     ]
   },
+  "ice_ball_explode": {
+    "sounds": [
+      "brinswathe:ice_ball_explode"
+    ]
+  },
   "music_box": {
     "sounds": [
       {

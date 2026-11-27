@@ -1,5 +1,6 @@
 package cn.erindax.brinswathe;
 
+import cn.erindax.brinswathe.entity.IceBallEntity;
 import cn.erindax.brinswathe.entity.ZhuimuBoat;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,6 +19,18 @@ public final class ModEntities {
             .noSave()
             .noSummon()
             .build("zhuimu_boat")
+    );
+
+    public static final EntityType<IceBallEntity> ICE_BALL = Registry.register(
+        BuiltInRegistries.ENTITY_TYPE,
+        ResourceLocation.fromNamespaceAndPath(BrinsWathe.MOD_ID, "ice_ball"),
+        EntityType.Builder.<IceBallEntity>of(IceBallEntity::new, MobCategory.MISC)
+            .sized(0.25F, 0.25F)
+            .clientTrackingRange(4)
+            .updateInterval(10)
+            .noSave()
+            .noSummon()
+            .build("ice_ball")
     );
 
     private ModEntities() {

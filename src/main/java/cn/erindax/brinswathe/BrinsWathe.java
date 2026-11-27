@@ -81,6 +81,7 @@ import cn.erindax.brinswathe.role.Gambler;
 import cn.erindax.brinswathe.role.GamblerSettlement;
 import cn.erindax.brinswathe.role.Grappler;
 import cn.erindax.brinswathe.role.HalfSpirit;
+import cn.erindax.brinswathe.role.IceMage;
 import cn.erindax.brinswathe.role.Illusionist;
 import cn.erindax.brinswathe.role.InsaneKiller;
 import cn.erindax.brinswathe.role.Inspector;
@@ -808,6 +809,7 @@ public class BrinsWathe implements ModInitializer {
                     case AbilityC2SPacket.ABILITY_PRIEST_REVIVE -> Priest.handleRevive(player, gameWorld, ability, payload);
                     case AbilityC2SPacket.ABILITY_COPYCAT_LEARN -> Copycat.handleLearn(player, gameWorld, payload);
                     case AbilityC2SPacket.ABILITY_COPYCAT_USE -> Copycat.handleUse(player, gameWorld, payload);
+                    case AbilityC2SPacket.ABILITY_ICE_MAGE_CHILL -> IceMage.handleChill(player, gameWorld, ability);
                 }
 			}
 		);

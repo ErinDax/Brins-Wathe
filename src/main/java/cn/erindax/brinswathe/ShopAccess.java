@@ -227,6 +227,16 @@ public final class ShopAccess {
             ShopEntry.Type.TOOL
         ));
     }
+    static List<ShopEntry> iceMageShop(GameWorldComponent game, Player player, String roleId) {
+        return Stream.concat(
+            Stream.of(new ShopEntry(
+                ModItems.ICE_BALL.getDefaultInstance(),
+                Tunable.ICE_MAGE_BALL_PRICE.intValue(),
+                ShopEntry.Type.TOOL
+            )),
+            GameConstants.SHOP_ENTRIES.stream()
+        ).toList();
+    }
     public static boolean ignoresOwnedCheck(ShopEntry entry) {
         return entry instanceof NecromancerRefreshShopEntry
             || entry instanceof NoisemakerFirecrackerShopEntry
