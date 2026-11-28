@@ -350,14 +350,24 @@ public final class AbilityHudRenderer {
         if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
         LiangziComponent comp = LiangziComponent.KEY.get(player);
         if (comp == null) return;
-        int immunityPercent = comp.immunityPercent();
-        Component line = comp.effectiveWidthSteps() > 0
-            ? Component.translatable(
-                "tip.brinswathe.liangzi.inflated",
-                String.format(Locale.ROOT, "%.1f", comp.extraWidthPx()),
-                immunityPercent
-            )
-            : Component.translatable("tip.brinswathe.liangzi.normal", immunityPercent);
+        Component line;
+        if (comp.isImmunityUsed()) {
+            line = comp.effectiveWidthSteps() > 0
+                ? Component.translatable(
+                    "tip.brinswathe.liangzi.inflated_used",
+                    String.format(Locale.ROOT, "%.1f", comp.extraWidthPx())
+                )
+                : Component.translatable("tip.brinswathe.liangzi.used");
+        } else {
+            int immunityPercent = comp.immunityPercent();
+            line = comp.effectiveWidthSteps() > 0
+                ? Component.translatable(
+                    "tip.brinswathe.liangzi.inflated",
+                    String.format(Locale.ROOT, "%.1f", comp.extraWidthPx()),
+                    immunityPercent
+                )
+                : Component.translatable("tip.brinswathe.liangzi.normal", immunityPercent);
+        }
         drawBottomRight(context, font, line, ModRoles.LIANGZI.color());
     }
 

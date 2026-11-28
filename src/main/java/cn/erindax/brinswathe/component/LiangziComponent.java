@@ -42,6 +42,7 @@ public class LiangziComponent implements AutoSyncedComponent, ServerTickingCompo
 
     private final Player player;
     private int widthSteps;
+    private boolean immunityUsed;
     private int appliedClientSteps;
 
     public LiangziComponent(Player player) {
@@ -67,7 +68,12 @@ public class LiangziComponent implements AutoSyncedComponent, ServerTickingCompo
         return this.effectiveWidthSteps() * Tunable.LIANGZI_WIDTH_STEP_PX.doubleValue();
     }
 
+    public boolean isImmunityUsed() {
+        return this.immunityUsed;
+    }
+
     public double immunityChance() {
+        if (this.immunityUsed) return 0.0D;
         double base = Tunable.LIANGZI_BASE_IMMUNITY_CHANCE.doubleValue();
         double bonus = this.effectiveWidthSteps() * Tunable.LIANGZI_IMMUNITY_PER_STEP.doubleValue();
         double max = Tunable.LIANGZI_MAX_IMMUNITY_CHANCE.doubleValue();
@@ -125,6 +131,12 @@ public class LiangziComponent implements AutoSyncedComponent, ServerTickingCompo
         if (comp == null) return false;
         double chance = comp.immunityChance();
         if (chance <= 0.0D || victim.getRandom().nextDouble() >= chance) return false;
+        comp.immunityUsed = true;
+        if (comp.widthSteps > 0) {
+            comp.widthSteps = 0;
+            victim.refreshDimensions();
+        }
+        comp.sync();
         victim.level().playSound(
             null,
             victim.blockPosition(),
@@ -163,8 +175,9 @@ public class LiangziComponent implements AutoSyncedComponent, ServerTickingCompo
             || !game.isRunning()
             || !game.isRole(serverPlayer, ModRoles.LIANGZI)
             || !GameFunctions.isPlayerAliveAndSurvival(serverPlayer)) {
-            if (this.widthSteps > 0) {
+            if (this.widthSteps > 0 || this.immunityUsed) {
                 this.widthSteps = 0;
+                this.immunityUsed = false;
                 serverPlayer.refreshDimensions();
                 this.sync();
             }
@@ -198,6 +211,7 @@ public class LiangziComponent implements AutoSyncedComponent, ServerTickingCompo
     public void reset() {
         boolean changed = this.widthSteps > 0;
         this.widthSteps = 0;
+        this.immunityUsed = false;
         if (changed) this.player.refreshDimensions();
         this.sync();
     }
@@ -209,10 +223,12 @@ public class LiangziComponent implements AutoSyncedComponent, ServerTickingCompo
     @Override
     public void readFromNbt(@NotNull CompoundTag tag, HolderLookup.Provider registryAccess) {
         this.widthSteps = Math.max(0, tag.getInt("widthSteps"));
+        this.immunityUsed = tag.getBoolean("immunityUsed");
     }
 
     @Override
     public void writeToNbt(@NotNull CompoundTag tag, HolderLookup.Provider registryAccess) {
         tag.putInt("widthSteps", this.widthSteps);
+        tag.putBoolean("immunityUsed", this.immunityUsed);
     }
 }
