@@ -278,6 +278,15 @@ public final class AbilityKeyClient {
         if (copycat == null || copycat.cooldownTicks() > 0) return;
 
         if (!copycat.hasCopiedSkill()) {
+            int cost = ModConfig.skillCost("copycat");
+            PlayerShopComponent shop = PlayerShopComponent.KEY.get(player);
+            if (cost > 0 && (shop == null || shop.balance < cost)) {
+                player.displayClientMessage(
+                    Component.translatable("tip.kinswathe.ability.not_enough_money", cost),
+                    true
+                );
+                return;
+            }
             UUID targetId = AimClient.findCopycatLearnTarget(player);
             if (targetId != null) {
                 send(AbilityC2SPacket.ABILITY_COPYCAT_LEARN, targetId);

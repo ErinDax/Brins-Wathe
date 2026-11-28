@@ -443,7 +443,12 @@ public final class AbilityHudRenderer {
             Component keyName = abilityKeyLabel();
             Role copied = copycat.copiedRole();
             if (copied == null) {
-                line = Component.translatable("tip.brinswathe.copycat.ready", keyName);
+                int cost = ModConfig.skillCost("copycat");
+                PlayerShopComponent shop = PlayerShopComponent.KEY.get(player);
+                int balance = shop == null ? 0 : shop.balance;
+                line = cost > 0 && balance < cost
+                    ? Component.translatable("tip.kinswathe.ability.not_enough_money", cost)
+                    : Component.translatable("tip.brinswathe.copycat.ready", keyName, cost);
             } else if (Copycat.usesInventorySelection(copied.identifier(), player)) {
                 line = Component.translatable("tip.brinswathe.copycat.copied_inventory", RoleLabels.of(copied));
             } else {

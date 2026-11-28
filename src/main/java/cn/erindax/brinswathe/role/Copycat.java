@@ -1,6 +1,7 @@
 package cn.erindax.brinswathe.role;
 
 import cn.erindax.brinswathe.BrinsWathe;
+import cn.erindax.brinswathe.combat.AbilityCost;
 import cn.erindax.brinswathe.feature.BuySlots;
 import cn.erindax.brinswathe.registry.ModItems;
 import cn.erindax.brinswathe.registry.ModRoles;
@@ -171,6 +172,11 @@ public final class Copycat {
         Role targetRole = gameWorld.getRole(target);
         if (!isCopyable(targetRole)) {
             player.displayClientMessage(Component.translatable("message.brinswathe.copycat.no_skill"), true);
+            return;
+        }
+        int cost = ModConfig.skillCost("copycat");
+        if (!AbilityCost.spend(player, "copycat")) {
+            player.displayClientMessage(Component.translatable("tip.kinswathe.ability.not_enough_money", cost), true);
             return;
         }
 
