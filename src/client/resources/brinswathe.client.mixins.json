@@ -9,6 +9,7 @@
     "role.GhostAttendantRenderMixin$ModelProps",
     "role.GhostAttendantRenderMixin$GhostTint",
     "ui.RoundRecapHudMixin",
+    "ui.LobbyThankYouHideMixin",
     "ui.InventoryIdentityMixin",
     "ui.InventoryScreenMixin",
     "role.InsaneReviveScreenMixin",

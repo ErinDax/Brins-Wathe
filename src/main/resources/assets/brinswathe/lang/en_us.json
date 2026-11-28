@@ -853,5 +853,8 @@
   "message.brinswathe.skin.pick_texture": "Choose a PNG texture",
   "message.brinswathe.skin.pick_sound": "Choose an OGG sound, or cancel to skip sound",
   "message.brinswathe.skin.invalid_type": "Invalid item type (use knife / gun)",
-  "disconnect.brinswathe.version_mismatch": "Brin's Wathe version does not match the server\nPlease use the server version: %s"
+  "disconnect.brinswathe.version_mismatch": "Brin's Wathe version does not match the server\nPlease use the server version: %s",
+  "gui.brinswathe.inventory.skill_key": "Press %s to Use Ability",
+  "gui.brinswathe.inventory.instinct_key": "Press %s to Toggle Instinct",
+  "gui.brinswathe.inventory.role_intro": "Current Role: %s"
 }

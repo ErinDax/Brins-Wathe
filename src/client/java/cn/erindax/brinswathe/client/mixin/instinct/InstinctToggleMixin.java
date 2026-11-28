@@ -1,5 +1,6 @@
 package cn.erindax.brinswathe.client.mixin.instinct;
 
+import cn.erindax.brinswathe.client.feature.InstinctClient;
 import dev.doctor4t.wathe.client.WatheClient;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -29,6 +30,7 @@ public abstract class InstinctToggleMixin {
     @Inject(method = "isDown", at = @At("HEAD"), cancellable = true)
     private void brinInstinctAsToggle(CallbackInfoReturnable<Boolean> cir) {
         if ((Object) this != WatheClient.instinctKeybind) return;
-        cir.setReturnValue(brinInstinctToggled);
+        Boolean override = InstinctClient.instinctKeyOverride();
+        cir.setReturnValue(override != null ? override : brinInstinctToggled);
     }
 }

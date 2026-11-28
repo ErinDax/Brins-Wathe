@@ -3,6 +3,7 @@ package cn.erindax.brinswathe.client.mixin.ui;
 import cn.erindax.brinswathe.client.BrinsWatheClient;
 import cn.erindax.brinswathe.client.feature.CohortLabels;
 import cn.erindax.brinswathe.client.gui.ModStoreItemWidget;
+import cn.erindax.brinswathe.client.gui.RoleGuidePanelWidget;
 import dev.doctor4t.wathe.api.Role;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.client.gui.screen.ingame.LimitedHandledScreen;
@@ -52,11 +53,13 @@ public abstract class InventoryIdentityMixin extends LimitedHandledScreen<Invent
 
     @Inject(method = "init()V", at = @At("TAIL"))
     private void brinSetupGuesserHeads(CallbackInfo ci) {
+        LimitedInventoryScreen self = (LimitedInventoryScreen) (Object) this;
         CohortLabels.setupGuesserHeads(
-            (LimitedInventoryScreen) (Object) this,
+            self,
             this::addRenderableWidget,
             this::removeWidget
         );
+        this.addRenderableWidget(new RoleGuidePanelWidget(self));
     }
 
     @Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V", at = @At("TAIL"))

@@ -4,6 +4,7 @@ import cn.erindax.brinswathe.registry.ModModifiers;
 import cn.erindax.brinswathe.compat.NoelleAccess;
 import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.client.BrinsWatheClient;
+import cn.erindax.brinswathe.client.feature.InstinctClient;
 import cn.erindax.brinswathe.component.AvengerComponent;
 import cn.erindax.brinswathe.component.BerserkerComponent;
 import cn.erindax.brinswathe.component.BombComponent;
@@ -115,7 +116,7 @@ public abstract class HideInstinctMixin {
             if (WatheClient.instinctKeybind.isDown()
                 && (NoelleAccess.isRole(gameWorld, localPlayer, NoelleAccess.JESTER_ID)
                     || ModModifiers.hasModifier(localPlayer, ModModifiers.EAGLE_EYE)
-                    || brinIsPreparing(gameWorld))) {
+                    || (!InstinctClient.isProbingRoleInstinct() && brinIsPreparing(gameWorld)))) {
                 cir.setReturnValue(true);
                 return;
             }
