@@ -6,7 +6,6 @@ import cn.erindax.brinswathe.registry.ModModifiers;
 import cn.erindax.brinswathe.BrinsWathe;
 import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.component.FuneralComponent;
-import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.component.LiangziComponent;
 import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.component.StaminaComponent;
@@ -127,13 +126,6 @@ public abstract class PlayerMixin {
 	) {
 		if (level.isClientSide || stack.getItem() instanceof CocktailItem) return;
 		LiangziComponent.onEatFood((Player) (Object) this);
-	}
-
-	@Inject(method = "isInvisibleTo", at = @At("HEAD"), cancellable = true)
-	private void brinShowVisibleWraith(Player viewer, CallbackInfoReturnable<Boolean> cir) {
-		if (GhostAttendantComponent.isVisibleWraith((Player) (Object) this)) {
-			cir.setReturnValue(false);
-		}
 	}
 
 	@Unique

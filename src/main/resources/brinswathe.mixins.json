@@ -8,6 +8,7 @@
     "role.LiangziMoodMixin",
     "role.GhostAttendantMixin$Death",
     "role.GhostAttendantMixin$ServerSpectator",
+    "role.GhostAttendantMixin$VisibleWraith",
     "role.ArmsDealerMixin$Kill",
     "role.ArmsDealerMixin$Grenade",
     "role.ArmsDealerMixin$Injector",
