@@ -53,6 +53,7 @@ public class MorticianComponent implements AutoSyncedComponent, ServerTickingCom
     public UUID disguiseBodyId;
     @Nullable
     private Vec3 disguiseAnchor;
+    private float disguiseYaw;
     private int forcedEndTicks;
     private int ambushTicks;
     private boolean ambushKnifeRefund;
@@ -142,16 +143,18 @@ public class MorticianComponent implements AutoSyncedComponent, ServerTickingCom
         body.setInvulnerable(true);
         body.setNoGravity(true);
         body.noPhysics = true;
+        float initialYaw = serverPlayer.getYRot();
         body.setPos(serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ());
-        body.setYRot(serverPlayer.getYRot());
-        body.setYBodyRot(serverPlayer.getYRot());
-        body.setYHeadRot(serverPlayer.getYRot());
+        body.setYRot(initialYaw);
+        body.setYBodyRot(initialYaw);
+        body.setYHeadRot(initialYaw);
         body.setXRot(0.0F);
         body.setDeltaMovement(Vec3.ZERO);
         if (!serverPlayer.level().addFreshEntity(body)) return false;
         this.disguised = true;
         this.disguiseBodyId = body.getUUID();
         this.disguiseAnchor = serverPlayer.position();
+        this.disguiseYaw = initialYaw;
         this.forcedEndTicks = 0;
         serverPlayer.setDeltaMovement(Vec3.ZERO);
         serverPlayer.swinging = false;
@@ -175,6 +178,7 @@ public class MorticianComponent implements AutoSyncedComponent, ServerTickingCom
         this.disguised = false;
         this.disguiseBodyId = null;
         this.disguiseAnchor = null;
+        this.disguiseYaw = 0.0F;
         this.forcedEndTicks = 0;
 
         if (reason != DisguiseEnd.RESET && GameFunctions.isPlayerAliveAndSurvival(serverPlayer)) {
@@ -193,10 +197,9 @@ public class MorticianComponent implements AutoSyncedComponent, ServerTickingCom
 
     private void pinBody(ServerPlayer serverPlayer, PlayerBodyEntity body) {
         if (this.disguiseAnchor == null) return;
-        float yaw = serverPlayer.getYRot();
-        body.moveTo(this.disguiseAnchor.x, this.disguiseAnchor.y, this.disguiseAnchor.z, yaw, 0.0F);
-        body.setYBodyRot(yaw);
-        body.setYHeadRot(yaw);
+        body.moveTo(this.disguiseAnchor.x, this.disguiseAnchor.y, this.disguiseAnchor.z, this.disguiseYaw, 0.0F);
+        body.setYBodyRot(this.disguiseYaw);
+        body.setYHeadRot(this.disguiseYaw);
         body.setDeltaMovement(Vec3.ZERO);
     }
 
@@ -298,6 +301,7 @@ public class MorticianComponent implements AutoSyncedComponent, ServerTickingCom
         this.disguised = false;
         this.disguiseBodyId = null;
         this.disguiseAnchor = null;
+        this.disguiseYaw = 0.0F;
         this.forcedEndTicks = 0;
         this.sync();
     }
@@ -313,6 +317,7 @@ public class MorticianComponent implements AutoSyncedComponent, ServerTickingCom
         this.forcedEndTicks = tag.getInt("forcedEndTicks");
         this.ambushTicks = tag.getInt("ambushTicks");
         this.corpseShotCount = tag.getInt("corpseShotCount");
+        this.disguiseYaw = tag.getFloat("disguiseYaw");
         this.disguiseAnchor = tag.contains("disguiseAnchorX")
             ? new Vec3(
                 tag.getDouble("disguiseAnchorX"),
@@ -329,6 +334,7 @@ public class MorticianComponent implements AutoSyncedComponent, ServerTickingCom
         tag.putInt("forcedEndTicks", this.forcedEndTicks);
         tag.putInt("ambushTicks", this.ambushTicks);
         tag.putInt("corpseShotCount", this.corpseShotCount);
+        tag.putFloat("disguiseYaw", this.disguiseYaw);
         if (this.disguiseAnchor != null) {
             tag.putDouble("disguiseAnchorX", this.disguiseAnchor.x);
             tag.putDouble("disguiseAnchorY", this.disguiseAnchor.y);

@@ -4,6 +4,7 @@ package cn.erindax.brinswathe.client.mixin.role;
 import cn.erindax.brinswathe.client.mixin.system.EntityRendererAccessor;
 import cn.erindax.brinswathe.client.mixin.system.WalkAnimationStateAccessor;
 import cn.erindax.brinswathe.component.IllusionistComponent;
+import cn.erindax.brinswathe.component.MorticianComponent;
 import cn.erindax.brinswathe.client.role.IllusionistClient;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.doctor4t.wathe.entity.PlayerBodyEntity;
@@ -29,6 +30,16 @@ public abstract class IllusionistCloneRenderMixin {
                                          int light, CallbackInfo ci) {
         EntityRendererAccessor bodyRenderer = (EntityRendererAccessor) this;
         if (!IllusionistComponent.isIllusionModel(entity)) {
+            if (MorticianComponent.isDisguiseBody(entity)) {
+                WalkAnimationStateAccessor anim = (WalkAnimationStateAccessor) entity.walkAnimation;
+                anim.brinSetSpeedOld(0.0F);
+                anim.brinSetSpeed(0.0F);
+                anim.brinSetPosition(0.0F);
+                entity.yBodyRotO = entity.yBodyRot;
+                entity.yHeadRotO = entity.yHeadRot;
+                entity.xRotO = entity.getXRot();
+                entity.yRotO = entity.getYRot();
+            }
             bodyRenderer.brinSetShadowRadius(0.0F);
             return;
         }
