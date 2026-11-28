@@ -16,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 @Environment(EnvType.CLIENT)
 public final class MuzzlerSilenceClient {
     public static final PlayerSkin BLACK_SKIN = new PlayerSkin(
-        ResourceLocation.fromNamespaceAndPath("wathe", "textures/entity/player_body_default.png"),
+        ResourceLocation.fromNamespaceAndPath("brinswathe", "textures/entity/black_silhouette.png"),
         null,
         null,
         null,

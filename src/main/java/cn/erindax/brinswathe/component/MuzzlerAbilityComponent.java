@@ -1,12 +1,13 @@
 package cn.erindax.brinswathe.component;
 
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.role.CowboyDuel;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.game.GameFunctions;
 import java.util.Iterator;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -30,7 +31,7 @@ public class MuzzlerAbilityComponent implements AutoSyncedComponent, ServerTicki
     );
 
     private final Level level;
-    private final Map<UUID, Integer> activeTicks = new LinkedHashMap<>();
+    private final Map<UUID, Integer> activeTicks = new ConcurrentHashMap<>();
 
     public MuzzlerAbilityComponent(Level level) {
         this.level = level;
@@ -44,7 +45,12 @@ public class MuzzlerAbilityComponent implements AutoSyncedComponent, ServerTicki
 
     public static boolean isDeafened(@Nullable Player listener) {
         if (listener == null) return false;
-        MuzzlerAbilityComponent component = KEY.get(listener.level());
+        Level level = listener.level();
+        GameWorldComponent game = GameWorldComponent.KEY.get(level);
+        if (game != null && game.isRole(listener, StarryExpressRoles.MUZZLER)) {
+            return false;
+        }
+        MuzzlerAbilityComponent component = KEY.get(level);
         return component != null && component.isActive() && component.ticksOf(listener.getUUID()) <= 0;
     }
 
@@ -101,7 +107,8 @@ public class MuzzlerAbilityComponent implements AutoSyncedComponent, ServerTicki
             Player muzzler = this.level.getPlayerByUUID(entry.getKey());
             if (muzzler == null
                 || !GameFunctions.isPlayerAliveAndSurvival(muzzler)
-                || !game.isRole(muzzler, StarryExpressRoles.MUZZLER)) {
+                || (!game.isRole(muzzler, StarryExpressRoles.MUZZLER)
+                    && !game.isRole(muzzler, ModRoles.COPYCAT))) {
                 it.remove();
                 changed = true;
                 continue;
@@ -120,14 +127,10 @@ public class MuzzlerAbilityComponent implements AutoSyncedComponent, ServerTicki
     @Override
     public void clientTick() {
         if (this.activeTicks.isEmpty()) return;
-        Iterator<Map.Entry<UUID, Integer>> it = this.activeTicks.entrySet().iterator();
-        while (it.hasNext()) {
-            Map.Entry<UUID, Integer> entry = it.next();
-            int next = entry.getValue() - 1;
-            if (next <= 0) {
-                it.remove();
-            } else {
-                entry.setValue(next);
+        for (Map.Entry<UUID, Integer> entry : this.activeTicks.entrySet()) {
+            int current = entry.getValue();
+            if (current > 1) {
+                entry.setValue(current - 1);
             }
         }
     }
