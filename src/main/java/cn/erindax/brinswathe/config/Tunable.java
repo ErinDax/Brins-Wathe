@@ -224,7 +224,7 @@ public enum Tunable {
     PUPPETEER_SKILL_DURATION_SECONDS("roles.puppeteer.skill_duration_seconds", Kind.COUNT, 60),
     PUPPETEER_RETURN_COOLDOWN_SECONDS("roles.puppeteer.return_cooldown_seconds", Kind.COUNT, 60),
     PUPPETEER_DESTROY_COOLDOWN_INCREASE_SECONDS("roles.puppeteer.destroy_cooldown_increase_seconds", Kind.COUNT, 20),
-    PUPPETEER_RECALL_RANGE("roles.puppeteer.recall_range", 4.0D, 0.5D, 64.0D),
+    PUPPETEER_RECALL_RANGE("roles.puppeteer.recall_range", 8.0D, 0.5D, 64.0D),
     PUPPETEER_RECALL_CLEAR_RANGE("roles.puppeteer.recall_clear_range", 6.0D, 0.0D, 64.0D),
     PUPPETEER_SELF_DESTRUCT_PRICE("roles.puppeteer.self_destruct_price", Kind.COUNT, 350),
     PUPPETEER_SELF_DESTRUCT_RANGE("roles.puppeteer.self_destruct_range", Kind.COUNT, 2),
