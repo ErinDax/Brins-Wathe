@@ -51,15 +51,18 @@ public abstract class InventoryIdentityMixin extends LimitedHandledScreen<Invent
         super(handler, inventory, title);
     }
 
+    @Inject(method = "init()V", at = @At("HEAD"))
+    private void brinAddRoleGuidePanel(CallbackInfo ci) {
+        this.addRenderableWidget(new RoleGuidePanelWidget((LimitedInventoryScreen) (Object) this));
+    }
+
     @Inject(method = "init()V", at = @At("TAIL"))
     private void brinSetupGuesserHeads(CallbackInfo ci) {
-        LimitedInventoryScreen self = (LimitedInventoryScreen) (Object) this;
         CohortLabels.setupGuesserHeads(
-            self,
+            (LimitedInventoryScreen) (Object) this,
             this::addRenderableWidget,
             this::removeWidget
         );
-        this.addRenderableWidget(new RoleGuidePanelWidget(self));
     }
 
     @Inject(method = "render(Lnet/minecraft/client/gui/GuiGraphics;IIF)V", at = @At("TAIL"))
