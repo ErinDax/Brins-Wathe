@@ -10,6 +10,7 @@
     "role.GhostAttendantRenderMixin$GhostTint",
     "ui.RoundRecapHudMixin",
     "ui.LobbyThankYouHideMixin",
+    "ui.InventoryLogoHideMixin",
     "ui.InventoryIdentityMixin",
     "ui.InventoryScreenMixin",
     "role.InsaneReviveScreenMixin",
