@@ -179,7 +179,7 @@ public enum Tunable {
     MORTICIAN_SHOP_KNIFE("roles.mortician.shop_prices.knife", Kind.COUNT, 100),
     MORTICIAN_SHOP_PSYCHO_MODE("roles.mortician.shop_prices.psycho_mode", Kind.COUNT, 300),
 
-    MUZZLER_SILENCE_COST("roles.muzzler.silence_cost", 100),
+    MUZZLER_SILENCE_COST("roles.muzzler.silence_cost", 75),
     MUZZLER_SILENCE_COOLDOWN_SECONDS("roles.muzzler.silence_cooldown_seconds", 60),
     MUZZLER_SILENCE_DURATION_SECONDS("roles.muzzler.silence_duration_seconds", 30, 1),
     MUZZLER_SILENCE_KILL_REWARD("roles.muzzler.silence_kill_reward", 50),
