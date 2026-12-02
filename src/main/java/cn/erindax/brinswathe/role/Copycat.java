@@ -149,14 +149,6 @@ public final class Copycat {
             || BODYMAKER_ID.equals(roleId);
     }
 
-    public static Component roleName(Role role) {
-        ResourceLocation id = role.identifier();
-        return Component.translatableWithFallback(
-            "announcement.role." + id.getNamespace() + "." + id.getPath(),
-            id.getPath()
-        );
-    }
-
     public static void handleLearn(ServerPlayer player, GameWorldComponent gameWorld, AbilityC2SPacket payload) {
         if (!gameWorld.isRole(player, ModRoles.COPYCAT) || !GameFunctions.isPlayerAliveAndSurvival(player)) return;
         if (gameWorld.getGameStatus() != GameWorldComponent.GameStatus.ACTIVE) return;
@@ -183,8 +175,7 @@ public final class Copycat {
         comp.learn(targetRole.identifier());
         player.playNotifySound(SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.9F, 1.25F);
         player.displayClientMessage(
-            Component.translatable("message.brinswathe.copycat.learned", roleName(targetRole))
-                .withColor(ModRoles.COPYCAT.color()),
+            Component.translatable("message.brinswathe.copycat.learned").withColor(ModRoles.COPYCAT.color()),
             true
         );
     }

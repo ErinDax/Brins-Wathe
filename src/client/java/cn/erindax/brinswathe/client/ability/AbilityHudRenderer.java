@@ -2,7 +2,6 @@ package cn.erindax.brinswathe.client.ability;
 
 
 import cn.erindax.brinswathe.client.BrinsWatheClient;
-import cn.erindax.brinswathe.client.feature.RoleLabels;
 import cn.erindax.brinswathe.combat.Faction;
 import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.compat.NoelleAccess;
@@ -450,9 +449,9 @@ public final class AbilityHudRenderer {
                     ? Component.translatable("tip.kinswathe.ability.not_enough_money", cost)
                     : Component.translatable("tip.brinswathe.copycat.ready", keyName, cost);
             } else if (Copycat.usesInventorySelection(copied.identifier(), player)) {
-                line = Component.translatable("tip.brinswathe.copycat.copied_inventory", RoleLabels.of(copied));
+                line = Component.translatable("tip.brinswathe.copycat.copied_inventory");
             } else {
-                line = Component.translatable("tip.brinswathe.copycat.copied", RoleLabels.of(copied), keyName);
+                line = Component.translatable("tip.brinswathe.copycat.copied", keyName);
             }
         }
         drawBottomRight(context, font, line, color);
