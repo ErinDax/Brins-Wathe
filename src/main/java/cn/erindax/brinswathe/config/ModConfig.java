@@ -29,7 +29,7 @@ public final class ModConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final String FILE_NAME = "brinswathe.json5";
     private static final String LEGACY_FILE_NAME = "brinswathe.json";
-    private static final int CONFIG_VERSION = 70;
+    private static final int CONFIG_VERSION = 71;
     private static final int AFK_DEFAULT_ON_MIGRATION_VERSION = 43;
     private static final int STARTS_BROKE_MIGRATION_VERSION = 56;
     private static final Tunable[] STARTS_BROKE = {
@@ -67,7 +67,9 @@ public final class ModConfig {
         new Migration(Tunable.GRAPPLER_HOOK_RANGE, 59, 16),
         new Migration(Tunable.GRAPPLER_SKILL_DURATION_SECONDS, 59, 2),
         new Migration(Tunable.PUPPETEER_SKILL_COOLDOWN_SECONDS, 60, 200),
-        new Migration(Tunable.PUPPETEER_RECALL_RANGE, 70, 4)
+        new Migration(Tunable.PUPPETEER_RECALL_RANGE, 70, 4),
+        new Migration(Tunable.ICE_MAGE_BALL_PRICE, 71, 50),
+        new Migration(Tunable.ICE_MAGE_FREEZE_SECONDS, 71, 5)
     };
     private static volatile Data current = createDefaults();
     private static Path configPath;
