@@ -34,9 +34,13 @@ public enum Tunable {
     ARCHIVIST_SKILL_COOLDOWN_SECONDS("roles.archivist.skill_cooldown_seconds", Kind.COUNT, 30),
     ARCHIVIST_WITNESS_GLOW_SECONDS("roles.archivist.witness_glow_seconds", 10),
 
-    ARMS_DEALER_ROTATION_PRICE("roles.arms_dealer.rotation_price", Kind.COUNT, 100),
-    ARMS_DEALER_ROTATION_COOLDOWN_SECONDS("roles.arms_dealer.rotation_cooldown_seconds", Kind.COUNT, 60),
-    ARMS_DEALER_DELUSION_VIAL_PRICE("roles.arms_dealer.delusion_vial_price", 30),
+    ARMS_DEALER_SKILL_COOLDOWN_SECONDS("roles.arms_dealer.skill_cooldown_seconds", Kind.COUNT, 100),
+    ARMS_DEALER_TRADE_DURATION_SECONDS("roles.arms_dealer.trade_duration_seconds", 30, 1),
+    ARMS_DEALER_TRADE_PRICE_PERCENT("roles.arms_dealer.trade_price_percent", Kind.PERCENT, 70),
+    ARMS_DEALER_TASK_REWARD("roles.arms_dealer.task_reward", 40, 1),
+    ARMS_DEALER_INITIAL_BALANCE("roles.arms_dealer.initial_balance", Kind.COUNT, 100),
+    ARMS_DEALER_BLOWGUN_PRICE("roles.arms_dealer.blowgun_price", Kind.COUNT, 175),
+    ARMS_DEALER_POISON_INJECTOR_PRICE("roles.arms_dealer.poison_injector_price", Kind.COUNT, 100),
 
     AVENGER_SKILL_DURATION_SECONDS("roles.avenger.skill_duration_seconds", Kind.COUNT, 20),
     AVENGER_INSTINCT_SECONDS("roles.avenger.instinct_seconds", Kind.COUNT, 6),

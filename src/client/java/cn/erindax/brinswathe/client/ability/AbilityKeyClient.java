@@ -221,6 +221,7 @@ public final class AbilityKeyClient {
                 Map.entry(ModRoles.MEDIUM, simpleReady(AbilityC2SPacket.ABILITY_MEDIUM_JOIN_VOICE)),
                 Map.entry(ModRoles.HALF_SPIRIT, simpleReady(AbilityC2SPacket.ABILITY_HALF_SPIRIT_PHASE)),
                 Map.entry(ModRoles.ICE_MAGE, simpleReady(AbilityC2SPacket.ABILITY_ICE_MAGE_CHILL)),
+                Map.entry(ModRoles.ARMS_DEALER, simpleReady(AbilityC2SPacket.ABILITY_ARMS_DEALER_TRADE)),
                 Map.entry(ModRoles.LAODA, (player, ability) -> {
                     if (!GameFunctions.isPlayerAliveAndSurvival(player) || !ready(ability)) return;
                     PlayerShopComponent shop = PlayerShopComponent.KEY.get(player);

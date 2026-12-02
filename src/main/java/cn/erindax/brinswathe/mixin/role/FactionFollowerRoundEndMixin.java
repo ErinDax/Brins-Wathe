@@ -62,10 +62,14 @@ public abstract class FactionFollowerRoundEndMixin {
                 UUID targetId = gambler == null ? null : gambler.betTarget();
                 if (targetId != null) bets.put(playerId, targetId);
             } else {
-                Faction faction = follower == null ? null : Faction.followedBy(game, follower);
+                Faction faction = game.isRole(playerId, ModRoles.ARMS_DEALER)
+                    ? Faction.KILLER
+                    : follower == null ? null : Faction.followedBy(game, follower);
                 if (faction != null) {
                     text = faction.endText();
-                    if (faction.wins(winStatus) && !customWinner) subverterWon = true;
+                    if (faction.wins(winStatus) && !customWinner && game.isRole(playerId, ModRoles.SUBVERTER)) {
+                        subverterWon = true;
+                    }
                 }
             }
             rows.set(index, new GameRoundEndComponent.RoundEndData(row.player(), text, row.wasDead()));

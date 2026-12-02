@@ -59,7 +59,7 @@ public final class RoleTraits {
         brin("half_spirit").shop(ShopAccess::standardShop);
         brin("priest").balanceHud().skilledCivilian().shop(ShopAccess::emptyShop);
         brin("liangzi").skilledCivilian().shop(ShopAccess::emptyShop);
-        brin("arms_dealer").shop(ShopAccess::armsDealerShop);
+        brin("arms_dealer").economy().shop(ShopAccess::armsDealerShop);
         brin("copycat").economy().skilledCivilian().shop(ShopAccess::emptyShop);
         brin("ghost_attendant").skilledCivilian().shop(ShopAccess::emptyShop);
         brin("farmer").economy().skilledCivilian().shop(ShopAccess::farmerShop);

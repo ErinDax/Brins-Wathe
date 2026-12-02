@@ -252,7 +252,7 @@ public final class AbilityHudRenderer {
                 Map.entry(ModRoles.LAODA, configured("laoda", ModRoles.LAODA, true)),
                 Map.entry(ModRoles.PRIEST, configured("priest", ModRoles.PRIEST, true)),
                 Map.entry(ModRoles.LIANGZI, (ctx, font, player, ability) -> renderLiangziHud(ctx, font, player)),
-                Map.entry(ModRoles.ARMS_DEALER, (ctx, font, player, ability) -> renderArmsDealerHud(ctx, font, player)),
+                Map.entry(ModRoles.ARMS_DEALER, AbilityHudRenderer::renderArmsDealerHud),
                 Map.entry(ModRoles.COPYCAT, (ctx, font, player, ability) -> renderCopycatHud(ctx, font, player)),
                 Map.entry(WatheRoles.VIGILANTE, configured("vigilante", WatheRoles.VIGILANTE, true))
             );
@@ -370,16 +370,24 @@ public final class AbilityHudRenderer {
         drawBottomRight(context, font, line, ModRoles.LIANGZI.color());
     }
 
-    private static void renderArmsDealerHud(GuiGraphics context, Font font, LocalPlayer player) {
+    private static void renderArmsDealerHud(
+        GuiGraphics context,
+        Font font,
+        LocalPlayer player,
+        AbilityPlayerComponent ability
+    ) {
         if (!GameFunctions.isPlayerAliveAndSurvival(player)) return;
         ArmsDealerComponent comp = ArmsDealerComponent.KEY.get(player);
-        if (comp == null || !comp.isRotationStarted() || comp.cooldownTicks() <= 0) return;
-        drawBottomRight(
-            context,
-            font,
-            Component.translatable("tip.brinswathe.arms_dealer.cooldown", (comp.cooldownTicks() + 19) / 20),
-            ModRoles.ARMS_DEALER.color()
-        );
+        if (comp != null && comp.isTrading()) {
+            drawBottomRight(
+                context,
+                font,
+                Component.translatable("tip.brinswathe.arms_dealer.trading", (comp.tradeTicks() + 19) / 20),
+                ModRoles.ARMS_DEALER.color()
+            );
+            return;
+        }
+        renderConfiguredRoleAbilityHud(context, font, ability, player, "arms_dealer", ModRoles.ARMS_DEALER.color());
     }
 
     private static void renderCopycatHud(GuiGraphics context, Font font, LocalPlayer player) {

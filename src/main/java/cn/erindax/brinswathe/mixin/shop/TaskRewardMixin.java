@@ -95,6 +95,8 @@ public abstract class TaskRewardMixin {
             this.brin$taskReward = Tunable.GAMBLER_TASK_REWARD.intValue();
         } else if (game.isRole(this.player, ModRoles.PENITENT)) {
             this.brin$taskReward = Tunable.PENITENT_TASK_REWARD.intValue();
+        } else if (game.isRole(this.player, ModRoles.ARMS_DEALER)) {
+            this.brin$taskReward = Tunable.ARMS_DEALER_TASK_REWARD.intValue();
         } else if (role != null && role.getMoodType() == Role.MoodType.REAL) {
             if (NoelleAccess.isRole(game, this.player, NoelleAccess.MIMIC_ID)) {
                 this.brin$taskReward = Tunable.MIMIC_TASK_REWARD.intValue();

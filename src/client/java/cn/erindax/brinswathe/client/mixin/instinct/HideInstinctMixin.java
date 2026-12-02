@@ -436,6 +436,13 @@ public abstract class HideInstinctMixin {
                 return;
             }
 
+            if (WatheClient.isKiller()
+                && gameWorld.isRole(targetPlayer, ModRoles.ARMS_DEALER)
+                && WatheClient.isInstinctEnabled()) {
+                cir.setReturnValue(ModRoles.ARMS_DEALER.color());
+                return;
+            }
+
             var targetRole = gameWorld.getRole(targetPlayer);
             if (WatheClient.isKiller()
                 && WatheClient.isInstinctEnabled()

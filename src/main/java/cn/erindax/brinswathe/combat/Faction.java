@@ -30,11 +30,14 @@ public enum Faction {
     }
 
     public static boolean isFollower(GameWorldComponent game, UUID playerId) {
-        return game.isRole(playerId, ModRoles.SUBVERTER) || game.isRole(playerId, ModRoles.GAMBLER);
+        return game.isRole(playerId, ModRoles.SUBVERTER)
+            || game.isRole(playerId, ModRoles.GAMBLER)
+            || game.isRole(playerId, ModRoles.ARMS_DEALER);
     }
 
     @Nullable
     public static Faction followedBy(GameWorldComponent game, Player player) {
+        if (game.isRole(player, ModRoles.ARMS_DEALER)) return KILLER;
         if (game.isRole(player, ModRoles.SUBVERTER)) {
             SubverterComponent subverter = SubverterComponent.KEY.get(player);
             return subverter == null ? null : subverter.side();

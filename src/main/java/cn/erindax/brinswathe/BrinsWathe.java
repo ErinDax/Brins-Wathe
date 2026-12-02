@@ -49,6 +49,8 @@ import cn.erindax.brinswathe.config.Tunable;
 import cn.erindax.brinswathe.mode.RoundWinners;
 import cn.erindax.brinswathe.musicbox.MusicBox;
 import cn.erindax.brinswathe.network.ArchivistWitnessS2CPacket;
+import cn.erindax.brinswathe.network.ArmsDealerBuyC2SPacket;
+import cn.erindax.brinswathe.network.ArmsDealerTradeS2CPacket;
 import cn.erindax.brinswathe.network.BlindFlashS2CPacket;
 import cn.erindax.brinswathe.network.AbilityC2SPacket;
 import cn.erindax.brinswathe.network.AbilityDispatcher;
@@ -95,6 +97,7 @@ import cn.erindax.brinswathe.network.RpsActionC2SPacket;
 import cn.erindax.brinswathe.network.RpsStateS2CPacket;
 import cn.erindax.brinswathe.role.Archivist;
 import cn.erindax.brinswathe.role.ArchivistWitness;
+import cn.erindax.brinswathe.role.ArmsDealer;
 import cn.erindax.brinswathe.role.AvengerWitness;
 import cn.erindax.brinswathe.role.BomberBombs;
 import cn.erindax.brinswathe.role.BoneharvesterCorpseManager;
@@ -255,6 +258,8 @@ public class BrinsWathe implements ModInitializer {
 		PayloadTypeRegistry.playC2S().register(AdminActionC2SPacket.TYPE, AdminActionC2SPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playC2S().register(SpyGuessC2SPacket.TYPE, SpyGuessC2SPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playC2S().register(StatsRequestC2SPacket.TYPE, StatsRequestC2SPacket.STREAM_CODEC);
+		PayloadTypeRegistry.playS2C().register(ArmsDealerTradeS2CPacket.TYPE, ArmsDealerTradeS2CPacket.STREAM_CODEC);
+		PayloadTypeRegistry.playC2S().register(ArmsDealerBuyC2SPacket.TYPE, ArmsDealerBuyC2SPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playS2C().register(StatsSnapshotS2CPacket.TYPE, StatsSnapshotS2CPacket.STREAM_CODEC);
 		AbilityDispatcher.registerReceivers();
 		VersionCheck.init();
@@ -268,6 +273,7 @@ public class BrinsWathe implements ModInitializer {
 		ArchivistWitness.init();
 		Funeral.init();
 		Disarm.init();
+		ArmsDealer.init();
 		Farmer.init();
 		Zhuimu.init();
 		registerConfigSync();
@@ -309,7 +315,8 @@ public class BrinsWathe implements ModInitializer {
 				if (NoelleAccess.isRole(gameWorld, serverPlayer, NoelleAccess.JESTER_ID)) {
 					ShopEntry.insertStackInFreeSlot(serverPlayer, WatheItems.CROWBAR.getDefaultInstance());
 				}
-				if (NoelleAccess.isRole(gameWorld, serverPlayer, NoelleAccess.CONDUCTOR_ID)) {
+				if (NoelleAccess.isRole(gameWorld, serverPlayer, NoelleAccess.CONDUCTOR_ID)
+					|| gameWorld.isRole(serverPlayer, ModRoles.ARMS_DEALER)) {
 					ShopEntry.insertStackInFreeSlot(serverPlayer, WatheItems.LOCKPICK.getDefaultInstance());
 				}
 				if (ShopAccess.isThief(gameWorld, serverPlayer) || ShopAccess.isArsonist(gameWorld, serverPlayer)) {

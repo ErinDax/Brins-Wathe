@@ -26,6 +26,7 @@ import cn.erindax.brinswathe.registry.ModEntities;
 import cn.erindax.brinswathe.registry.ModItems;
 import cn.erindax.brinswathe.registry.ModSounds;
 import cn.erindax.brinswathe.skin.KnifeSkins;
+import cn.erindax.brinswathe.client.role.ArmsDealerTradeClient;
 import cn.erindax.brinswathe.client.role.DisarmClient;
 import cn.erindax.brinswathe.client.role.IllusionistClient;
 import cn.erindax.brinswathe.client.role.LaodaPropellerLayer;
@@ -248,6 +249,7 @@ public class BrinsWatheClient implements ClientModInitializer {
         RpsHud.init();
         FuneralClient.init();
         DisarmClient.init();
+        ArmsDealerTradeClient.init();
         MuzzlerSilenceClient.init();
         SurvivalMomentClient.init();
         ZhuimuClient.init();

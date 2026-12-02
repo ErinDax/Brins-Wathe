@@ -43,6 +43,9 @@ public final class RpsHud {
         theirChoice = -1;
         outcome = 0;
     }
+    public static boolean isVisible() {
+        return phase != RpsStateS2CPacket.CLEAR;
+    }
     public static boolean locksMovement() {
         return phase == RpsStateS2CPacket.PICK || phase == RpsStateS2CPacket.WAIT;
     }

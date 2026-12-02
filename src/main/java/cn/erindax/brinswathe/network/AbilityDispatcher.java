@@ -12,6 +12,7 @@ import cn.erindax.brinswathe.component.IllusionistComponent;
 import cn.erindax.brinswathe.mode.RoundWinners;
 import cn.erindax.brinswathe.role.Archivist;
 import cn.erindax.brinswathe.role.ArchivistWitness;
+import cn.erindax.brinswathe.role.ArmsDealer;
 import cn.erindax.brinswathe.role.Conductor;
 import cn.erindax.brinswathe.role.Conspirator;
 import cn.erindax.brinswathe.role.Copycat;
@@ -107,7 +108,8 @@ public final class AbilityDispatcher {
         Map.entry(AbilityC2SPacket.ABILITY_COPYCAT_LEARN, (p, g, a, m) -> Copycat.handleLearn(p, g, m)),
         Map.entry(AbilityC2SPacket.ABILITY_COPYCAT_USE, (p, g, a, m) -> Copycat.handleUse(p, g, m)),
         Map.entry(AbilityC2SPacket.ABILITY_ICE_MAGE_CHILL, (p, g, a, m) -> IceMage.handleChill(p, g, a)),
-        Map.entry(AbilityC2SPacket.ABILITY_LAODA_ELBOW, Laoda::handleElbow)
+        Map.entry(AbilityC2SPacket.ABILITY_LAODA_ELBOW, Laoda::handleElbow),
+        Map.entry(AbilityC2SPacket.ABILITY_ARMS_DEALER_TRADE, (p, g, a, m) -> ArmsDealer.handleTrade(p, g, a))
     );
 
     private AbilityDispatcher() {
@@ -158,6 +160,16 @@ public final class AbilityDispatcher {
                     );
                 }
             }
+        );
+        ServerPlayNetworking.registerGlobalReceiver(
+            ArmsDealerBuyC2SPacket.TYPE,
+            (payload, context) -> ArmsDealer.buy(
+                context.player(),
+                payload.dealerId(),
+                payload.slot(),
+                payload.itemId(),
+                payload.price()
+            )
         );
         ServerPlayNetworking.registerGlobalReceiver(
             InstinctC2SPacket.TYPE,

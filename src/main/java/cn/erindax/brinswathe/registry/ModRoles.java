@@ -409,9 +409,9 @@ public class ModRoles {
             ResourceLocation.fromNamespaceAndPath("brin", "arms_dealer"),
             0xD46A2E,
             false,
-            true,
+            false,
             MoodType.FAKE,
-            WatheRoles.KILLER.getMaxSprintTime(),
+            WatheRoles.CIVILIAN.getMaxSprintTime(),
             true
         )
     );
