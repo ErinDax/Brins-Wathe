@@ -37,8 +37,6 @@ public class LiangziComponent implements AutoSyncedComponent, ServerTickingCompo
 
     private static final float BASE_WIDTH_PX = 9.6F;
     private static final int MAX_WIDTH_STEPS = 250;
-    private static final ResourceLocation VOODOO_DEATH =
-        ResourceLocation.fromNamespaceAndPath("noellesroles", "voodoo");
 
     private final Player player;
     private int widthSteps;
@@ -119,12 +117,7 @@ public class LiangziComponent implements AutoSyncedComponent, ServerTickingCompo
         ModifierAssigned.EVENT.invoker().assignModifier(player, modifier);
     }
 
-    public static boolean tryImmuneFatalDamage(
-        GameWorldComponent game,
-        Player victim,
-        @Nullable Player killer,
-        ResourceLocation deathReason
-    ) {
+    public static boolean tryImmuneFatalDamage(GameWorldComponent game, Player victim, ResourceLocation deathReason) {
         if (!game.isRole(victim, ModRoles.LIANGZI)) return false;
         if (GameConstants.DeathReasons.FELL_OUT_OF_TRAIN.equals(deathReason)) return false;
         LiangziComponent comp = KEY.get(victim);
@@ -145,24 +138,10 @@ public class LiangziComponent implements AutoSyncedComponent, ServerTickingCompo
             1.0F,
             0.85F
         );
-        boolean guesserAttack = killer != null
-            && VOODOO_DEATH.equals(deathReason)
-            && ModModifiers.hasModifier(killer, ModModifiers.GUESSER);
         victim.displayClientMessage(
-            Component.translatable(
-                guesserAttack
-                    ? "message.brinswathe.liangzi.immune_guess"
-                    : "message.brinswathe.liangzi.immune"
-            ).withColor(ModRoles.LIANGZI.color()),
+            Component.translatable("message.brinswathe.liangzi.immune").withColor(ModRoles.LIANGZI.color()),
             true
         );
-        if (guesserAttack) {
-            killer.displayClientMessage(
-                Component.translatable("message.brinswathe.liangzi.guess_blocked", victim.getDisplayName())
-                    .withColor(ModRoles.LIANGZI.color()),
-                true
-            );
-        }
         return true;
     }
 

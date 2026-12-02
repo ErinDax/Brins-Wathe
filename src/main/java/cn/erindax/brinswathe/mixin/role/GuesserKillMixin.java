@@ -1,11 +1,15 @@
 package cn.erindax.brinswathe.mixin.role;
 
+import cn.erindax.brinswathe.modifier.GuessRefund;
 import cn.erindax.brinswathe.registry.ModModifiers;
+import cn.erindax.brinswathe.registry.ModRoles;
 import cn.erindax.brinswathe.compat.NoelleAccess;
 import dev.doctor4t.wathe.api.WatheRoles;
 import dev.doctor4t.wathe.cca.GameWorldComponent;
 import dev.doctor4t.wathe.cca.PlayerShopComponent;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -35,6 +39,20 @@ public abstract class GuesserKillMixin {
 
         GameWorldComponent game = GameWorldComponent.KEY.get(victim.level());
         if (game.isRole(victim, WatheRoles.VIGILANTE)) {
+            ci.cancel();
+            return;
+        }
+        if (game.isRole(victim, ModRoles.LIANGZI)) {
+            if (killer instanceof ServerPlayer guesser) GuessRefund.mark(guesser);
+            victim.displayClientMessage(
+                Component.translatable("message.brinswathe.liangzi.immune_guess").withColor(ModRoles.LIANGZI.color()),
+                true
+            );
+            killer.displayClientMessage(
+                Component.translatable("message.brinswathe.liangzi.guess_blocked", victim.getDisplayName())
+                    .withColor(ModRoles.LIANGZI.color()),
+                true
+            );
             ci.cancel();
             return;
         }

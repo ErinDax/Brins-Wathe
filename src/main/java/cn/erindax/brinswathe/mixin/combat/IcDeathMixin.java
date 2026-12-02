@@ -87,7 +87,7 @@ public abstract class IcDeathMixin {
         if (allowed && GhostAttendantComponent.tryBlockFatalDamage(game, victim, deathReason)) {
             return false;
         }
-        if (allowed && LiangziComponent.tryImmuneFatalDamage(game, victim, killer, deathReason)) {
+        if (allowed && LiangziComponent.tryImmuneFatalDamage(game, victim, deathReason)) {
             return false;
         }
         return allowed;

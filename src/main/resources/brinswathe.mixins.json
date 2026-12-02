@@ -115,6 +115,7 @@
     "system.RoleRotationAssignMixin",
     "system.SkipStartingLetterMixin",
     "modifier.GuesserRoleChangeMixin",
+    "modifier.GuessRefundMixin",
     "system.GameFunctionsInvoker",
     "mode.DraftStartMixin",
     "system.PunishmentMixin",
