@@ -476,6 +476,18 @@ public class ModRoles {
         )
     );
 
+    public static Role TOUR_GUIDE = registerRole(
+        new Role(
+            ResourceLocation.fromNamespaceAndPath("brin", "tour_guide"),
+            0x8E3B8E,
+            false,
+            true,
+            MoodType.FAKE,
+            WatheRoles.KILLER.getMaxSprintTime(),
+            true
+        )
+    );
+
     public static HashMap<String, Role> getRoles() {
         return ROLES;
     }
@@ -518,6 +530,7 @@ public class ModRoles {
         Harpymodloader.setRoleMaximum(FARMER, 1);
         Harpymodloader.setRoleMaximum(ICE_MAGE, 1);
         Harpymodloader.setRoleMaximum(LAODA, 1);
+        Harpymodloader.setRoleMaximum(TOUR_GUIDE, 1);
 
         ModdedRoleAssigned.EVENT.register((player, role) -> {
             if (NoelleAccess.EXECUTIONER_ID.equals(role.identifier())) {

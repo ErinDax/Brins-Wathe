@@ -1,0 +1,10 @@
+{
+  "title": "guidebook.role.brin:tour_guide",
+  "subtitle": "guidebook.role.title.brin:tour_guide",
+  "keywords": ["guidebook.role.brin:tour_guide"],
+  "description": [{
+    "id": "description",
+    "type": "text",
+    "text": "guidebook.role.description.brin:tour_guide"
+  }]
+}

@@ -88,6 +88,7 @@ import cn.erindax.brinswathe.network.SkinSoundS2CPacket;
 import cn.erindax.brinswathe.network.SkinUploadC2SPacket;
 import cn.erindax.brinswathe.network.SkinUploadPromptS2CPacket;
 import cn.erindax.brinswathe.network.SpyGuessC2SPacket;
+import cn.erindax.brinswathe.network.TourGuideSpinS2CPacket;
 import cn.erindax.brinswathe.network.CowboyShowdownMusicS2CPacket;
 import cn.erindax.brinswathe.network.CowboyDuelHideS2CPacket;
 import cn.erindax.brinswathe.network.CowboyDuelIdentityS2CPacket;
@@ -132,6 +133,7 @@ import cn.erindax.brinswathe.role.Stalker;
 import cn.erindax.brinswathe.role.StuntDouble;
 import cn.erindax.brinswathe.role.StuntDoubleDeathTransfer;
 import cn.erindax.brinswathe.role.TerroristExplosion;
+import cn.erindax.brinswathe.role.TourGuide;
 import cn.erindax.brinswathe.role.TrapperTraps;
 import cn.erindax.brinswathe.role.Watchman;
 import cn.erindax.brinswathe.role.Zhuimu;
@@ -260,6 +262,7 @@ public class BrinsWathe implements ModInitializer {
 		PayloadTypeRegistry.playC2S().register(StatsRequestC2SPacket.TYPE, StatsRequestC2SPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playS2C().register(ArmsDealerTradeS2CPacket.TYPE, ArmsDealerTradeS2CPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playC2S().register(ArmsDealerBuyC2SPacket.TYPE, ArmsDealerBuyC2SPacket.STREAM_CODEC);
+		PayloadTypeRegistry.playS2C().register(TourGuideSpinS2CPacket.TYPE, TourGuideSpinS2CPacket.STREAM_CODEC);
 		PayloadTypeRegistry.playS2C().register(StatsSnapshotS2CPacket.TYPE, StatsSnapshotS2CPacket.STREAM_CODEC);
 		AbilityDispatcher.registerReceivers();
 		VersionCheck.init();
@@ -274,6 +277,7 @@ public class BrinsWathe implements ModInitializer {
 		Funeral.init();
 		Disarm.init();
 		ArmsDealer.init();
+		TourGuide.init();
 		Farmer.init();
 		Zhuimu.init();
 		registerConfigSync();
@@ -485,6 +489,8 @@ public class BrinsWathe implements ModInitializer {
         RpsManager.tick(server);
         BoneharvesterCorpseManager.processDelayedCorpses(server);
         boolean duelActive = CowboyDuel.isActive();
+        if (!duelActive) TourGuide.tick(server);
+        boolean guideAlive = TourGuide.isAlive(server);
         Set<GameWorldComponent> runningGames = Collections.newSetFromMap(new IdentityHashMap<>());
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             GameWorldComponent gameWorld = GameWorldComponent.KEY.get(player.level());
@@ -493,7 +499,7 @@ public class BrinsWathe implements ModInitializer {
 				continue;
 			}
             runningGames.add(gameWorld);
-			if (!duelActive) tickLowMoodDeathTimer(player);
+			if (!duelActive) tickLowMoodDeathTimer(player, guideAlive);
 
             NightmareComponent nightmareComp = NightmareComponent.KEY.get(player);
             if (nightmareComp != null && gameWorld.isRole(player, ModRoles.NIGHTMARE)) {
@@ -519,7 +525,7 @@ public class BrinsWathe implements ModInitializer {
 
     }
 
-	private static void tickLowMoodDeathTimer(ServerPlayer player) {
+	private static void tickLowMoodDeathTimer(ServerPlayer player, boolean guideAlive) {
 		UUID playerId = player.getUUID();
 		if (!GameFunctions.isPlayerAliveAndSurvival(player)) {
 			LOW_MOOD_DEATH_TIMERS.remove(playerId);
@@ -530,10 +536,12 @@ public class BrinsWathe implements ModInitializer {
 			LOW_MOOD_DEATH_TIMERS.remove(playerId);
 			return;
 		}
-		int remainingTicks = LOW_MOOD_DEATH_TIMERS.getOrDefault(playerId, Tunable.LOW_MOOD_DEATH_SECONDS.ticks());
+		int limitTicks = TourGuide.lowMoodDeathTicks(player, guideAlive);
+		int remainingTicks = Math.min(LOW_MOOD_DEATH_TIMERS.getOrDefault(playerId, limitTicks), limitTicks);
 		if (remainingTicks <= 1) {
 			LOW_MOOD_DEATH_TIMERS.remove(playerId);
-			GameFunctions.killPlayer(player, true, null, GameConstants.DeathReasons.GENERIC);
+			GameFunctions.killPlayer(player, true, null, TourGuide.BREAKDOWN_DEATH_REASON);
+			if (!GameFunctions.isPlayerAliveAndSurvival(player)) TourGuide.onBreakdownDeath(player);
 			return;
 		}
 		LOW_MOOD_DEATH_TIMERS.put(playerId, remainingTicks - 1);

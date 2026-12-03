@@ -41,6 +41,7 @@
     "role.IllusionistRevolverTargetMixin",
     "role.IllusionistKnifeTargetMixin",
     "role.IllusionistBodyFreezeMixin",
+    "role.TourGuideWhisperMixin",
     "role.SniperFovMixin",
     "system.StaminaRoleMixin",
     "system.WalkAnimationStateAccessor",

@@ -30,6 +30,7 @@ import cn.erindax.brinswathe.role.Medium;
 import cn.erindax.brinswathe.role.Morphling;
 import cn.erindax.brinswathe.role.Mortician;
 import cn.erindax.brinswathe.role.Muzzler;
+import cn.erindax.brinswathe.role.TourGuide;
 import cn.erindax.brinswathe.role.Nightmare;
 import cn.erindax.brinswathe.role.Noisemaker;
 import cn.erindax.brinswathe.role.Priest;
@@ -109,7 +110,8 @@ public final class AbilityDispatcher {
         Map.entry(AbilityC2SPacket.ABILITY_COPYCAT_USE, (p, g, a, m) -> Copycat.handleUse(p, g, m)),
         Map.entry(AbilityC2SPacket.ABILITY_ICE_MAGE_CHILL, (p, g, a, m) -> IceMage.handleChill(p, g, a)),
         Map.entry(AbilityC2SPacket.ABILITY_LAODA_ELBOW, Laoda::handleElbow),
-        Map.entry(AbilityC2SPacket.ABILITY_ARMS_DEALER_TRADE, (p, g, a, m) -> ArmsDealer.handleTrade(p, g, a))
+        Map.entry(AbilityC2SPacket.ABILITY_ARMS_DEALER_TRADE, (p, g, a, m) -> ArmsDealer.handleTrade(p, g, a)),
+        Map.entry(AbilityC2SPacket.ABILITY_TOUR_GUIDE_STONE, (p, g, a, m) -> TourGuide.handleStone(p, g, a))
     );
 
     private AbilityDispatcher() {

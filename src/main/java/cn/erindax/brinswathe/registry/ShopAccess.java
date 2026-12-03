@@ -239,6 +239,16 @@ public final class ShopAccess {
             GameConstants.SHOP_ENTRIES.stream()
         ).toList();
     }
+    static List<ShopEntry> tourGuideShop(GameWorldComponent game, Player player, String roleId) {
+        return Stream.concat(
+            Stream.of(new ShopEntry(
+                ModItems.MINI_SPEAKER.getDefaultInstance(),
+                Tunable.TOUR_GUIDE_SPEAKER_PRICE.intValue(),
+                ShopEntry.Type.TOOL
+            )),
+            GameConstants.SHOP_ENTRIES.stream().filter(entry -> !entry.stack().is(WatheItems.PSYCHO_MODE))
+        ).toList();
+    }
     static List<ShopEntry> laodaShop(GameWorldComponent game, Player player, String roleId) {
         return List.of(new ShopEntry(
             ModItems.ICED_TEA.getDefaultInstance(),

@@ -8,6 +8,7 @@ import cn.erindax.brinswathe.item.CameraMineItem;
 import cn.erindax.brinswathe.item.IceBallItem;
 import cn.erindax.brinswathe.item.IcedTeaItem;
 import cn.erindax.brinswathe.item.MineItem;
+import cn.erindax.brinswathe.item.MiniSpeakerItem;
 import cn.erindax.brinswathe.item.WhipItem;
 import cn.erindax.brinswathe.item.XueziItem;
 import cn.erindax.brinswathe.item.ZhuimuBoatItem;
@@ -77,6 +78,11 @@ public final class ModItems {
         new ZhuimuBoatItem(new Item.Properties().stacksTo(1))
     );
 
+    public static final Item MINI_SPEAKER = Registry.register(
+        BuiltInRegistries.ITEM,
+        ResourceLocation.fromNamespaceAndPath(BrinsWathe.MOD_ID, "mini_speaker"),
+        new MiniSpeakerItem(new Item.Properties().stacksTo(1))
+    );
     public static final Item ZHUIMU_AXE = Registry.register(
         BuiltInRegistries.ITEM,
         ResourceLocation.fromNamespaceAndPath(BrinsWathe.MOD_ID, "zhuimu_axe"),

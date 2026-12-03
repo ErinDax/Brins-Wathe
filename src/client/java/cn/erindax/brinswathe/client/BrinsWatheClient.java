@@ -35,6 +35,8 @@ import cn.erindax.brinswathe.client.role.PuppetClient;
 import cn.erindax.brinswathe.client.role.SniperClient;
 import cn.erindax.brinswathe.client.role.StalkerTrackerHud;
 import cn.erindax.brinswathe.client.role.SurvivalMomentClient;
+import cn.erindax.brinswathe.client.role.TourGuideBlockRenderer;
+import cn.erindax.brinswathe.client.role.TourGuideClient;
 import cn.erindax.brinswathe.client.role.ZhuimuClient;
 import cn.erindax.brinswathe.component.GhostAttendantComponent;
 import cn.erindax.brinswathe.config.ModConfig;
@@ -155,6 +157,14 @@ public class BrinsWatheClient implements ClientModInitializer {
                 }
                 return;
             }
+            if (stack.is(ModItems.MINI_SPEAKER)) {
+                lines.add(Component.translatable(
+                    "item.brinswathe.mini_speaker.tooltip.give",
+                    cn.erindax.brinswathe.config.Tunable.TOUR_GUIDE_SPEAKER_SECONDS.intValue()
+                ));
+                lines.add(Component.translatable("item.brinswathe.mini_speaker.tooltip.place"));
+                return;
+            }
             if (stack.is(ModItems.ICED_TEA)) {
                 lines.add(Component.translatable("item.brinswathe.iced_tea.tooltip"));
                 if (Minecraft.getInstance().player != null
@@ -254,6 +264,9 @@ public class BrinsWatheClient implements ClientModInitializer {
         SurvivalMomentClient.init();
         ZhuimuClient.init();
         EntityRendererRegistry.register(ModEntities.ICE_BALL, ThrownItemRenderer::new);
+        EntityRendererRegistry.register(ModEntities.TOUR_STONE, TourGuideBlockRenderer::stone);
+        EntityRendererRegistry.register(ModEntities.MINI_SPEAKER, TourGuideBlockRenderer::speaker);
+        TourGuideClient.init();
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register(
             (entityType, entityRenderer, registrationHelper, context) -> {
                 if (entityRenderer instanceof PlayerRenderer playerRenderer) {

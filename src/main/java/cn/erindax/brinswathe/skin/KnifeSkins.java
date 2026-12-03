@@ -34,6 +34,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
@@ -515,18 +516,24 @@ public final class KnifeSkins {
     }
 
     public static void broadcastSound(ServerPlayer source, String type, String skin, float volume, float pitch) {
-        if (source == null || !hasSound(type, skin)) return;
-        SkinSoundS2CPacket packet = new SkinSoundS2CPacket(
-            type,
-            skin,
-            source.getX(),
-            source.getY(),
-            source.getZ(),
-            volume,
-            pitch
-        );
-        for (ServerPlayer player : source.serverLevel().players()) {
-            if (player.distanceToSqr(source) <= 64 * 64) {
+        if (source == null) return;
+        broadcastSoundAt(source.serverLevel(), source.getX(), source.getY(), source.getZ(), type, skin, volume, pitch);
+    }
+
+    public static void broadcastSoundAt(
+        ServerLevel level,
+        double x,
+        double y,
+        double z,
+        String type,
+        String skin,
+        float volume,
+        float pitch
+    ) {
+        if (level == null || !hasSound(type, skin)) return;
+        SkinSoundS2CPacket packet = new SkinSoundS2CPacket(type, skin, x, y, z, volume, pitch);
+        for (ServerPlayer player : level.players()) {
+            if (player.distanceToSqr(x, y, z) <= 64 * 64) {
                 ServerPlayNetworking.send(player, packet);
             }
         }

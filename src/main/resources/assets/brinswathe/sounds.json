@@ -38,6 +38,11 @@
       "brinswathe:laoda_out"
     ]
   },
+  "tour_guide_song": {
+    "sounds": [
+      "brinswathe:tour_guide_song"
+    ]
+  },
   "music_box": {
     "sounds": [
       {

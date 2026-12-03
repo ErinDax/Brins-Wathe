@@ -250,6 +250,7 @@ public final class AbilityHudRenderer {
                 Map.entry(ModRoles.HALF_SPIRIT, configured("half_spirit", ModRoles.HALF_SPIRIT, true)),
                 Map.entry(ModRoles.ICE_MAGE, configured("ice_mage", ModRoles.ICE_MAGE, true)),
                 Map.entry(ModRoles.LAODA, configured("laoda", ModRoles.LAODA, true)),
+                Map.entry(ModRoles.TOUR_GUIDE, configured("tour_guide", ModRoles.TOUR_GUIDE, true)),
                 Map.entry(ModRoles.PRIEST, configured("priest", ModRoles.PRIEST, true)),
                 Map.entry(ModRoles.LIANGZI, (ctx, font, player, ability) -> renderLiangziHud(ctx, font, player)),
                 Map.entry(ModRoles.ARMS_DEALER, AbilityHudRenderer::renderArmsDealerHud),
