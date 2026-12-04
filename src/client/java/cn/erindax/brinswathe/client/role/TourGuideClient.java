@@ -31,7 +31,7 @@ public final class TourGuideClient {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return false;
         GameWorldComponent game = GameWorldComponent.KEY.get(player.level());
-        return !game.isRole(player, ModRoles.TOUR_GUIDE) && !game.getAllWithRole(ModRoles.TOUR_GUIDE).isEmpty();
+        return !game.getAllWithRole(ModRoles.TOUR_GUIDE).isEmpty();
     }
 
     private static void tick(Minecraft client) {

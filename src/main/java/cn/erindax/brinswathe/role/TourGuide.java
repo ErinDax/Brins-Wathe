@@ -140,14 +140,7 @@ public final class TourGuide {
     }
 
     public static boolean isOutdoors(Level level, BlockPos floor) {
-        if (level.canSeeSky(floor)) return true;
-        BlockPos eye = floor.above();
-        for (int x = -1; x <= 1; x += 2) {
-            for (int z = -1; z <= 1; z += 2) {
-                if (level.canSeeSky(eye.offset(x, 0, z))) return true;
-            }
-        }
-        return false;
+        return level.canSeeSky(floor);
     }
 
     public static int nextSpeakerSoundTicks(RandomSource random) {
