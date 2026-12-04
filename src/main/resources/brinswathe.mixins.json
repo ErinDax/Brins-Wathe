@@ -114,6 +114,7 @@
     "system.RoleRotationSelectorMixin",
     "system.RoleRotationAssignMixin",
     "system.SkipStartingLetterMixin",
+    "system.StartingSlotMixin",
     "modifier.GuesserRoleChangeMixin",
     "modifier.GuessRefundMixin",
     "system.GameFunctionsInvoker",
