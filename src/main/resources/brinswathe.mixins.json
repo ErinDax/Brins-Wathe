@@ -90,6 +90,7 @@
     "system.TrainVoiceMixin",
     "role.ResurrectedDropMixin",
     "role.GuesserKillMixin",
+    "role.InitiateKeepMixin",
     "combat.PsychoArmourMixin",
     "system.KnifeCycleMixin",
     "system.GunCycleMixin",

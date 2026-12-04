@@ -184,6 +184,7 @@
   "message.brinswathe.tour_guide.speaker_hit": "%s more hits to break the Mini Speaker",
   "message.brinswathe.tour_guide.speaker_broken": "The Mini Speaker is broken",
   "message.brinswathe.tour_guide.breakdown_reward": "%s broke down; +%s coins",
+  "message.brinswathe.initiate.choose_role": "The other Initiate is dead. Open your inventory to pick a new role",
   "message.brinswathe.avenger.witness": "You witnessed a death. Instinct is active.",
   "message.brinswathe.avenger.expired": "The hour of vengeance has passed; the revolver is gone.",
   "message.brinswathe.berserker.free_psycho": "No other killers or independently-settled neutrals remain. You enter infinite Psycho Mode.",

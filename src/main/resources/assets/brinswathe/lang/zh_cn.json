@@ -184,6 +184,7 @@
   "message.brinswathe.tour_guide.speaker_hit": "迷你音响还要再砸 %s 下",
   "message.brinswathe.tour_guide.speaker_broken": "迷你音响被砸坏了",
   "message.brinswathe.tour_guide.breakdown_reward": "%s 精神崩溃了，+%s 金币",
+  "message.brinswathe.initiate.choose_role": "另一名初学者已经死了，打开背包自选转职",
   "message.brinswathe.avenger.witness": "你目睹了一场死亡！本能已开启。",
   "message.brinswathe.avenger.expired": "复仇的时刻已过，左轮手枪消失了。",
   "message.brinswathe.berserker.free_psycho": "场上已无其他杀手或独立结算中立，你进入了无限疯魔。",
