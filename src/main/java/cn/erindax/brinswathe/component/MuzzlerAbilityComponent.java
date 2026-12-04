@@ -44,7 +44,7 @@ public class MuzzlerAbilityComponent implements AutoSyncedComponent, ServerTicki
     }
 
     public static boolean isDeafened(@Nullable Player listener) {
-        if (listener == null) return false;
+        if (listener == null || GameFunctions.isPlayerSpectatingOrCreative(listener)) return false;
         Level level = listener.level();
         GameWorldComponent game = GameWorldComponent.KEY.get(level);
         if (game != null && game.isRole(listener, StarryExpressRoles.MUZZLER)) {

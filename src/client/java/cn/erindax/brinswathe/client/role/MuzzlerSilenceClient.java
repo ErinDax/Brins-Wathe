@@ -2,6 +2,7 @@ package cn.erindax.brinswathe.client.role;
 
 import cn.erindax.brinswathe.client.BrinsWatheClient;
 import cn.erindax.brinswathe.component.MuzzlerAbilityComponent;
+import dev.doctor4t.wathe.game.GameFunctions;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -38,7 +39,10 @@ public final class MuzzlerSilenceClient {
     }
 
     public static boolean isBlackoutActive(@Nullable Level level) {
+        Minecraft client = Minecraft.getInstance();
         return level != null
+            && client.player != null
+            && !GameFunctions.isPlayerSpectatingOrCreative(client.player)
             && !BrinsWatheClient.isCowboyDuelHidingIdentities()
             && MuzzlerAbilityComponent.isAnyActive(level);
     }
